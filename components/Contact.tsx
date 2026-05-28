@@ -169,7 +169,7 @@ export function Contact() {
                   className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white font-semibold text-sm transition-colors shadow-lg shadow-indigo-500/20"
                 >
                   {loading ? (
-                    "Sendingâ€¦"
+                    "Sending…"
                   ) : (
                     <>
                       Send Message

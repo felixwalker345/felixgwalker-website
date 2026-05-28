@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowDown, Mail } from "lucide-react";
+import { ArrowDown, ChevronDown, Mail } from "lucide-react";
 import { IconGithub, IconLinkedin, IconX } from "@/components/SocialIcons";
 import { personalInfo } from "@/lib/data";
 
@@ -44,9 +44,17 @@ export function Hero() {
             </span>
           </motion.h1>
 
-          {/* Tagline */}
+          {/* Role */}
           <motion.p
             {...show(0.2)}
+            className="mt-3 text-sm font-semibold uppercase tracking-widest text-indigo-500 dark:text-indigo-400"
+          >
+            {personalInfo.role}
+          </motion.p>
+
+          {/* Tagline */}
+          <motion.p
+            {...show(0.3)}
             className="mt-5 text-xl sm:text-2xl font-medium text-slate-500 dark:text-slate-400"
           >
             {personalInfo.tagline}
@@ -54,7 +62,7 @@ export function Hero() {
 
           {/* Bio */}
           <motion.p
-            {...show(0.3)}
+            {...show(0.4)}
             className="mt-6 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl"
           >
             {personalInfo.bio}
@@ -62,7 +70,7 @@ export function Hero() {
 
           {/* CTAs */}
           <motion.div
-            {...show(0.4)}
+            {...show(0.5)}
             className="mt-10 flex flex-wrap items-center gap-4"
           >
             <a
@@ -83,7 +91,7 @@ export function Hero() {
 
           {/* Socials */}
           <motion.div
-            {...show(0.5)}
+            {...show(0.6)}
             className="mt-10 flex items-center gap-5"
           >
             <span className="text-sm text-slate-400 dark:text-slate-500 font-medium">
@@ -121,6 +129,24 @@ export function Hero() {
           </motion.div>
         </div>
       </div>
+
+      {/* Scroll indicator */}
+      <motion.a
+        href="#about"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.4, duration: 0.6 }}
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-slate-400 dark:text-slate-600 hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors"
+        aria-label="Scroll to About section"
+      >
+        <span className="text-[10px] font-semibold uppercase tracking-widest">Scroll</span>
+        <motion.div
+          animate={{ y: [0, 5, 0] }}
+          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <ChevronDown size={18} />
+        </motion.div>
+      </motion.a>
     </section>
   );
 }

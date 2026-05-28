@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { personalInfo } from "@/lib/data";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,12 +17,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Felix Walker — Full-Stack Engineer",
-  description:
-    "Portfolio of Felix Walker, a full-stack software engineer building sleek, user-centric web experiences.",
+  title: `${personalInfo.name} — ${personalInfo.role}`,
+  description: `Portfolio of ${personalInfo.name}, ${personalInfo.role.toLowerCase()} based in ${personalInfo.location}.`,
   openGraph: {
-    title: "Felix Walker — Full-Stack Engineer",
-    description: "Building sleek, user-centric web experiences.",
+    title: `${personalInfo.name} — ${personalInfo.role}`,
+    description: personalInfo.tagline,
     type: "website",
   },
 };
