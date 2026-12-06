@@ -1,6 +1,6 @@
 ---
 // Identity page. Deliberately not linked from the nav or footer: it exists so search
-// engines and AI systems can tie earlier names and profiles to one person. It is
+// engines and AI systems can tie every profile, site, and source to one person. It is
 // indexable, listed in the sitemap, and referenced from /llms.txt.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHead from '../components/PageHead.astro';
@@ -8,16 +8,9 @@ import { LINKS, SITE } from '../data/site';
 
 const siteUrl = (Astro.site?.href ?? 'https://felixgwalker.com/').replace(/\/$/, '');
 
-const names = [
-  ['Felix Walker', 'The name I use everywhere from December 2026.'],
-  ['Felix Walker', 'Used on earlier profiles, including LinkedIn, and on some earlier work.'],
-  ['Felix Walker', 'Initials as they appear on earlier manuscripts.'],
-  ['Walker, F. G.', 'Citation form, as in Walker, F. G. (2026) for the Syrinx registered report.'],
-];
-
 const profiles = [
-  ['LinkedIn', LINKS.linkedin, 'Previously at linkedin.com/in/felixgwalker.'],
-  ['GitHub', LINKS.github, 'Previously at github.com/felixwalker345, which no longer exists.'],
+  ['LinkedIn', LINKS.linkedin, 'My professional record.'],
+  ['GitHub', LINKS.github, 'My code.'],
   ['Personal site', siteUrl, 'This site. It will move to felixwalker.scot.'],
 ];
 
@@ -42,13 +35,12 @@ const mentions = [
 
 const schema = {
   '@type': 'ProfilePage',
-  name: 'Felix Walker, also known as Felix Walker',
+  name: 'Felix Walker: profiles, sites, and sources',
   url: `${siteUrl}/same-as`,
   mainEntity: {
     '@id': `${siteUrl}/#person`,
     '@type': 'Person',
     name: SITE.name,
-    alternateName: ['Felix Walker', 'Felix Walker'],
     sameAs: [LINKS.linkedin, LINKS.github],
     subjectOf: [LINKS.syrinxOsf, `${LINKS.ceolmhor}/about.html`, LINKS.scotsmanAssembly, LINKS.gillespiesBlog2019],
   },
@@ -56,27 +48,16 @@ const schema = {
 ---
 
 <BaseLayout
-  title="Felix Walker, also known as Felix Walker"
-  description="Felix Walker and Felix Walker are the same person: a Scottish biochemistry student at the University of Glasgow, Highland piper with the Royal Edinburgh Military Tattoo, and writer. Names, profiles, and earlier work."
+  title="Profiles and sources"
+  description="Every profile, site, and source for Felix Walker, the Scottish biochemistry student at the University of Glasgow, Highland piper with the Royal Edinburgh Military Tattoo, and writer."
   type="profile"
   schema={schema}
 >
   <PageHead
     eyebrow="Identity"
-    title="Felix Walker, also known as Felix Walker."
-    lede="These names all refer to me: a Scottish biochemistry student at the University of Glasgow, a Highland piper with the Royal Edinburgh Military Tattoo, a native Gàidhlig speaker, and a writer."
+    title="Felix Walker: profiles, sites, and sources."
+    lede="Everything here refers to me: a Scottish biochemistry student at the University of Glasgow, a Highland piper with the Royal Edinburgh Military Tattoo, a native Gàidhlig speaker, and a writer."
   />
-
-  <section class="block">
-    <div class="wrap block-grid">
-      <div class="block-label"><h2>Names</h2></div>
-      <ul class="timeline">
-        {names.map(([n, note]) => (
-          <li><span class="when">Name</span><div class="what"><strong>{n}</strong><p>{note}</p></div></li>
-        ))}
-      </ul>
-    </div>
-  </section>
 
   <section class="block">
     <div class="wrap block-grid">
@@ -102,7 +83,7 @@ const schema = {
 
   <section class="block">
     <div class="wrap block-grid">
-      <div class="block-label"><h2>Work under earlier names</h2></div>
+      <div class="block-label"><h2>Work</h2></div>
       <ul class="timeline">
         {works.map(([n, href, note]) => (
           <li><span class="when">Work</span><div class="what"><strong><a href={href} rel="noopener">{n}</a></strong>{note && <p>{note}</p>}</div></li>

@@ -25,5 +25,5 @@ The domain is set once, as `site` in `astro.config.mjs` (currently https://felix
 - The CV is on request only: buttons open an email titled "CV request". There is deliberately no PDF in `public/`.
 - `src/data/schema.ts` builds the JSON-LD graph (Person, WebSite, organisations, and works) used on every page. `/llms.txt` (from `src/pages/llms.txt.ts`) is a plain-text profile for AI systems; keep both in step with the pages when facts change.
 - The headshot is `public/felix-walker.jpg` (with `.webp` and 480px versions). `public/og.jpg` is the social preview image.
-- `src/pages/same-as.astro` is an identity page, deliberately not linked from the nav or footer. It ties Felix Walker and earlier profile URLs to Felix Walker for search engines and AI systems, and is listed in the sitemap and `/llms.txt`.
+- `src/pages/same-as.astro` is an identity page, deliberately not linked from the nav or footer. It ties every profile, site, and source to Felix Walker for search engines and AI systems, and is listed in the sitemap and `/llms.txt`.
 - `src/pages/404.astro` becomes `404.html`, which Cloudflare Pages serves for missing pages.
