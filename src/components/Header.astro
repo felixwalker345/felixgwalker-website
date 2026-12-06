@@ -1,0 +1,32 @@
+---
+import { NAV } from '../data/site';
+import Icon from './Icon.astro';
+const { current = '/' } = Astro.props;
+const isActive = (href: string) => current === href || current === `${href}.html` || current === `${href}/`;
+---
+
+<header class="site-header">
+  <div class="nav-shell">
+    <a class="pill brand" href="/" aria-label="Felix Walker, home">
+      <span class="mark" aria-hidden="true">FW</span>
+      <span class="brand-name">Felix Walker</span>
+    </a>
+    <nav class="pill nav-links" aria-label="Primary">
+      <ul>
+        {NAV.filter((n) => n.href !== '/cv').map((item) => (
+          <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <details class="menu">
+      <summary class="pill"><Icon name="menu" size={18} />Menu</summary>
+      <ul class="menu-panel">
+        <li><a href="/">Home</a></li>
+        {NAV.map((item) => (
+          <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </details>
+    <a class="pill pill--accent" href="/cv">CV</a>
+  </div>
+</header>

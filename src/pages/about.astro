@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import Related from '../components/Related.astro';
+import { LINKS } from '../data/site';
+---
+
+<BaseLayout title="About" description="Who Felix Walker is: a Scottish biochemist, bioinformatician, Highland piper, and writer.">
+  <PageHead
+    eyebrow="About"
+    title="Several disciplines, one habit of mind."
+    lede="I am a first-year Biochemistry student at the University of Glasgow, a professional Highland piper, a native Gàidhlig speaker, and a writer. This page is the long version."
+  />
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label"><h2>Overview</h2></div>
+      <div class="prose">
+        <p>
+          My academic work is in biochemistry, genomics, and computational biology. I read for a BSc in
+          Biochemistry at the <a href={LINKS.glasgow} rel="noopener">University of Glasgow</a>, and in the summer of 2026
+          I completed a remote research placement with the <a href={LINKS.openTargets} rel="noopener">Open Targets</a> team
+          at EMBL-EBI and the Wellcome Sanger Institute, working on human genetics and genomics.
+          Outside the degree I build open-source bioinformatics software and write about biology.
+          See the <a href="/research">research page</a> for the detail. I also work as an AI biology consultant.
+        </p>
+        <p>
+          Alongside the science, I am a professional Highland piper. I play with the pipes and drums of the
+          <a href={LINKS.tattoo} rel="noopener">Royal Edinburgh Military Tattoo</a> on the Castle Esplanade, teach piping
+          through <a href={LINKS.ceolmhor} rel="noopener">Ceòlmhor</a>, and compose.
+          I grew up in Edinburgh speaking Scottish Gàidhlig and attended Gaelic-medium primary school,
+          and <a href="/gaidhlig">the language</a> runs through much of what I make.
+        </p>
+        <p>
+          I <a href="/writing">write</a> long-form history and literary nonfiction, and I run <a href={LINKS.biome} rel="noopener">Biome</a>,
+          an independent home for my own writing.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label"><h2>Education</h2></div>
+      <div class="prose">
+        <p>
+          I attended Bun-sgoil Taobh na Pàirce, the Gaelic-medium primary school in Edinburgh, then St Mary's Music School
+          (2014 to 2016) and James Gillespie's High School (2016 to 2022). I sat Advanced Highers in Biology, Chemistry, and History,
+          and Highers with five As and a B.
+        </p>
+        <p>
+          I started the Biochemistry degree at Glasgow in 2026. I am a member of the Glasgow and Strathclyde Universities
+          Officers' Training Corps, and a member of Synwave, the Glasgow <a href={LINKS.igem} rel="noopener">iGEM</a> team.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label"><h2>Outside the lab</h2></div>
+      <div class="prose">
+        <p>
+          I swam competitively for Warrender Baths Club, reaching the Scottish National Short Course Championships final
+          in December 2024 and the British Universities Swimming League final in April 2024. I now play shinty for
+          Edinburgh University, and I am rebuilding towards my old swimming standard in my own time.
+        </p>
+        <p>
+          I played piano to ABRSM Grade 5, and served as an Officer Cadet with the British Army in summer 2024,
+          performing ceremonial duties with the Scottish National Infantry Yeomanry Pipes and Drums.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Related items={[{ href: '/research', title: 'Research', text: 'Open Targets, Lorg, Syrinx, and biosecurity papers.' },{ href: '/piping', title: 'Piping', text: 'The Tattoo, tuition, and composition.' },{ href: '/cv', title: 'CV', text: 'The full record, with a PDF.' }]} />
+</BaseLayout>

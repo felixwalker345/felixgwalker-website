@@ -1,8 +1,10 @@
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 
+// The live domain. Change to 'https://felixwalker.scot' when the new domain is pointed at Cloudflare Pages.
 export default defineConfig({
+  site: 'https://felixgwalker.com',
   output: 'static',
-  build: {
-    format: 'file',
-  },
+  build: { format: 'file' },
+  integrations: [sitemap()],
 });

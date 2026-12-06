@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  title: string;
+  meta?: string;
+  status?: string;
+  links?: { label: string; href: string }[];
+  id?: string;
+}
+const { title, meta, status, links = [] } = Astro.props;
+const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const id = Astro.props.id ?? slug(title);
+const metaParts = meta ? meta.split(' · ') : [];
+const isExternal = (href: string) => /^https?:/.test(href);
+---
+
+<article class="entry" id={id}>
+  <div class="entry-top">
+    <h3>{title}</h3>
+    {status && <span class="tag">{status}</span>}
+  </div>
+  {metaParts.length > 0 && <p class="entry-meta">{metaParts.map((m) => <span>{m}</span>)}</p>}
+  <div class="prose"><slot /></div>
+  {links.length > 0 && (
+    <ul class="entry-links">
+      {links.map((l) => (
+        <li><a href={l.href} rel={isExternal(l.href) ? 'noopener' : undefined}>{l.label}{isExternal(l.href) && <Icon name="external" size={14} />}</a></li>
+      ))}
+    </ul>
+  )}
+</article>

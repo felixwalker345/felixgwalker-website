@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import Related from '../components/Related.astro';
+import Icon from '../components/Icon.astro';
+import { LINKS, SITE } from '../data/site';
+---
+
+<BaseLayout title="CV" description="Education, experience, awards, and certifications of Felix Walker.">
+  <PageHead eyebrow="CV" title="Curriculum vitae" lede="A summary of the record. The PDF is the version to send on.">
+    <a class="btn btn--primary" href={SITE.cv} download><Icon name="download" size={18} />Download CV (PDF)</a>
+  </PageHead>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label"><h2>Education</h2></div>
+      <ul class="timeline">
+        <li><span class="when">2026 to present</span><div class="what"><strong>BSc Biochemistry</strong><p><a href={LINKS.glasgow} rel="noopener">University of Glasgow</a></p></div></li>
+        <li><span class="when">2016 to 2022</span><div class="what"><strong>James Gillespie's High School, Edinburgh</strong><p>Advanced Highers in Biology, Chemistry, and History. Highers: five As and a B.</p></div></li>
+        <li><span class="when">2014 to 2016</span><div class="what"><strong>St Mary's Music School, Edinburgh</strong></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label"><h2>Experience</h2></div>
+      <ul class="timeline">
+        <li><span class="when">2026</span><div class="what"><strong>Research placement, Open Targets</strong><p>Remote, with EMBL-EBI and the Wellcome Sanger Institute. Human genetics and genomics. Supervisor: Tobi Alegbe.</p></div></li>
+        <li><span class="when">2026 to present</span><div class="what"><strong>AI biology consultant, Mercor</strong></div></li>
+        <li><span class="when">2026 to present</span><div class="what"><strong>Founder and editor, Biome</strong><p><a href={LINKS.biome} rel="noopener">Independent writing publication</a></p></div></li>
+        <li><span class="when">2025 to present</span><div class="what"><strong>Co-founder, Benchwork Agency</strong><p><a href={LINKS.benchwork} rel="noopener">Automation and CRM systems for UK trades</a></p></div></li>
+        <li><span class="when">2024 to present</span><div class="what"><strong>Piper, Royal Edinburgh Military Tattoo</strong><p>Castle Esplanade. Pooley Sword nominee 2024 and 2025. 2026 Australia and New Zealand tour.</p></div></li>
+        <li><span class="when">Nov 2024</span><div class="what"><strong>Lone Piper, national Armistice Day service</strong><p>Scottish National War Memorial, Edinburgh Castle.</p></div></li>
+        <li><span class="when">Jun to Aug 2024</span><div class="what"><strong>Officer Cadet, British Army</strong><p>Ceremonial duties with the Scottish National Infantry Yeomanry Pipes and Drums.</p></div></li>
+        <li><span class="when">Nov 2023 to present</span><div class="what"><strong>Assistant tutor, James Gillespie's High School pipe band</strong></div></li>
+        <li><span class="when">Founder</span><div class="what"><strong>Ceòlmhor</strong><p><a href={LINKS.ceolmhor} rel="noopener">Piping performance and tuition</a></p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label"><h2>Certifications</h2></div>
+      <ul class="timeline">
+        <li><span class="when">2025</span><div class="what"><strong>NIH Principles and Practice of Clinical Research</strong></div></li>
+        <li><span class="when">2025</span><div class="what"><strong>ICH-GCP E6(R2)</strong><p>The Global Health Network</p></div></li>
+        <li><span class="when">2025</span><div class="what"><strong>Human Subjects Protection</strong><p>Advarra</p></div></li>
+        <li><span class="when">2025</span><div class="what"><strong>Introductory Bioinformatics</strong><p>EMBL-EBI</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label"><h2>Sport and interests</h2></div>
+      <ul class="timeline">
+        <li><span class="when">Dec 2024</span><div class="what"><strong>Scottish National Short Course Championships, finalist</strong><p>Warrender Baths Club</p></div></li>
+        <li><span class="when">Apr 2024</span><div class="what"><strong>British Universities Swimming League, finalist</strong></div></li>
+        <li><span class="when">Present</span><div class="what"><strong>Shinty, Edinburgh University</strong></div></li>
+        <li><span class="when">Languages</span><div class="what"><strong>English and Scottish Gàidhlig, both native</strong></div></li>
+        <li><span class="when">Music</span><div class="what"><strong>Piano, ABRSM Grade 5</strong></div></li>
+      </ul>
+    </div>
+  </section>
+  <Related items={[{ href: '/research', title: 'Research', text: 'The detail behind each entry.' },{ href: '/piping', title: 'Piping', text: 'Performance record in full.' },{ href: '/ventures', title: 'Ventures', text: 'Ceòlmhor, Benchwork, and Biome.' }]} />
+</BaseLayout>

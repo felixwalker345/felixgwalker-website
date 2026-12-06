@@ -1,52 +1,25 @@
-# felixgwalker.com
+# Felix Walker, personal site
 
-Personal academic and research site for Felix Walker. Built in Astro, deployed to Cloudflare Pages.
+Personal site for Felix Walker. Astro, static output, deployed to Cloudflare Pages.
 
----
-
-## Running locally
+## Run
 
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:4321
+npm run build    # output in dist/
 ```
 
-Visit `http://localhost:4321`.
+## Deploy (Cloudflare Pages)
 
-## Building for production
+Build command `npm run build`, output directory `dist`, Node 18 or later. Pushing to `main` deploys.
 
-```bash
-npm run build
-```
+The domain is set once, as `site` in `astro.config.mjs` (currently https://felixgwalker.com). When felixwalker.scot is added to the Cloudflare Pages project, change `site` there; canonical URLs, the sitemap, robots.txt, and the structured data all follow it.
 
-Output goes to `dist/`. Preview with `npm run preview`.
+## Edit
 
-## Deploying to Cloudflare Pages
-
-Connect the GitHub repository to Cloudflare Pages with:
-
-- **Build command:** `npm run build`
-- **Build output directory:** `dist`
-- **Node.js version:** 18 or later (set in environment variables: `NODE_VERSION = 18`)
-
-No server runtime is required — the output is fully static.
-
-## Dropping your CV
-
-Place your CV file at `public/cv.pdf`. The contact section links to `/cv.pdf` with the `download` attribute.
-Any file placed in `public/` is served at its root path.
-
-## Updating content
-
-All content lives in `src/pages/index.astro`. Each section is commented with its strand letter (F E L I X G W A L K E R).
-Edit the prose inside the `section-body` div for the relevant section, then rebuild.
-
-Colour tokens, type scale, and spacing are all in `src/styles/global.css` under the `:root {}` block at the top.
-
-## Stack
-
-- [Astro](https://astro.build) — static site generation
-- [GSAP + ScrollTrigger](https://gsap.com) — strand reveal and section entrance animations
-- [Lenis](https://lenis.darkroom.engineering) — smooth scroll (desktop only; mobile uses native)
-- Newsreader Variable and JetBrains Mono Variable via [@fontsource-variable](https://fontsource.org) — self-hosted, no Google CDN
-- Vanilla CSS with custom properties — no Tailwind, no CSS-in-JS
+- Pages are in `src/pages/`. Each is plain prose inside `Entry` blocks.
+- Site name, email, nav, and every outbound link are in `src/data/site.ts`. Set `LINKS.linkedin` there and it appears in the footer, home page, and the schema `sameAs` list.
+- Person and WebSite structured data (JSON-LD) is built in `src/layouts/BaseLayout.astro`.
+- Colours, type, and spacing are tokens at the top of `src/styles/global.css`. Light and dark modes follow the system setting.
+- The CV PDF lives in `public/`. Update `SITE.cv` in `src/data/site.ts` when you replace it.

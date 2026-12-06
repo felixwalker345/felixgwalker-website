@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import Related from '../components/Related.astro';
+import Entry from '../components/Entry.astro';
+import { LINKS } from '../data/site';
+---
+
+<BaseLayout title="Piping" description="Felix Walker's Highland piping: the Royal Edinburgh Military Tattoo, solo and ceremonial work, tuition, and composition.">
+  <PageHead
+    eyebrow="Piping"
+    title="Performance, tuition, and new tunes."
+    lede="I am a professional Highland piper. The Tattoo is the largest stage, and Ceòlmhor is where the rest of it lives."
+  />
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label"><h2>Performance</h2></div>
+      <div class="entries">
+        <Entry title="Royal Edinburgh Military Tattoo" meta="Pipes and Drums · Castle Esplanade · Since 2024" links={[{ label: 'The Tattoo', href: LINKS.tattoo }]}>
+          <p>
+            I perform nightly each August on the Castle Esplanade before around nine thousand people in the stands, and a global
+            broadcast audience. I was nominated for the Pooley Sword in 2024 and 2025, and selected for the 2026 Australia and New Zealand tour.
+          </p>
+        </Entry>
+        <Entry title="Lone Piper, Armistice Day" meta="Scottish National War Memorial · November 2024">
+          <p>
+            I was the Lone Piper at the national Armistice Day service at the Scottish National War Memorial in Edinburgh Castle.
+          </p>
+        </Entry>
+        <Entry title="Engagements" meta="Across Scotland">
+          <p>
+            Professional work at Stirling Castle, Burns Cottage for the National Trust for Scotland, and the New Club in Edinburgh.
+            In summer 2024 I served as an Officer Cadet with the British Army and performed ceremonial duties with the Scottish National
+            Infantry Yeomanry Pipes and Drums.
+          </p>
+        </Entry>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label"><h2>Tuition</h2></div>
+      <div class="entries">
+        <Entry title="Ceòlmhor" meta="Tuition and performance" links={[{ label: 'ceolmhor.scot', href: LINKS.ceolmhor }]}>
+          <p>
+            I teach students across Scotland and internationally, and book performances through Ceòlmhor.
+            Since November 2023 I have also been assistant tutor to the pipe band at James Gillespie's High School,
+            teaching beginner pipers and drummers every week.
+          </p>
+        </Entry>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label"><h2>Composition</h2></div>
+      <div class="entries">
+        <Entry title="The Stromness Air" meta="Slow air for two pipers" status="Composed">
+          <p>
+            A two-part slow air with a counterpointed harmony for two pipers. I am building it into a set called
+            <em>Daniel's</em> with the jig <em>Trip o' the Trows</em> and the reel <em>Daniel Kirkpatrick's</em>.
+          </p>
+        </Entry>
+        <Entry title="Brass and pipe band" meta="Hybrid arrangement" status="In development">
+          <p>A pipe band and brass composition built around a thirty-two bar lead melody.</p>
+        </Entry>
+        <Entry title="Commissions" meta="Through Ceòlmhor" links={[{ label: 'Ask about a commission', href: LINKS.ceolmhor }]}>
+          <p>I compose to commission for events, ceremonies, and individuals.</p>
+        </Entry>
+      </div>
+    </div>
+  </section>
+  <Related items={[{ href: '/gaidhlig', title: 'Gàidhlig', text: 'Canntaireachd and the language of the tradition.' },{ href: '/ventures', title: 'Ventures', text: 'Ceòlmhor, tuition, and commissions.' },{ href: '/writing', title: 'Writing', text: 'The Tattoo feature, To Call Us Home.' }]} />
+</BaseLayout>

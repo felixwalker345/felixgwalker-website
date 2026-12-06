@@ -1,386 +1,197 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { LINKS, SITE } from '../data/site';
 
-// Sequence text for the X-section background, doubled for seamless loop.
-// A, T, C, G arranged in rows to evoke alignment data at ~3% opacity.
-const seq = `ATCGATCGTAGCTAGCTATCGATCGATCGATCGATCGTAGCTAGCTAGCTATCGATCGATCGTAGCTAGCTAGCTATCGATCGTAGCTAGCTATCGATCGTAGCTATCGATCGATCGTAGCTAGCTAGCTATCG
-GCTAGCTAGCTATCGATCGATCGATCGTAGCTAGCTAGCTATCGATCGATCGTAGCTAGCTAGCTATCGATCGATCGATCGTAGCTAGCTAGCTATCGATCGTAGCTAGCTAGCTATCGATCGATCG
-TACGATCGATCGTAGCTAGCTATCGATCGATCGATCGATCGTAGCTAGCTAGCTATCGATCGATCGTAGCTAGCTAGCTATCGATCGATCGATCGTAGCTAGCTATCGATCG
-ATGCATGCATGCTAGCTAGCTATCGATCGATCGTAGCTAGCTATCGATCGATCGTAGCTAGCTAGCTATCGATCGATCGATCGTAGCTAGCTATCGATCG
-CGTAGCTAGCTATCGATCGATCGATCGTAGCTAGCTAGCTATCGATCGATCGTAGCTAGCTAGCTATCGATCGATCGATCGTAGCTAGCTATCGATCGATCG
-ATCGATCGTAGCTAGCTATCGATCGATCGATCGATCGTAGCTAGCTAGCTATCGATCGATCGTAGCTAGCTAGCTATCGATCGTAGCTAGCTATCGATCG
-GCTAGCTATCGATCGTAGCTAGCTAGCTATCGATCGATCGTAGCTAGCTAGCTATCGATCGATCGATCGTAGCTAGCTAGCTATCGATCGATCG
-TACGTAGCTAGCTATCGATCGATCGATCGTAGCTAGCTAGCTATCGATCGATCGTAGCTAGCTAGCTATCGATCGATCG
-ATCGATCGTAGCTAGCTATCGATCGATCGATCGATCGTAGCTAGCTAGCTATCGATCGATCGTAGCTAGCTAGCTATCGATCGTAGCTAGCTATCGATCGTAGCTATCGATCGATCGTAGCTAGCTAGCTATCG
-GCTAGCTAGCTATCGATCGATCGATCGTAGCTAGCTAGCTATCGATCGATCGTAGCTAGCTAGCTATCGATCGATCGATCGTAGCTAGCTAGCTATCGATCGTAGCTAGCTAGCTATCGATCGATCG
-TACGATCGATCGTAGCTAGCTATCGATCGATCGATCGATCGTAGCTAGCTAGCTATCGATCGATCGTAGCTAGCTAGCTATCGATCGATCGATCGTAGCTAGCTATCGATCG
-ATGCATGCATGCTAGCTAGCTATCGATCGATCGTAGCTAGCTATCGATCGATCGTAGCTAGCTAGCTATCGATCGATCGATCGTAGCTAGCTATCGATCG
-CGTAGCTAGCTATCGATCGATCGATCGTAGCTAGCTAGCTATCGATCGATCGTAGCTAGCTAGCTATCGATCGATCGATCGTAGCTAGCTATCGATCGATCG
-ATCGATCGTAGCTAGCTATCGATCGATCGATCGATCGTAGCTAGCTAGCTATCGATCGATCGTAGCTAGCTAGCTATCGATCGTAGCTAGCTATCGATCG
-GCTAGCTATCGATCGTAGCTAGCTAGCTATCGATCGATCGTAGCTAGCTAGCTATCGATCGATCGATCGTAGCTAGCTAGCTATCGATCGATCG`;
+const places = [
+  'Open Targets',
+  'EMBL-EBI',
+  'Wellcome Sanger Institute',
+  'University of Glasgow',
+  'Royal Edinburgh Military Tattoo',
+  'National Trust for Scotland',
+  'Stirling Castle',
+];
 
-// Double for seamless scroll
-const seqBg = seq + '\n' + seq;
+const strands = [
+  {
+    href: '/research', icon: 'helix', title: 'Research', wide: true,
+    text: 'Genomics and computational biology, from a placement at Open Targets to open-source tools and a preregistered study of how birds learn their songs.',
+    items: [
+      ['Open Targets placement, 2026', '/research#open-targets'],
+      ['Lorg, a bioinformatics toolkit on PyPI', '/research#lorg'],
+      ['Syrinx, a registered report on song learning', '/research#syrinx'],
+      ['Two papers on biosecurity governance', '/research#biosecurity-governance'],
+    ],
+  },
+  {
+    href: '/piping', icon: 'music', title: 'Piping',
+    text: 'Professional Highland piper. I perform at the Tattoo, teach, and compose.',
+    items: [
+      ['Royal Edinburgh Military Tattoo', '/piping#royal-edinburgh-military-tattoo'],
+      ['Lone Piper, Armistice Day 2024', '/piping#lone-piper-armistice-day'],
+      ['The Stromness Air', '/piping#the-stromness-air'],
+    ],
+  },
+  {
+    href: '/writing', icon: 'pen', title: 'Writing',
+    text: 'Narrative history, literary nonfiction, and essays on biology.',
+    items: [
+      ['A Seam of Gold', '/writing#a-seam-of-gold'],
+      ['With Profound Regret', '/writing#with-profound-regret'],
+      ['To Call Us Home', '/writing#to-call-us-home'],
+    ],
+  },
+  {
+    href: '/gaidhlig', icon: 'ga', title: 'Gàidhlig',
+    text: 'A native speaker, bringing the language into film, music, and writing.',
+    items: [
+      ['An t-Uisge Beò, a short film', '/gaidhlig#an-t-uisge-beo'],
+      ['Writing in Gàidhlig', '/gaidhlig#writing-in-gaidhlig'],
+    ],
+  },
+  {
+    href: '/ventures', icon: 'briefcase', title: 'Ventures',
+    text: 'Three small ventures, each with its own site.',
+    items: [
+      ['Ceòlmhor', LINKS.ceolmhor],
+      ['Benchwork Agency', LINKS.benchwork],
+      ['Biome', LINKS.biome],
+    ],
+  },
+];
+
+const stats = [
+  ['9,000', 'people a night in the stands at the Tattoo'],
+  ['20+', 'tools in Lorg, my Python toolkit'],
+  ['2', 'native languages, English and Gàidhlig'],
+  ['3', 'books in progress'],
+];
+
+const now = [
+  ['Studying', 'BSc Biochemistry at the University of Glasgow'],
+  ['Research', 'Finished a remote placement at Open Targets in July 2026'],
+  ['Team', 'Synwave, the University of Glasgow iGEM team'],
+  ['Performing', 'The Royal Edinburgh Military Tattoo, every August'],
+  ['Writing', 'A Seam of Gold, With Profound Regret, and essays for Biome'],
+  ['Building', 'Lorg and Ariadne, two open-source bioinformatics tools'],
+];
+
+const floaties = [
+  { icon: 'helix', style: 'top: 20%; left: 7%;' },
+  { icon: 'tartan', style: 'top: 54%; left: 4%;' },
+  { icon: 'pen', style: 'top: 80%; left: 13%;' },
+  { icon: 'music', style: 'top: 17%; right: 9%;' },
+  { icon: 'ga', style: 'top: 50%; right: 5%;' },
+  { icon: 'code', style: 'top: 78%; right: 14%;' },
+];
+
+const isExternal = (href: string) => /^https?:/.test(href);
 ---
 
 <BaseLayout>
-
-  <!-- ── STRAND NAVIGATION ──────────────────────────────────────── -->
-  <!-- Fixed vertical spine; GSAP populates letters on scroll. -->
-  <nav class="strand" aria-label="Section navigation">
-    <div class="strand-line" aria-hidden="true"></div>
-
-    <button class="strand-letter" data-target="syrinx"      data-tooltip="Syrinx"          aria-label="Navigate to Syrinx">F</button>
-    <button class="strand-letter" data-target="biotech"     data-tooltip="Toolkit"          aria-label="Navigate to biotech-tools">E</button>
-    <button class="strand-letter" data-target="biome"       data-tooltip="The Biome"        aria-label="Navigate to The Biome">L</button>
-    <button class="strand-letter" data-target="research"    data-tooltip="Research"         aria-label="Navigate to Further research">I</button>
-    <button class="strand-letter" data-target="pattern"     data-tooltip="Pattern"          aria-label="Navigate to Pattern, transmission, inheritance">X</button>
-    <button class="strand-letter" data-target="seam"        data-tooltip="A Seam of Gold"   aria-label="Navigate to A Seam of Gold">G</button>
-    <button class="strand-letter" data-target="film"        data-tooltip="An t-Uisge Beò"   aria-label="Navigate to An t-Uisge Beò">W</button>
-    <button class="strand-letter" data-target="performance" data-tooltip="Performance"      aria-label="Navigate to Performance">A</button>
-    <button class="strand-letter" data-target="practice"    data-tooltip="Practice"         aria-label="Navigate to Practice">L</button>
-    <button class="strand-letter" data-target="background"  data-tooltip="Background"       aria-label="Navigate to Background">K</button>
-    <button class="strand-letter" data-target="contact"     data-tooltip="Contact"          aria-label="Navigate to Contact">E</button>
-  </nav>
-
-  <main>
-
-    <!-- ── HERO ──────────────────────────────────────────────────── -->
-    <section id="hero" class="section section--hero" aria-labelledby="hero-name">
+  <section class="hero">
+    <div class="backdrop" aria-hidden="true"></div>
+    {floaties.map((f) => (
+      <span class="floaty" style={f.style} aria-hidden="true">
+        {f.icon === 'tartan' ? <span class="tartan"></span> : <Icon name={f.icon} size={22} />}
+      </span>
+    ))}
+    <div class="wrap">
       <div class="hero-inner">
-        <h1 class="hero-name hero-animate" id="hero-name">Felix Walker</h1>
-        <p class="hero-claim hero-animate">
-          Some people study living systems. Some
-          <span class="accent">build&nbsp;tools&nbsp;to&nbsp;understand&nbsp;them</span>.
-          I'm trying to do both before I graduate.
+        <p class="badge rise" style="--d: 0"><span class="badge-tag">Now</span>Reading Biochemistry at Glasgow</p>
+        <h1>
+          <span class="h-name rise" style="--d: 1">Felix Walker</span>
+          <span class="h-role rise" style="--d: 2">biochemist, piper, and writer</span>
+        </h1>
+        <p class="hero-lede rise" style="--d: 3">
+          I study living systems, build open-source tools for genomics, pipe with the Royal Edinburgh Military Tattoo,
+          and write history and essays. This site has the detail on all of it.
         </p>
-        <span class="hero-rule hero-animate" aria-hidden="true"></span>
-        <p class="hero-location hero-animate">Edinburgh · 2026</p>
+        <div class="actions rise" style="--d: 4">
+          <a class="btn btn--primary" href="/about">Read about me <Icon name="arrow" size={18} /></a>
+          <a class="btn" href={SITE.cv} download><Icon name="download" size={18} />Download CV</a>
+        </div>
+        <ul class="elsewhere rise" style="--d: 5">
+          <li><a href={LINKS.github} rel="noopener">GitHub <Icon name="external" size={14} /></a></li>
+          {LINKS.linkedin && <li><a href={LINKS.linkedin} rel="noopener">LinkedIn <Icon name="external" size={14} /></a></li>}
+          <li><a href={LINKS.biome} rel="noopener">Biome <Icon name="external" size={14} /></a></li>
+          <li><a href={LINKS.ceolmhor} rel="noopener">Ceòlmhor <Icon name="external" size={14} /></a></li>
+        </ul>
       </div>
-      <span class="hero-scroll-indicator" aria-hidden="true">↓ scroll</span>
-    </section>
+    </div>
+  </section>
 
+  <section class="places" aria-label="Where I have studied, worked, and performed">
+    <div class="wrap">
+      <p>Where I have studied, worked, and performed</p>
+      <ul>{places.map((p) => <li>{p}</li>)}</ul>
+    </div>
+  </section>
 
-    <!-- ── F · SYRINX ────────────────────────────────────────────── -->
-    <section id="syrinx" class="section" data-section="0" aria-labelledby="syrinx-title">
-      <div class="section-inner">
-        <div class="section-heading-group reveal">
-          <span class="section-mark" aria-hidden="true">F</span>
-          <h2 class="section-title" id="syrinx-title">Syrinx</h2>
-          <p class="section-subtitle">Manuscript in preparation · Stage 1 Registered Report · 2026</p>
-        </div>
-
-        <div class="section-body reveal">
-          <p>
-            A single-author methodological framework for the comparative biology of vocal learning.
-            Syrinx encodes avian song as symbolic sequence data and applies tools from genomic bioinformatics
-            — pairwise sequence alignment with empirically derived substitution matrices,
-            distance-based phylogenetic reconstruction, and an error-controlled inferential pipeline
-            built around multiple regression on distance matrices — to the question of whether
-            evolutionary history constrains the cultural transmission of song.
-          </p>
-          <p>
-            Three preregistered hypotheses are tested across three biological scales.
-            At the genus scale, acoustic distance is regressed against molecular phylogenetic distance
-            across the leaf-warbler genus <em>Phylloscopus</em> (c. 80 species).
-            At the UK scale, regional acoustic diversity in <em>Phylloscopus trochilus</em> is tested
-            against 1995-baseline BTO Breeding Bird Survey trends, predicting that declining regions show
-            reduced acoustic diversity through demographic erosion of the tutor pool.
-            At the within-population scale, dialect structure is tested against geographic isolation,
-            extending the chaffinch dialect paradigm of Lachlan &amp; Slater (2003) to a new species
-            using sequence-alignment-derived rather than feature-correlation-derived distance measures.
-          </p>
-          <p>
-            Implemented in Python 3.11 with an R backend for the MRM and PGLS components.
-            Operates on publicly available Xeno-canto recordings on standard hardware.
-            Released open-source.
-          </p>
-        </div>
-
-        <p class="syrinx-coda reveal">
-          <em>The syrinx is the vocal organ of songbirds. It is also what Pan made his pipes from.</em>
-        </p>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Where to start</h2>
+        <p>Each page goes into more detail than LinkedIn or a CV can. Pick a thread.</p>
       </div>
-    </section>
-
-
-    <!-- ── E · BIOTECH-TOOLS ─────────────────────────────────────── -->
-    <section id="biotech" class="section" data-section="1" aria-labelledby="biotech-title">
-      <div class="section-inner">
-        <div class="section-heading-group reveal">
-          <span class="section-mark" aria-hidden="true">E</span>
-          <h2 class="section-title section-title--mono" id="biotech-title">biotech-tools</h2>
-          <p class="section-subtitle">Computational biology toolkit · 2025 – present</p>
-        </div>
-
-        <div class="section-body reveal">
-          <p>
-            A modular suite of more than twenty bioinformatics tools spanning conservation genomics,
-            CRISPR analysis, ancient DNA processing, and genomic reconstruction modelling.
-            Tools currently include a Genomic Resurrection Readiness Scorer
-            (developed initially against the thylacine / Tasmanian devil case),
-            a CRISPR Base Editor Window Visualiser, a Horizontal Gene Transfer Risk Assessor,
-            a Synonymous Variant Scorer, and an Ancient DNA Damage Classifier,
-            alongside infrastructure for sequence handling, comparative annotation,
-            and pipeline composition.
-          </p>
-        </div>
-
-        <a href="https://github.com/felixwalker345" class="inline-link reveal" target="_blank" rel="noopener noreferrer">
-          View on GitHub →
-        </a>
+      <div class="bento">
+        {strands.map((s) => (
+          <article class={`tile${s.wide ? ' span-2' : ''}`}>
+            <span class="tile-icon"><Icon name={s.icon} size={22} /></span>
+            <h3><a href={s.href}>{s.title}</a></h3>
+            <p>{s.text}</p>
+            <ul class="tile-list">
+              {s.items.map(([label, href]) => (
+                <li>
+                  <a href={href} rel={isExternal(href) ? 'noopener' : undefined}>
+                    {label}
+                    <Icon name={isExternal(href) ? 'external' : 'arrow'} size={16} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a class="tile-more" href={s.href}>Go to {s.title} <Icon name="arrow" size={16} /></a>
+          </article>
+        ))}
       </div>
-    </section>
+    </div>
+  </section>
 
+  <section class="stats" aria-label="In numbers">
+    <div class="wrap">
+      <ul>
+        {stats.map(([n, l]) => (
+          <li><span class="stat-num">{n}</span><span class="stat-label">{l}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
-    <!-- ── L · THE BIOME ─────────────────────────────────────────── -->
-    <section id="biome" class="section" data-section="2" aria-labelledby="biome-title">
-      <div class="section-inner">
-        <div class="section-heading-group reveal">
-          <span class="section-mark" aria-hidden="true">L</span>
-          <h2 class="section-title" id="biome-title">The Biome</h2>
-          <p class="section-subtitle">Independent science publication · Founder and editor · 2026 – present</p>
-        </div>
-
-        <div class="section-body reveal">
-          <p>
-            An independent biology publication featuring long-form scientific exploration and short-form essays.
-            The Biome runs original writing on questions in genomics, evolution, ecology,
-            and the methods of the biological sciences,
-            edited to a register that takes both rigour and prose seriously.
-          </p>
-        </div>
-
-        <a href="https://thebiome.cc" class="inline-link reveal" target="_blank" rel="noopener noreferrer">
-          thebiome.cc →
-        </a>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What I'm doing now</h2>
+        <p>Updated December 2026.</p>
       </div>
-    </section>
-
-
-    <!-- ── I · RESEARCH & TRAINING ──────────────────────────────── -->
-    <section id="research" class="section" data-section="3" aria-labelledby="research-title">
-      <div class="section-inner">
-        <div class="section-heading-group reveal">
-          <span class="section-mark" aria-hidden="true">I</span>
-          <h2 class="section-title" id="research-title">Further research and training</h2>
-        </div>
-
-        <div class="section-body reveal">
-          <p>
-            An ongoing literature review of CRISPR mechanisms, therapeutic applications,
-            and ethical considerations, drawing on primary literature and emerging clinical trial data.
-            Independent practical work in DNA barcoding for biodiversity studies, including
-            nucleic acid extraction, PCR amplification, and COI sequence analysis using BLAST
-            and reference databases. The full Rosalind bioinformatics problem set completed.
-          </p>
-        </div>
-
-        <div class="cert-block reveal">
-          <span class="cert-label">Certifications</span>
-          <pre class="cert-list">NIH · Principles &amp; Practice of Clinical Research · 2025
-ICH-GCP E6(R2) · The Global Health Network · 2025
-Human Subjects Protection · Advarra · 2025
-Introductory Bioinformatics · EMBL-EBI · 2025</pre>
-        </div>
+      <div class="card" style="max-width: 48rem; margin: 0 auto;">
+        <ul class="now">
+          {now.map(([k, v]) => (
+            <li><span class="k">{k}</span><span>{v}</span></li>
+          ))}
+        </ul>
       </div>
-    </section>
+    </div>
+  </section>
 
-
-    <!-- ── X · PATTERN, TRANSMISSION, INHERITANCE ───────────────── -->
-    <!--
-      This section carries a barely-visible scrolling sequence background.
-      The prose is the argument; the backdrop is the undertone.
-    -->
-    <section id="pattern" class="section section--x" data-section="4" aria-labelledby="pattern-title">
-      <div class="x-bg" aria-hidden="true">
-        <div class="x-bg-track">{seqBg}</div>
+  <section class="wrap">
+    <div class="cta">
+      <h2>Get in touch</h2>
+      <p>Email me about research, writing, or anything else. To book a piper or commission a tune, go through Ceòlmhor.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href={`mailto:${SITE.email}`}><Icon name="mail" size={18} />Email me</a>
+        <a class="btn" href={LINKS.ceolmhor} rel="noopener">Book a piper <Icon name="external" size={16} /></a>
       </div>
-
-      <div class="section-inner">
-        <div class="section-heading-group reveal">
-          <span class="section-mark" aria-hidden="true">X</span>
-          <h2 class="section-title" id="pattern-title">Pattern, transmission, inheritance</h2>
-        </div>
-
-        <div class="section-body reveal">
-          <p>
-            A thread runs through this work.
-            <em>Syrinx</em> asks whether evolutionary history constrains the cultural transmission of song.
-            Highland piping is one of the most disciplined oral transmission traditions in Europe,
-            carried forward through canntaireachd and lineage teaching for three centuries.
-            <em>A Seam of Gold</em> — the book — is a history of what one industrial community
-            inherited and what it passed on.
-            <em>An t-Uisge Beò</em> is in Gàidhlig, a language whose continuation depends on the kind of
-            intergenerational transmission the song-learning literature would recognise.
-            The Genomic Resurrection Readiness Scorer is a tool for assessing what can be recovered
-            when a lineage breaks.
-            The CRISPR work is, at its base, about deliberate edits to what gets inherited.
-          </p>
-          <p>
-            The questions are continuous across the domains, even when the methods are not.
-          </p>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ── G · A SEAM OF GOLD ────────────────────────────────────── -->
-    <section id="seam" class="section" data-section="5" aria-labelledby="seam-title">
-      <div class="section-inner">
-        <div class="section-heading-group reveal">
-          <span class="section-mark" aria-hidden="true">G</span>
-          <h2 class="section-title" id="seam-title">A Seam of Gold</h2>
-          <p class="section-subtitle">Literary nonfiction · In progress · 2025 – present</p>
-        </div>
-
-        <div class="section-body reveal">
-          <p>
-            Literary nonfiction on East Fife Football Club's 1938 Scottish Cup victory —
-            the only occasion a non-top-flight club has won the trophy —
-            set against the industrial history of the Levenmouth coalfield
-            and the community that produced the team.
-            Written in the register of John Prebble's long-form histories of Scotland.
-          </p>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ── W · AN T-UISGE BEÒ ────────────────────────────────────── -->
-    <section id="film" class="section" data-section="6" aria-labelledby="film-title">
-      <div class="section-inner">
-        <div class="section-heading-group reveal">
-          <span class="section-mark" aria-hidden="true">W</span>
-          <h2 class="section-title" id="film-title">An t-Uisge Beò</h2>
-          <p class="section-subtitle">Gàidhlig short film · Writing, direction, original score · 2026 – present</p>
-        </div>
-
-        <div class="section-body reveal">
-          <p>
-            A Gàidhlig-language short film entered to FilmG, Scotland's national Gaelic film competition.
-            Written and directed, with original score composed for the piece.
-          </p>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ── A · PERFORMANCE ───────────────────────────────────────── -->
-    <section id="performance" class="section" data-section="7" aria-labelledby="performance-title">
-      <div class="section-inner">
-        <div class="section-heading-group reveal">
-          <span class="section-mark" aria-hidden="true">A</span>
-          <h2 class="section-title" id="performance-title">Performance</h2>
-        </div>
-
-        <div class="section-body reveal">
-          <p>
-            Performs nightly with the Royal Edinburgh Military Tattoo before approximately
-            9,000 live audience members and a global broadcast audience.
-            Pooley Sword nominee in 2024 and 2025; selected for the 2026 Australia and New Zealand tour.
-          </p>
-          <p>
-            Lone Piper at the national Armistice Day Service at the Scottish National War Memorial,
-            Edinburgh Castle, November 2024.
-          </p>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ── L · PRACTICE ─────────────────────────────────────────── -->
-    <section id="practice" class="section" data-section="8" aria-labelledby="practice-title">
-      <div class="section-inner">
-        <div class="section-heading-group reveal">
-          <span class="section-mark" aria-hidden="true">L</span>
-          <h2 class="section-title" id="practice-title">Practice</h2>
-        </div>
-
-        <div class="section-body reveal">
-          <p>
-            Founder and operator of Ceòlmhor, an independent piping performance and tuition enterprise,
-            with professional engagements across Scotland including Stirling Castle,
-            Burns Cottage (National Trust for Scotland), and the New Club, Edinburgh.
-            Students taught across Scotland and internationally.
-          </p>
-          <p>
-            Served as an Officer Cadet with the British Army (June–August 2024),
-            performing ceremonial duties with the Scottish National Infantry Yeomanry Pipes and Drums.
-          </p>
-          <p>
-            Assistant tutor at James Gillespie's High School pipe band since November 2023,
-            providing weekly instruction and mentorship to beginner pipers and drummers.
-          </p>
-        </div>
-
-        <a href="https://ceolmhor.scot" class="inline-link reveal" target="_blank" rel="noopener noreferrer">
-          ceolmhor.scot →
-        </a>
-      </div>
-    </section>
-
-
-    <!-- ── K · BACKGROUND ───────────────────────────────────────── -->
-    <section id="background" class="section" data-section="9" aria-labelledby="background-title">
-      <div class="section-inner">
-        <div class="section-heading-group reveal">
-          <span class="section-mark" aria-hidden="true">K</span>
-          <h2 class="section-title" id="background-title">Background</h2>
-        </div>
-
-        <div class="section-body reveal">
-          <p>
-            Reading Biochemistry at the University of Glasgow from September 2026.
-            Educated at St Mary's Music School, Edinburgh (2014–2016),
-            then James Gillespie's High School, Edinburgh (2016–2022) —
-            Advanced Highers in Biology, Chemistry, and History;
-            Highers, five As and a B.
-          </p>
-          <p>
-            Competitive swimmer at Warrender Baths Club.
-            Scottish National Short Course Championships finalist, December 2024;
-            British Universities Swimming League finalist, April 2024.
-          </p>
-          <p>
-            Native speaker of English and Scottish Gàidhlig.
-            Piano to ABRSM Grade 5.
-            Co-founder of <a href="https://benchwork.agency" class="inline-link inline-link--body" target="_blank" rel="noopener noreferrer">Benchwork Agency</a>,
-            an automation and CRM systems business serving UK trades.
-          </p>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ── E · CONTACT ───────────────────────────────────────────── -->
-    <section id="contact" class="section" data-section="10" aria-labelledby="contact-title">
-      <div class="section-inner">
-        <div class="section-heading-group reveal">
-          <span class="section-mark" aria-hidden="true">E</span>
-          <h2 class="contact-heading" id="contact-title">Contact</h2>
-        </div>
-
-        <nav class="contact-links reveal" aria-label="Contact links">
-          <a href="mailto:felixwalker345@gmail.com" class="contact-link">felixwalker345@gmail.com</a>
-          <a href="https://github.com/felixwalker345" class="contact-link" target="_blank" rel="noopener noreferrer">github.com/felixwalker345</a>
-          <a href="/FelixWalker_CV_28-05-2026.pdf" class="contact-link" download>CV (PDF)</a>
-        </nav>
-
-        <span class="hairline reveal" aria-hidden="true"></span>
-
-        <div class="colophon reveal">
-          <p>Felix Walker · Edinburgh · 2026</p>
-          <p>Built in Astro · Set in Newsreader and JetBrains Mono</p>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Bundle: GSAP + ScrollTrigger + Lenis + strand choreography -->
-  <script>
-    import '../scripts/main.js';
-  </script>
-
+    </div>
+  </section>
 </BaseLayout>

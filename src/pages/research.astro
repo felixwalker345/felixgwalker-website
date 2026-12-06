@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import Related from '../components/Related.astro';
+import Entry from '../components/Entry.astro';
+import { LINKS } from '../data/site';
+---
+
+<BaseLayout title="Research" description="Research, software, and policy work by Felix Walker: Open Targets, Syrinx, Lorg, Ariadne, and biosecurity governance.">
+  <PageHead
+    eyebrow="Research"
+    title="Genomics, software, and the questions between them."
+    lede="Placements, open-source tools, a preregistered methods project, and policy papers. Some of this is finished, and some is still in progress. Each entry says which."
+  />
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label"><h2>Placement</h2></div>
+      <div class="entries">
+        <Entry
+          title="Open Targets"
+          meta="Remote research placement · July 2026"
+          status="Completed"
+          links={[{ label: 'Open Targets', href: LINKS.openTargets }]}
+        >
+          <p>
+            An informal remote placement with the Open Targets team at EMBL-EBI and the Wellcome Sanger Institute,
+            supervised by Tobi Alegbe and focused on human genetics and genomics.
+          </p>
+          <p>
+            I worked on project ideas anchored to the genetic evidence layer of the Open Targets Platform and built to be
+            falsifiable against gold-standard sets. Three came out of it: the overlap between somatic and germline cancer genes
+            in medulloblastoma; validating the directionality of single-cell eQTLs against coding evidence; and a comparison of
+            causal and pathological cell types. The work involved the Platform's GraphQL API and its sources, among them
+            IntOGen, the Cancer Gene Census, the GWAS Catalog, and ClinVar, along with locus-to-gene scores and colocalisation.
+          </p>
+        </Entry>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label">
+        <h2>Software</h2>
+        <p>Open source, written in Python.</p>
+      </div>
+      <div class="entries">
+        <Entry
+          title="Lorg"
+          meta="Python toolkit · PyPI · 2025 to present"
+          status="Published"
+          links={[{ label: 'GitHub', href: LINKS.github }]}
+        >
+          <p>
+            A pip-installable bioinformatics toolkit of more than twenty tools across conservation genomics, ancient DNA,
+            CRISPR analysis, and variant interpretation. Tools include a Genomic
+            Resurrection Readiness Scorer developed against the thylacine and Tasmanian devil case, a CRISPR base editor window
+            visualiser, a horizontal gene transfer risk assessor, a synonymous variant scorer, and an ancient DNA damage
+            classifier. I am growing it into a toolkit for de-extinction work.
+          </p>
+        </Entry>
+        <Entry
+          title="Ariadne"
+          meta="Variant prioritisation"
+          status="In development"
+          links={[{ label: 'GitHub', href: LINKS.github }]}
+        >
+          <p>
+            A species-agnostic variant prioritisation tool. It is designed to work for any organism with a reference genome and
+            annotation, rather than assuming a human reference, and it is a candidate project for iGEM.
+          </p>
+        </Entry>
+        <Entry title="Cabar" meta="Computational modelling" status="Personal project">
+          <p>
+            A computational model of deer antler morphogenesis. The directions I am weighing are reconstructing the developmental
+            architecture of <em>Megaloceros giganteus</em> antlers, and modelling how injury changes regeneration and branching
+            in modern cervids. A short write-up will follow.
+          </p>
+        </Entry>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label"><h2>Methods project</h2></div>
+      <div class="entries">
+        <Entry title="Syrinx" meta="Stage 1 Registered Report · 2026" status="Manuscript in preparation" links={[{ label: 'Xeno-canto', href: LINKS.xenoCanto }]}>
+          <p>
+            A single-author methodological framework for the comparative biology of vocal learning. Syrinx encodes avian song as
+            symbolic sequence data and applies genomic bioinformatics to it: pairwise sequence alignment with empirically derived
+            substitution matrices, distance-based phylogenetic reconstruction, and an error-controlled inferential pipeline built
+            on multiple regression on distance matrices. The question is whether evolutionary history constrains the cultural
+            transmission of song.
+          </p>
+          <p>
+            Three preregistered hypotheses are tested at three scales. At the genus scale, acoustic distance is regressed against
+            molecular phylogenetic distance across the leaf warblers, <em>Phylloscopus</em>, roughly eighty species. At the scale of
+            Britain, regional acoustic diversity in the willow warbler, <em>Phylloscopus trochilus</em>, is tested against Breeding Bird
+            Survey trends from the 1995 baseline, predicting reduced diversity where populations have declined, through erosion of the
+            tutor pool. Within a single population, dialect structure is tested against geographic isolation, extending the chaffinch
+            dialect paradigm of Lachlan and Slater (2003) with sequence-alignment distances in place of feature correlations.
+          </p>
+          <p>
+            It is implemented in Python 3.11 with an R backend for the regression and phylogenetic comparative components, runs on public
+            Xeno-canto recordings and standard hardware, and will be released open source. The name comes from the syrinx, the vocal
+            organ of songbirds, and also what Pan made his pipes from.
+          </p>
+        </Entry>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label"><h2>Policy</h2></div>
+      <div class="entries">
+        <Entry title="Biosecurity governance" meta="Two papers" status="In development">
+          <p>
+            The first paper concerns Britain and the case for statutory screening of synthetic nucleic acid orders, with attention to
+            the seam between devolved and reserved powers, where responsibility for biosecurity is least clear. It targets
+            <em>Global Biosecurity</em>. The second paper, <em>Association Without Authorship</em>, examines European governance of
+            the same problem.
+          </p>
+        </Entry>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label"><h2>Teams</h2></div>
+      <div class="entries">
+        <Entry title="Synwave" meta="University of Glasgow iGEM team · 2026" status="Member" links={[{ label: 'iGEM', href: LINKS.igem }]}>
+          <p>
+            I joined Synwave in autumn 2026. Within it I am planning a project with two friends, one a mathematician and one a
+            computer scientist. I am the wet-lab biologist on that team.
+          </p>
+        </Entry>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label"><h2>Training</h2></div>
+      <div class="prose">
+        <p>
+          Independent work in DNA barcoding for biodiversity studies, covering nucleic acid extraction, PCR amplification, and COI
+          sequence analysis with BLAST and reference databases. An ongoing literature review of CRISPR mechanisms, therapeutic
+          applications, and ethics. The full Rosalind bioinformatics problem set.
+        </p>
+        <p>
+          Certifications: NIH Principles and Practice of Clinical Research; ICH-GCP E6(R2) from The Global Health Network; Human
+          Subjects Protection from Advarra; Introductory Bioinformatics from EMBL-EBI. All 2025.
+        </p>
+      </div>
+    </div>
+  </section>
+  <Related items={[{ href: '/writing', title: 'Writing', text: 'Essays and books, including the biology essays.' },{ href: '/ventures', title: 'Ventures', text: 'Benchwork Agency and the other things I run.' },{ href: '/cv', title: 'CV', text: 'Education, placements, and certifications.' }]} />
+</BaseLayout>

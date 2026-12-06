@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import Related from '../components/Related.astro';
+import Entry from '../components/Entry.astro';
+import { LINKS } from '../data/site';
+---
+
+<BaseLayout title="Gàidhlig" description="Felix Walker is a native speaker of Scottish Gàidhlig. Film, writing, and the language in his work.">
+  <PageHead
+    eyebrow="Gàidhlig"
+    title="A native language, and a working one."
+    lede="I grew up speaking Scottish Gàidhlig in Edinburgh, and I try to bring it into every project I take on."
+  />
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label"><h2>Background</h2></div>
+      <div class="prose">
+        <p>
+          Gàidhlig is my first language alongside English. I went to Bun-sgoil Taobh na Pàirce, the Gaelic-medium primary school in
+          Edinburgh, and I have used the language in music, film, and writing since.
+        </p>
+        <p>
+          Piping and Gàidhlig share an inheritance. The pipes were taught for centuries by canntaireachd, the vocal notation of the
+          Highland tradition, and I keep that link in mind when I teach and compose.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label"><h2>Work</h2></div>
+      <div class="entries">
+        <Entry title="An t-Uisge Beò" meta="Short film · 2026" status="Entered to FilmG" links={[{ label: 'FilmG', href: LINKS.filmg }]}>
+          <p>
+            A Gàidhlig short film, entered to FilmG, the national Gaelic film competition. I wrote and directed it and composed the original score.
+          </p>
+        </Entry>
+        <Entry title="Writing in Gàidhlig" meta="Essays and translation">
+          <p>
+            My essay <em>A Breath Before the Stop</em> looks at the sound of Gàidhlig and its neighbours. I also plan to translate
+            my Tattoo feature into Gàidhlig for Gaelic publishers.
+          </p>
+          <p><a href="/writing">See all writing</a></p>
+        </Entry>
+      </div>
+    </div>
+  </section>
+  <Related items={[{ href: '/piping', title: 'Piping', text: 'Music in the same tradition.' },{ href: '/writing', title: 'Writing', text: 'Essays and the Tattoo feature.' },{ href: '/about', title: 'About', text: 'Where the language fits in the wider picture.' }]} />
+</BaseLayout>

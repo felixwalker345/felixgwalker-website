@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import Related from '../components/Related.astro';
+import Entry from '../components/Entry.astro';
+import { LINKS } from '../data/site';
+---
+
+<BaseLayout title="Ventures" description="The businesses and publications Felix Walker runs: Ceòlmhor, Benchwork Agency, and Biome.">
+  <PageHead
+    eyebrow="Ventures"
+    title="Things I run."
+    lede="Three small ventures, each with its own site."
+  />
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label"><h2>Current</h2></div>
+      <div class="entries">
+        <Entry title="Ceòlmhor" meta="Highland piping · Founder" links={[{ label: 'ceolmhor.scot', href: LINKS.ceolmhor }]}>
+          <p>
+            Performance and tuition in Highland piping, with a growing focus on events and on compositions written to commission.
+            See <a href="/piping">piping</a> for the detail.
+          </p>
+        </Entry>
+        <Entry title="Benchwork Agency" meta="Automation for UK trades · Co-founder" links={[{ label: 'benchwork.agency', href: LINKS.benchwork }]}>
+          <p>
+            A GoHighLevel reseller and automation agency for trades businesses in Britain. It sets up CRM systems, follow-up
+            automation, and an AI receptionist so that plumbers, electricians, and similar firms stop losing work to missed calls.
+          </p>
+        </Entry>
+        <Entry title="Biome" meta="Writing · Founder and editor" links={[{ label: 'Biome', href: LINKS.biome }]}>
+          <p>
+            The home of my writing. See <a href="/writing">writing</a> for what is on it and what is on the way.
+          </p>
+        </Entry>
+      </div>
+    </div>
+  </section>
+  <Related items={[{ href: '/piping', title: 'Piping', text: 'What Ceòlmhor sells.' },{ href: '/writing', title: 'Writing', text: 'What Biome publishes.' },{ href: '/research', title: 'Research', text: 'The software behind my other work.' }]} />
+</BaseLayout>
