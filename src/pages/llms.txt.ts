@@ -46,7 +46,7 @@ Contact: ${SITE.email}. CV available on request.
 ## Research and software
 
 - Synwave, University of Glasgow iGEM team (since November 2026): researcher and wet-lab biologist on a non-invasive bacterial sensor for early Alzheimer's biomarkers in the gut, via the gut-brain axis
-- Open Targets (EMBL-EBI and Wellcome Sanger Institute), remote research placement, July 2026, supervised by Tobi Alegbe: overlap of somatic and germline evidence for cancer genes
+- Open Targets (EMBL-EBI and Wellcome Sanger Institute), remote research placement, July 2026: overlap of somatic and germline evidence for cancer genes
 - Syrinx: single-author Stage 1 Registered Report, "Symbolic Sequence Analysis of Birdsong: A Methodological Framework for Phylloscopus and the UK Willow Warbler", preregistered on OSF (${LINKS.syrinxOsf}); code at ${LINKS.syrinx}
 - Lorg: 101 open-source computational biology tools for conservation genomics, ancient DNA, CRISPR design, and de-extinction (${LINKS.lorg})
 - Ariadne: species-agnostic variant prioritisation for de-extinction genome editing; thylacine and Tasmanian devil case (${LINKS.ariadne})
