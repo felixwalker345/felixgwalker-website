@@ -1,39 +1,99 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHead from '../components/PageHead.astro';
 import Related from '../components/Related.astro';
-import { LINKS } from '../data/site';
+import Icon from '../components/Icon.astro';
+import { LINKS, SITE, cvRequest } from '../data/site';
+
+const facts = [
+  ['Edinburgh and Glasgow', 'research'],
+  ['Gàidhlig and English', 'gaidhlig'],
+  ['Tattoo piper since 2024', 'piping'],
+  ['BSc Biochemistry, Glasgow', 'research'],
+  ['Three books on the go', 'writing'],
+  ['Former national-level swimmer', 'ventures'],
+];
+
+const timeline = [
+  ['2014 to 2016', "St Mary's Music School, Edinburgh", 'A specialist music school, after Gaelic-medium primary at Bun-sgoil Taobh na Pàirce.'],
+  ['2016 to 2022', "James Gillespie's High School, Edinburgh", 'Advanced Highers in Biology, Chemistry, and History.'],
+  ['2018', "Chief Scout's Gold Award", ''],
+  ['2019', 'Volunteer, Gorgie City Farm', 'Feeding, mucking out, and looking after the animals.'],
+  ['2023', 'Founded Ceòlmhor', 'And began helping teach the Gillespie\'s pipe band.'],
+  ['2024', 'Joined the Royal Edinburgh Military Tattoo', 'Also an Officer Cadet with the British Army, Lone Piper at the Scottish National War Memorial, and a finalist at the Scottish National Short Course Championships and the British Universities Swimming League.'],
+  ['Before 2026', 'First year of Biochemistry, University of Edinburgh', 'Where I also played shinty for the university.'],
+  ['2025', 'Started Lorg', 'Along with my first certifications in bioinformatics and clinical research.'],
+  ['2026', 'A full year', 'The Tattoo tour to Australia and New Zealand, the Open Targets placement, the Syrinx registered report, Biome, a fresh start in Biochemistry at Glasgow, and Synwave.'],
+];
+
+const faq = [
+  ['Who is Felix Walker?', 'Felix Walker is a Scottish biochemistry student at the University of Glasgow, a professional Highland piper with the Royal Edinburgh Military Tattoo, a native Gàidhlig speaker, and a writer of narrative history and essays.'],
+  ['What does Felix Walker study and research?', 'He is reading for a BSc (Hons) in Biochemistry at the University of Glasgow, after a first year of Biochemistry at the University of Edinburgh. His research covers genomics and computational biology: an iGEM project with Synwave on early Alzheimer\'s detection, a placement at Open Targets, the Syrinx registered report on birdsong, and open-source tools including Lorg, Ariadne, and Latch.'],
+  ['Where does Felix Walker perform as a piper?', 'He has performed with the Royal Edinburgh Military Tattoo since 2024, including its 2026 tour to Australia and New Zealand, and has been nominated for the Pooley Sword three times. He was Lone Piper at the Armistice Day service at the Scottish National War Memorial in 2024 and has piped in the New York and Edinburgh Tartan Day parades.'],
+  ['What languages does Felix Walker speak?', 'English and Scottish Gaelic (Gàidhlig), both natively. He went to a Gaelic-medium primary school in Edinburgh.'],
+  ['What has Felix Walker written?', 'He is writing three books: A Seam of Gold, on East Fife\'s 1938 Scottish Cup win; With Profound Regret, on the naval war between Britain and Vichy France; and Three Hundred and Seventy, a history of the Glasgow University Officers\' Training Corps in the First World War. His essays and features are published on Biome.'],
+  ['How can I book Felix Walker as a piper or for lessons?', 'Through Ceòlmhor, his piping service, at ceolmhor.scot. He plays for weddings, funerals, Burns Suppers, corporate events, and ceremonies, and teaches in Edinburgh and online.'],
+  ['How can I contact Felix Walker or get his CV?', `Email ${SITE.email}. His CV is available on request, and his professional record is on LinkedIn.`],
+];
+
+const schema = {
+  '@graph': [
+    {
+      '@type': 'ProfilePage',
+      name: 'About Felix Walker',
+      mainEntity: { '@id': `${(Astro.site?.href ?? 'https://felixgwalker.com/').replace(/\/$/, '')}/#person` },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    },
+  ],
+};
 ---
 
-<BaseLayout title="About" description="Who Felix Walker is: a Scottish biochemist, bioinformatician, Highland piper, and writer.">
-  <PageHead
-    eyebrow="About"
-    title="Several disciplines, one habit of mind."
-    lede="I am a first-year Biochemistry student at the University of Glasgow, a professional Highland piper, a native Gàidhlig speaker, and a writer. This page is the long version."
-  />
+<BaseLayout
+  title="About me"
+  type="profile"
+  description="About Felix Walker: a Scottish biochemist, Highland piper, Gàidhlig speaker, and writer. His story, his background, and answers to common questions."
+  schema={schema}
+>
+  <section class="about-hero">
+    <div class="backdrop" aria-hidden="true"></div>
+    <div class="wrap about-grid">
+      <figure class="portrait rise" style="--d: 0">
+        <picture>
+          <source srcset="/felix-walker-480.webp 480w, /felix-walker.webp 900w" sizes="(min-width: 880px) 20rem, 80vw" type="image/webp" />
+          <img src="/felix-walker.jpg" srcset="/felix-walker-480.jpg 480w, /felix-walker.jpg 900w" sizes="(min-width: 880px) 20rem, 80vw" width="900" height="1125" alt="Felix Walker, in a dark jacket and white shirt, against a grey background." />
+        </picture>
+      </figure>
+      <div class="about-copy">
+        <p class="badge badge--plain rise" style="--d: 1">About me</p>
+        <h1 class="rise" style="--d: 2">Hello, I'm Felix.</h1>
+        <p class="lede rise" style="--d: 3">
+          I'm a biochemistry student from Edinburgh, now studying in Glasgow. I play the pipes professionally, I grew up speaking Gàidhlig,
+          and I write history and essays. This is the longer, more personal version.
+        </p>
+        <ul class="facts rise" style="--d: 4">
+          {facts.map(([f, t]) => <li class={`fact tone-${t}`}>{f}</li>)}
+        </ul>
+        <div class="actions rise" style="--d: 5">
+          <a class="btn btn--primary" href={`mailto:${SITE.email}`}><Icon name="mail" size={18} />Say hello</a>
+          <a class="btn" href={LINKS.linkedin} rel="noopener me">LinkedIn <Icon name="external" size={16} /></a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="block">
     <div class="wrap block-grid">
-      <div class="block-label"><h2>Overview</h2></div>
-      <div class="prose">
+      <div class="block-label reveal"><h2>Growing up</h2></div>
+      <div class="prose reveal">
         <p>
-          My academic work is in biochemistry, genomics, and computational biology. I read for a BSc in
-          Biochemistry at the <a href={LINKS.glasgow} rel="noopener">University of Glasgow</a>, and in the summer of 2026
-          I completed a remote research placement with the <a href={LINKS.openTargets} rel="noopener">Open Targets</a> team
-          at EMBL-EBI and the Wellcome Sanger Institute, working on human genetics and genomics.
-          Outside the degree I build open-source bioinformatics software and write about biology.
-          See the <a href="/research">research page</a> for the detail. I also work as an AI biology consultant.
+          I grew up in Edinburgh with two languages, Gàidhlig and English. I went to Bun-sgoil Taobh na Pàirce, the city's Gaelic-medium primary,
+          and started on the practice chanter with Fèis Dhùn Èideann at about the same time. My first set of pipes was a Christmas present.
         </p>
         <p>
-          Alongside the science, I am a professional Highland piper. I play with the pipes and drums of the
-          <a href={LINKS.tattoo} rel="noopener">Royal Edinburgh Military Tattoo</a> on the Castle Esplanade, teach piping
-          through <a href={LINKS.ceolmhor} rel="noopener">Ceòlmhor</a>, and compose.
-          I grew up in Edinburgh speaking Scottish Gàidhlig and attended Gaelic-medium primary school,
-          and <a href="/gaidhlig">the language</a> runs through much of what I make.
-        </p>
-        <p>
-          I <a href="/writing">write</a> long-form history and literary nonfiction, and I run <a href={LINKS.biome} rel="noopener">Biome</a>,
-          an independent home for my own writing.
+          From there I went to St Mary's Music School, then James Gillespie's High School, where I took Advanced Highers in Biology, Chemistry, and
+          History. I earned the Chief Scout's Gold Award in 2018, and spent a spring volunteering at Gorgie City Farm.
         </p>
       </div>
     </div>
@@ -41,16 +101,16 @@ import { LINKS } from '../data/site';
 
   <section class="block">
     <div class="wrap block-grid">
-      <div class="block-label"><h2>Education</h2></div>
-      <div class="prose">
+      <div class="block-label reveal"><h2>Biology</h2></div>
+      <div class="prose reveal">
         <p>
-          I attended Bun-sgoil Taobh na Pàirce, the Gaelic-medium primary school in Edinburgh, then St Mary's Music School
-          (2014 to 2016) and James Gillespie's High School (2016 to 2022). I sat Advanced Highers in Biology, Chemistry, and History,
-          and Highers with five As and a B.
+          I'm drawn to biological questions about recovering what is almost lost: ancient DNA, de-extinction, and the genetics of populations
+          that are close to the edge. Biochemistry is what makes that kind of genomic data mean something, which is why I'm studying it.
         </p>
         <p>
-          I started the Biochemistry degree at Glasgow in 2026. I am a member of the Glasgow and Strathclyde Universities
-          Officers' Training Corps, and a member of Synwave, the Glasgow <a href={LINKS.igem} rel="noopener">iGEM</a> team.
+          I did a first year of Biochemistry at the University of Edinburgh, and started again at the University of Glasgow in 2026. Along the way
+          I've written over a hundred bioinformatics tools and a registered report on birdsong. The detail is on the
+          <a href="/research">research page</a>.
         </p>
       </div>
     </div>
@@ -58,20 +118,75 @@ import { LINKS } from '../data/site';
 
   <section class="block">
     <div class="wrap block-grid">
-      <div class="block-label"><h2>Outside the lab</h2></div>
-      <div class="prose">
+      <div class="block-label reveal"><h2>Pipes, sport, and service</h2></div>
+      <div class="prose reveal">
         <p>
-          I swam competitively for Warrender Baths Club, reaching the Scottish National Short Course Championships final
-          in December 2024 and the British Universities Swimming League final in April 2024. I now play shinty for
-          Edinburgh University, and I am rebuilding towards my old swimming standard in my own time.
+          I've played with the Royal Edinburgh Military Tattoo since 2024. My long-term aim is to be its Lone Piper on the Castle ramparts, and I
+          know it will take years more work.
         </p>
         <p>
-          I played piano to ABRSM Grade 5, and served as an Officer Cadet with the British Army in summer 2024,
-          performing ceremonial duties with the Scottish National Infantry Yeomanry Pipes and Drums.
+          I swam competitively for Warrender Baths Club, reaching finals at the Scottish National Short Course Championships and in the British
+          Universities Swimming League in 2024. I've also played rugby, done triathlon, and play shinty. I served as an Officer Cadet with the
+          British Army in 2024, and trained with the Glasgow and Strathclyde Universities Officers' Training Corps in 2026.
         </p>
       </div>
     </div>
   </section>
 
-  <Related items={[{ href: '/research', title: 'Research', text: 'Open Targets, Lorg, Syrinx, and biosecurity papers.' },{ href: '/piping', title: 'Piping', text: 'The Tattoo, tuition, and composition.' },{ href: '/cv', title: 'CV', text: 'The full record, with a PDF.' }]} />
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label reveal"><h2>The common thread</h2></div>
+      <div class="prose reveal">
+        <p>
+          A thread runs through most of what I do, and it is transmission: what gets passed on, and how. Syrinx asks whether evolutionary history
+          constrains how birds learn their songs. Highland piping is one of Europe's most disciplined oral traditions, handed from teacher to pupil
+          for three centuries. <em>A Seam of Gold</em> is about what one mining community inherited and what it handed on. Gàidhlig survives only
+          if each generation passes it to the next. Lorg asks what can be recovered when a lineage breaks.
+        </p>
+        <p class="pull">The questions are continuous across the domains, even when the methods are not.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label reveal"><h2>Life so far</h2></div>
+      <ul class="timeline reveal">
+        {timeline.map(([when, what, note]) => (
+          <li><span class="when">{when}</span><div class="what"><strong>{what}</strong>{note && <p>{note}</p>}</div></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label reveal"><h2>Questions people ask</h2></div>
+      <div class="card faq reveal">
+        {faq.map(([q, a], i) => (
+          <details open={i === 0}>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="cta reveal">
+      <h2>Say hello</h2>
+      <p>I'm always glad to hear from people about research, music, writing, or Gàidhlig.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href={`mailto:${SITE.email}`}><Icon name="mail" size={18} />Email me</a>
+        <a class="btn" href={cvRequest}>Request my CV</a>
+      </div>
+    </div>
+  </section>
+
+  <Related items={[
+    { href: '/research', title: 'Research', text: 'Synwave, Open Targets, Syrinx, and the software.', tone: 'research' },
+    { href: '/piping', title: 'Piping', text: 'The Tattoo, tuition, and compositions.', tone: 'piping' },
+    { href: '/writing', title: 'Writing', text: 'Books, essays, and commissions.', tone: 'writing' },
+  ]} />
 </BaseLayout>

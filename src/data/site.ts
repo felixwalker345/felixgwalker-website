@@ -1,16 +1,32 @@
 export const SITE = {
   name: 'Felix Walker',
   email: 'felixwalker345@gmail.com',
-  cv: '/FelixWalker_CV_28-05-2026.pdf',
+  photo: '/felix-walker.jpg',
+  description:
+    'Felix Walker is a Scottish biochemistry student at the University of Glasgow, a professional Highland piper with the Royal Edinburgh Military Tattoo, a native Gàidhlig speaker, and a writer.',
 };
 
-// Set linkedin once the profile URL is confirmed; it is hidden while empty.
+export const cvRequest = `mailto:${SITE.email}?subject=${encodeURIComponent('CV request')}`;
+
 export const LINKS = {
   github: 'https://github.com/felixwalker345',
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/felixwalker/',
   biome: 'https://thebiome.cc',
+  biomeDives: 'https://thebiome.cc/dive',
+  biomeBio: 'https://thebiome.cc/bio',
   ceolmhor: 'https://ceolmhor.scot',
+  ceolmhorTuition: 'https://ceolmhor.scot/tuition.html',
+  ceolmhorPerformance: 'https://ceolmhor.scot/performance.html',
+  ceolmhorCompositions: 'https://ceolmhor.scot/compositions.html',
+  ceolmhorEnquire: 'https://ceolmhor.scot/contact.html',
   benchwork: 'https://benchwork.agency',
+  syrinx: 'https://github.com/felixwalker345/syrinx',
+  syrinxOsf: 'https://doi.org/10.17605/OSF.IO/QFSNM',
+  lorg: 'https://github.com/felixwalker345/lorg',
+  ariadne: 'https://github.com/felixwalker345/ariadne',
+  latch: 'https://github.com/felixwalker345/latch',
+  openceb: 'https://github.com/felixwalker345/openCEB',
+  rosalind: 'https://github.com/felixwalker345/rosalind-portfolio',
   openTargets: 'https://www.opentargets.org',
   tattoo: 'https://www.edintattoo.co.uk',
   glasgow: 'https://www.gla.ac.uk',
@@ -26,5 +42,6 @@ export const NAV = [
   { href: '/piping', label: 'Piping' },
   { href: '/gaidhlig', label: 'Gàidhlig' },
   { href: '/ventures', label: 'Ventures' },
+  { href: '/elsewhere', label: 'Elsewhere' },
   { href: '/cv', label: 'CV' },
 ];

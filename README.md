@@ -19,7 +19,10 @@ The domain is set once, as `site` in `astro.config.mjs` (currently https://felix
 ## Edit
 
 - Pages are in `src/pages/`. Each is plain prose inside `Entry` blocks.
-- Site name, email, nav, and every outbound link are in `src/data/site.ts`. Set `LINKS.linkedin` there and it appears in the footer, home page, and the schema `sameAs` list.
+- Site name, email, nav, and every outbound link are in `src/data/site.ts`. Each platform has one job: LinkedIn for the professional record, GitHub for code, Biome for writing, Ceòlmhor for piping, Benchwork for web design.
 - Person and WebSite structured data (JSON-LD) is built in `src/layouts/BaseLayout.astro`.
-- Colours, type, and spacing are tokens at the top of `src/styles/global.css`. Light and dark modes follow the system setting.
-- The CV PDF lives in `public/`. Update `SITE.cv` in `src/data/site.ts` when you replace it.
+- Colours, type, and spacing are tokens at the top of `src/styles/global.css`. Each strand has its own accent (`.tone-research`, `.tone-writing`, `.tone-piping`, `.tone-gaidhlig`, `.tone-ventures`). Light and dark follow the system setting until the visitor uses the toggle in the nav.
+- The CV is on request only: buttons open an email titled "CV request". There is deliberately no PDF in `public/`.
+- `src/data/schema.ts` builds the JSON-LD graph (Person, WebSite, organisations, and works) used on every page. `/llms.txt` (from `src/pages/llms.txt.ts`) is a plain-text profile for AI systems; keep both in step with the pages when facts change.
+- The headshot is `public/felix-walker.jpg` (with `.webp` and 480px versions). `public/og.jpg` is the social preview image.
+- `src/pages/404.astro` becomes `404.html`, which Cloudflare Pages serves for missing pages.

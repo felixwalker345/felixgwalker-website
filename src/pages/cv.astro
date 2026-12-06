@@ -3,65 +3,110 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHead from '../components/PageHead.astro';
 import Related from '../components/Related.astro';
 import Icon from '../components/Icon.astro';
-import { LINKS, SITE } from '../data/site';
+import { LINKS, cvRequest } from '../data/site';
+
+type Row = [string, string, string?, string?];
+
+const education: Row[] = [
+  ['Since 2026', 'BSc (Hons) Biochemistry, University of Glasgow', 'First year: Biology 1A and 1B, Chemistry 1, and Mathematics 1.', LINKS.glasgow],
+  ['Before 2026', 'Biochemistry, University of Edinburgh', 'First year completed.'],
+  ['2016 to 2022', "James Gillespie's High School, Edinburgh", 'Advanced Highers in Biology, Chemistry, and History. Highers: five As and a B.'],
+  ['2014 to 2016', "St Mary's Music School, Edinburgh", 'Specialist music education.'],
+  ['Primary', 'Bun-sgoil Taobh na Pàirce, Edinburgh', 'Gaelic-medium education.'],
+];
+
+const research: Row[] = [
+  ['Since Nov 2026', 'Researcher, Synwave (University of Glasgow iGEM team)', 'A gut-based bacterial sensor for early Alzheimer’s detection. Wet-lab lead on a three-person sub-team.', '/research#synwave'],
+  ['July 2026', 'Research placement, Open Targets', 'Remote, with EMBL-EBI and the Wellcome Sanger Institute. Somatic and germline evidence for cancer genes. Supervisor: Tobi Alegbe.', '/research#open-targets'],
+  ['2026', 'Syrinx, Stage 1 Registered Report', 'Single author. Preregistered on OSF.', '/research#syrinx'],
+  ['Since 2025', 'Open-source software', 'Lorg (101 tools), Ariadne, Latch, OpenCEB, and a complete Rosalind portfolio.', LINKS.github],
+  ['Since 2026', 'AI biology consultant, Mercor', 'Improving how AI models reason about genomics and data.'],
+];
+
+const piping: Row[] = [
+  ['Since 2024', 'Piper, Royal Edinburgh Military Tattoo', 'Pooley Sword nominee 2024, 2025, and 2026. 2026 tour to Australia and New Zealand. Official press photography.', '/piping#royal-edinburgh-military-tattoo'],
+  ['Nov 2024', 'Lone Piper, Armistice Day Service', 'Scottish National War Memorial, Edinburgh Castle.'],
+  ['Since 2023', 'Founder and piper, Ceòlmhor', 'Performance, tuition, and compositions.', LINKS.ceolmhor],
+  ['Since 2023', "Assistant tutor, James Gillespie's High School pipe band", 'Weekly teaching for beginner pipers and drummers.'],
+  ['', 'New York and Edinburgh Tartan Day parades', 'Selected to pipe in both.'],
+];
+
+const other: Row[] = [
+  ['Since 2026', 'Founder and editor, Biome', 'The home of my writing.', LINKS.biome],
+  ['', 'Benchwork', 'Web design studio, Glasgow.', LINKS.benchwork],
+  ['Sep to Nov 2026', 'Officer Cadet, Glasgow and Strathclyde Universities Officers’ Training Corps', 'Military leadership and professional development training.'],
+  ['Jun to Aug 2024', 'Officer Cadet, British Army', 'Ceremonial duties with the Scottish National Infantry Yeomanry Pipes and Drums.'],
+];
+
+const awards: Row[] = [
+  ['2024 to 2026', 'Pooley Sword nominee, Royal Edinburgh Military Tattoo', 'Awarded by cast vote to the act contributing most to the Tattoo.'],
+  ['Dec 2024', 'Finalist, Scottish National Short Course Championships', 'Swimming, Warrender Baths Club.'],
+  ['Apr 2024', 'Finalist, British Universities Swimming League', ''],
+  ['2018', "Chief Scout's Gold Award", ''],
+];
+
+const certs: Row[] = [
+  ['2025', 'Introductory Bioinformatics', 'EMBL-EBI'],
+  ['2025', 'Principles and Practice of Clinical Research', 'National Institutes of Health'],
+  ['2025', 'ICH-GCP E6(R2)', 'The Global Health Network'],
+  ['2025', 'Human Subjects Protection', 'Advarra'],
+  ['2025', 'Molecule to Market', 'Pfizer'],
+  ['2025', 'Good Laboratory Practice', 'Alison'],
+];
+
+const sections: [string, Row[]][] = [
+  ['Education', education],
+  ['Research and software', research],
+  ['Piping', piping],
+  ['Other experience', other],
+  ['Awards', awards],
+  ['Certifications', certs],
+];
 ---
 
-<BaseLayout title="CV" description="Education, experience, awards, and certifications of Felix Walker.">
-  <PageHead eyebrow="CV" title="Curriculum vitae" lede="A summary of the record. The PDF is the version to send on.">
-    <a class="btn btn--primary" href={SITE.cv} download><Icon name="download" size={18} />Download CV (PDF)</a>
+<BaseLayout
+  title="CV"
+  description="A summary of Felix Walker's CV: education, research, piping, awards, and certifications. The full CV is available on request."
+>
+  <PageHead eyebrow="CV" title="Curriculum vitae" lede="A summary of the record. The full CV is available on request, so you always get the current version.">
+    <a class="btn btn--primary" href={cvRequest}><Icon name="mail" size={18} />Request my full CV</a>
+    <a class="btn" href={LINKS.linkedin} rel="noopener me">LinkedIn <Icon name="external" size={16} /></a>
   </PageHead>
 
-  <section class="block">
-    <div class="wrap block-grid">
-      <div class="block-label"><h2>Education</h2></div>
-      <ul class="timeline">
-        <li><span class="when">2026 to present</span><div class="what"><strong>BSc Biochemistry</strong><p><a href={LINKS.glasgow} rel="noopener">University of Glasgow</a></p></div></li>
-        <li><span class="when">2016 to 2022</span><div class="what"><strong>James Gillespie's High School, Edinburgh</strong><p>Advanced Highers in Biology, Chemistry, and History. Highers: five As and a B.</p></div></li>
-        <li><span class="when">2014 to 2016</span><div class="what"><strong>St Mary's Music School, Edinburgh</strong></div></li>
-      </ul>
-    </div>
-  </section>
+  {sections.map(([heading, rows]) => (
+    <section class="block">
+      <div class="wrap block-grid">
+        <div class="block-label reveal"><h2>{heading}</h2></div>
+        <ul class="timeline reveal">
+          {rows.map(([when, what, note, href]) => (
+            <li>
+              <span class="when">{when}</span>
+              <div class="what">
+                <strong>{href ? <a href={href} rel={/^https?:/.test(href) ? 'noopener' : undefined}>{what}</a> : what}</strong>
+                {note && <p>{note}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
 
   <section class="block">
     <div class="wrap block-grid">
-      <div class="block-label"><h2>Experience</h2></div>
-      <ul class="timeline">
-        <li><span class="when">2026</span><div class="what"><strong>Research placement, Open Targets</strong><p>Remote, with EMBL-EBI and the Wellcome Sanger Institute. Human genetics and genomics. Supervisor: Tobi Alegbe.</p></div></li>
-        <li><span class="when">2026 to present</span><div class="what"><strong>AI biology consultant, Mercor</strong></div></li>
-        <li><span class="when">2026 to present</span><div class="what"><strong>Founder and editor, Biome</strong><p><a href={LINKS.biome} rel="noopener">Independent writing publication</a></p></div></li>
-        <li><span class="when">2025 to present</span><div class="what"><strong>Co-founder, Benchwork Agency</strong><p><a href={LINKS.benchwork} rel="noopener">Automation and CRM systems for UK trades</a></p></div></li>
-        <li><span class="when">2024 to present</span><div class="what"><strong>Piper, Royal Edinburgh Military Tattoo</strong><p>Castle Esplanade. Pooley Sword nominee 2024 and 2025. 2026 Australia and New Zealand tour.</p></div></li>
-        <li><span class="when">Nov 2024</span><div class="what"><strong>Lone Piper, national Armistice Day service</strong><p>Scottish National War Memorial, Edinburgh Castle.</p></div></li>
-        <li><span class="when">Jun to Aug 2024</span><div class="what"><strong>Officer Cadet, British Army</strong><p>Ceremonial duties with the Scottish National Infantry Yeomanry Pipes and Drums.</p></div></li>
-        <li><span class="when">Nov 2023 to present</span><div class="what"><strong>Assistant tutor, James Gillespie's High School pipe band</strong></div></li>
-        <li><span class="when">Founder</span><div class="what"><strong>Ceòlmhor</strong><p><a href={LINKS.ceolmhor} rel="noopener">Piping performance and tuition</a></p></div></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="wrap block-grid">
-      <div class="block-label"><h2>Certifications</h2></div>
-      <ul class="timeline">
-        <li><span class="when">2025</span><div class="what"><strong>NIH Principles and Practice of Clinical Research</strong></div></li>
-        <li><span class="when">2025</span><div class="what"><strong>ICH-GCP E6(R2)</strong><p>The Global Health Network</p></div></li>
-        <li><span class="when">2025</span><div class="what"><strong>Human Subjects Protection</strong><p>Advarra</p></div></li>
-        <li><span class="when">2025</span><div class="what"><strong>Introductory Bioinformatics</strong><p>EMBL-EBI</p></div></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="wrap block-grid">
-      <div class="block-label"><h2>Sport and interests</h2></div>
-      <ul class="timeline">
-        <li><span class="when">Dec 2024</span><div class="what"><strong>Scottish National Short Course Championships, finalist</strong><p>Warrender Baths Club</p></div></li>
-        <li><span class="when">Apr 2024</span><div class="what"><strong>British Universities Swimming League, finalist</strong></div></li>
-        <li><span class="when">Present</span><div class="what"><strong>Shinty, Edinburgh University</strong></div></li>
+      <div class="block-label reveal"><h2>Skills and languages</h2></div>
+      <ul class="timeline reveal">
+        <li><span class="when">Code</span><div class="what"><strong>Python, R, JavaScript, and TypeScript</strong><p>Sequence analysis, ancient DNA damage modelling, molecular dynamics, and pipelines for genomic data.</p></div></li>
+        <li><span class="when">Lab</span><div class="what"><strong>Nucleic acid extraction, PCR, gel electrophoresis, and spectrophotometric quantification</strong></div></li>
         <li><span class="when">Languages</span><div class="what"><strong>English and Scottish Gàidhlig, both native</strong></div></li>
-        <li><span class="when">Music</span><div class="what"><strong>Piano, ABRSM Grade 5</strong></div></li>
+        <li><span class="when">Music</span><div class="what"><strong>Great Highland Bagpipe, professional. Piano, ABRSM Grade 5.</strong></div></li>
       </ul>
     </div>
   </section>
-  <Related items={[{ href: '/research', title: 'Research', text: 'The detail behind each entry.' },{ href: '/piping', title: 'Piping', text: 'Performance record in full.' },{ href: '/ventures', title: 'Ventures', text: 'Ceòlmhor, Benchwork, and Biome.' }]} />
+
+  <Related items={[
+    { href: '/research', title: 'Research', text: 'The detail behind each research entry.', tone: 'research' },
+    { href: '/piping', title: 'Piping', text: 'The performance record in full.', tone: 'piping' },
+    { href: '/about', title: 'About me', text: 'The personal version.', tone: 'gaidhlig' },
+  ]} />
 </BaseLayout>

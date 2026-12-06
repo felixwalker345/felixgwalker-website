@@ -2,49 +2,25 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { SITE, LINKS } from '../data/site';
+import { SITE } from '../data/site';
+import { buildGraph } from '../data/schema';
 
 interface Props {
   title?: string;
   description?: string;
+  tone?: 'research' | 'writing' | 'piping' | 'gaidhlig' | 'ventures' | 'default';
+  schema?: Record<string, unknown>;
+  type?: 'website' | 'profile';
 }
 
-const {
-  title,
-  description = 'Biochemist, bioinformatician, Highland piper, and writer. Scottish, and based between Edinburgh and Glasgow.',
-} = Astro.props;
+const { title, description = SITE.description, tone = 'default', schema, type = 'website' } = Astro.props;
 
 const siteUrl = (Astro.site?.href ?? 'https://felixgwalker.com/').replace(/\/$/, '');
-const fullTitle = title ? `${title} | ${SITE.name}` : SITE.name;
-const canonical = new URL(Astro.url.pathname, siteUrl).href;
-
-const person = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  '@id': `${siteUrl}/#person`,
-  name: SITE.name,
-  url: siteUrl,
-  jobTitle: 'Biochemist, bioinformatician, and Highland piper',
-  description: 'Scottish biochemist, bioinformatician, Highland piper, and writer.',
-  homeLocation: { '@type': 'Place', name: 'Scotland' },
-  alumniOf: [
-    { '@type': 'CollegeOrUniversity', name: 'University of Glasgow', url: LINKS.glasgow },
-    { '@type': 'School', name: "James Gillespie's High School" },
-  ],
-  knowsLanguage: ['en', 'gd'],
-  knowsAbout: ['Biochemistry', 'Genomics', 'Bioinformatics', 'Highland bagpipe', 'Scottish Gaelic', 'History'],
-  sameAs: [LINKS.github, LINKS.linkedin, LINKS.biome, LINKS.ceolmhor, LINKS.benchwork].filter(Boolean),
-};
-const website = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  '@id': `${siteUrl}/#website`,
-  url: siteUrl,
-  name: SITE.name,
-  inLanguage: 'en-GB',
-  publisher: { '@id': `${siteUrl}/#person` },
-};
-const schema = JSON.stringify([person, website]);
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | Biochemist, piper, and writer`;
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), siteUrl).href;
+const ogImage = `${siteUrl}/og.jpg`;
+const graph = JSON.stringify(buildGraph(siteUrl));
+const pageSchema = schema ? JSON.stringify({ '@context': 'https://schema.org', ...schema }) : null;
 ---
 
 <!doctype html>
@@ -52,25 +28,66 @@ const schema = JSON.stringify([person, website]);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={SITE.name} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text profile for AI systems" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#f8f9fb" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0b1422" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta property="og:site_name" content={SITE.name} />
-    <title>{fullTitle}</title>
-    <script type="application/ld+json" set:html={schema} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_GB" />
+    {type === 'profile' && <meta property="profile:first_name" content="Felix" />}
+    {type === 'profile' && <meta property="profile:last_name" content="Walker" />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={graph} />
+    {pageSchema && <script type="application/ld+json" set:html={pageSchema} />}
+    <script is:inline>
+      (function () {
+        var d = document.documentElement, t = null;
+        d.classList.add('js');
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        d.dataset.theme = t;
+      })();
+    </script>
   </head>
-  <body>
+  <body class={`tone-${tone}`}>
     <a class="skip" href="#main">Skip to content</a>
     <Header current={Astro.url.pathname} />
     <main id="main">
       <slot />
     </main>
     <Footer />
+    <script is:inline>
+      (function () {
+        var els = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          els.forEach(function (el) { el.classList.add('in'); });
+          return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        els.forEach(function (el) { io.observe(el); });
+      })();
+    </script>
   </body>
 </html>

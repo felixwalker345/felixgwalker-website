@@ -3,47 +3,72 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHead from '../components/PageHead.astro';
 import Related from '../components/Related.astro';
 import Entry from '../components/Entry.astro';
-import { LINKS } from '../data/site';
+import Icon from '../components/Icon.astro';
+import { LINKS, SITE } from '../data/site';
+
+const commission = `mailto:${SITE.email}?subject=${encodeURIComponent('Writing commission')}`;
 ---
 
-<BaseLayout title="Writing" description="Books, essays, and features by Felix Walker: A Seam of Gold, With Profound Regret, and Biome.">
+<BaseLayout
+  title="Writing"
+  tone="writing"
+  description="Felix Walker's writing: the books A Seam of Gold and With Profound Regret, essays on biology and language, features, and commissioned speeches and poems. Published on Biome."
+>
   <PageHead
     eyebrow="Writing"
     title="History, biology, and the long form."
-    lede="Narrative history and literary nonfiction on Scotland and its wars, essays on biology, and features on the things I take part in. All of it collects at Biome."
-  />
+    lede="I write narrative history, literary nonfiction, essays on biology and language, and features. Biome is becoming the home of all of it. This page is the index."
+  >
+    <a class="btn btn--primary" href={LINKS.biome} rel="noopener">Read on Biome <Icon name="external" size={16} /></a>
+    <a class="btn" href="#commissions">Commission a piece</a>
+  </PageHead>
 
   <section class="block">
     <div class="wrap block-grid">
-      <div class="block-label">
+      <div class="block-label reveal">
         <h2>Books</h2>
-        <p>Each is in progress.</p>
+        <p>All in progress. Chapters will appear on Biome as they're ready.</p>
       </div>
       <div class="entries">
-        <Entry title="A Seam of Gold" meta="Literary nonfiction · 2025 to present" status="In progress">
+        <Entry title="A Seam of Gold" meta="Literary nonfiction · Since 2025" status="In progress">
           <p>
-            The story of East Fife Football Club's 1938 Scottish Cup victory, the only time a club from outside the top flight has won
-            the trophy, set against the industrial history of the Levenmouth coalfield and the community that produced the team.
-            It is written in the plain, concrete register of John Prebble's histories of Scotland, and built from the archival record.
+            In 1938 East Fife, a Second Division club from the Fife coalfield, won the Scottish Cup, the only time a club from outside the top
+            flight has won it. <em>A Seam of Gold</em> tells that story against the industrial history of Levenmouth and the mining
+            community that produced the team. The players are the occasion. The town is the subject.
           </p>
           <p>
-            The book opens with the history of the Kingdom of Fife, follows the making of Methil and the towns around it, then
-            the club and the team, and takes the cup run round by round to Hampden and the replay. It follows the win home, and
-            carries on through the war and the club's later glories to the closing of the pits.
-            The players are the occasion. The town is the subject.
+            It opens with the Kingdom of Fife and its place in Scotland, then builds Methil and the towns around it from the 1800s, through
+            the Great War, the strikes of 1921 and 1926, and the Depression. It follows the club from Bayview Park and the making of the team
+            into the cup run, round by round, to the drawn final at Hampden and the replay. After the homecoming it carries on through the war
+            and the club's later glories to the closing of the pits. I appear only in the epilogue.
+          </p>
+          <p>
+            The register is plain, concrete, and unsentimental, in the tradition of John Prebble, and the book is built entirely from the
+            archival record.
           </p>
         </Entry>
         <Entry title="With Profound Regret" meta="Narrative history · 1940 to 1942" status="In progress">
           <p>
-            The naval war between Britain and Vichy France, from Mers-el-Kébir to the scuttling of the fleet at Toulon. The book is told
-            through four people who lived it, among them the British admiral at Mers-el-Kébir, and Admiral Darlan, and it is written to
-            read as a story and not as a chronicle, from the record of what happened.
+            In July 1940, weeks after the fall of France, the Royal Navy opened fire on the French fleet at Mers-el-Kébir to stop it falling
+            into German hands. Over the next two years Britain and Vichy France fought a naval war that ended with the French scuttling their
+            own fleet at Toulon in November 1942.
+          </p>
+          <p>
+            The book follows four people who lived through it, among them the British captain sent to negotiate at Mers-el-Kébir and the French
+            admirals Darlan and de Laborde. It is built from what really happened and written to read like a novel, with no invented speech.
           </p>
         </Entry>
-        <Entry title="Three Hundred and Seventy" meta="History · for Remembrance 2027" status="In progress">
+        <Entry title="Three Hundred and Seventy" meta="History · For Remembrance 2027" status="In progress">
           <p>
-            A researched history of the Glasgow University contingent of the Officers' Training Corps in the First World War, and of the
-            men and women around it. It is meant to be something the corps can be proud of, and it will include the dissenters.
+            A researched history of the Glasgow University contingent of the Officers' Training Corps in the First World War, and of the cadets
+            who came to it from further afield. It includes the women around the corps and the men who dissented, and it is written to be something
+            the corps can be proud of.
+          </p>
+        </Entry>
+        <Entry title="Din Eidyn" meta="Book concept · Working title" status="Early stage">
+          <p>
+            A literary biography of Edinburgh Castle that tells Scotland's story through the Rock. It keeps the historical evidence and the
+            accumulated legend side by side, and always says which is which.
           </p>
         </Entry>
       </div>
@@ -52,26 +77,18 @@ import { LINKS } from '../data/site';
 
   <section class="block">
     <div class="wrap block-grid">
-      <div class="block-label"><h2>Features and essays</h2></div>
+      <div class="block-label reveal"><h2>Features and prose</h2></div>
       <div class="entries">
         <Entry title="To Call Us Home" meta="Feature · The 2026 Royal Edinburgh Military Tattoo" status="Draft complete">
           <p>
-            A feature on <em>A Call to Gather</em>, the 2026 Tattoo, written from inside the show and from interviews with the drum majors,
-            a Shetland fiddler, a piper who carries pipes that were at the Somme, and a Pipe Major who has played the lone piper's part on the
-            Castle ramparts. It reads the show as an anatomy of its parts and what each quietly means.
+            A long feature on <em>A Call to Gather</em>, the 2026 Tattoo, written from inside the cast. It reads the show as an anatomy of its
+            parts and what each quietly means. It draws on interviews with the drum majors, a Shetland fiddler, a piper who plays a set of pipes
+            carried at the Somme, and a Pipe Major who is the third woman to have played the Lone Piper on the Castle ramparts. It will be
+            published in English and in Gàidhlig.
           </p>
         </Entry>
-        <Entry title="Specious" meta="Essay" status="In progress">
-          <p>An argument against the species rank in biology, and what the field would look like if it were dropped.</p>
-        </Entry>
-        <Entry title="A Breath Before the Stop" meta="Essay" status="In progress">
-          <p>
-            Why preaspiration clusters around the North Atlantic, in Gaelic, Norse, and Pictish. It began as a piece about Gàidhlig and the
-            sound of Scottish accents.
-          </p>
-        </Entry>
-        <Entry title="Biology is the hardest science" meta="Essay" status="In progress">
-          <p>The case that biology starts easy and gets harder the closer it comes to its frontier.</p>
+        <Entry title="The Cries of St Kilda" meta="Descriptive prose" status="In progress">
+          <p>A standalone prose piece on St Kilda, the first of a planned collection of short writing.</p>
         </Entry>
       </div>
     </div>
@@ -79,15 +96,88 @@ import { LINKS } from '../data/site';
 
   <section class="block">
     <div class="wrap block-grid">
-      <div class="block-label"><h2>Biome</h2></div>
-      <div class="prose">
-        <p>
-          Biome is the home of all my writing: essays, features, and the books as they develop. It began as The Biome, an independent
-          science publication, and is becoming a single place to read everything I write.
-        </p>
-        <p><a href={LINKS.biome} rel="noopener">Read Biome ↗</a></p>
+      <div class="block-label reveal"><h2>Essays</h2></div>
+      <div class="entries">
+        <Entry title="Specious" meta="Essay on biology" status="In progress">
+          <p>
+            <em>There are species, but no such thing as the species level.</em> The essay argues that biology should drop the species rank, and
+            subspecies with it, using Neanderthals among its examples. It translates every technical term into plain words, answers the best
+            defence of the species concept, and closes with what I would put in its place.
+          </p>
+        </Entry>
+        <Entry title="A Breath Before the Stop" meta="Essay on language" status="In progress">
+          <p>
+            Scottish Gaelic, Icelandic, and Faroese all breathe before certain consonants, a feature called preaspiration. The essay asks why it
+            clusters around the North Atlantic, and weighs Norse contact, a Pictish substrate, and independent development.
+          </p>
+        </Entry>
+        <Entry title="Biology is the hardest science" meta="Essay on biology" status="In progress">
+          <p>Biology is the most accessible science at the start, which is why it is often called the easiest. At the frontier, I argue, it is the hardest.</p>
+        </Entry>
+        <Entry title="We have barely begun" meta="Essay on biology · Working title" status="Planned">
+          <p>
+            An essay on how much of biology is still unknown, built around the tree Darwin sketched in his 1837 notebook under the words
+            <em>I think</em>.
+          </p>
+        </Entry>
       </div>
     </div>
   </section>
-  <Related items={[{ href: '/gaidhlig', title: 'Gàidhlig', text: 'The language behind several of these pieces.' },{ href: '/piping', title: 'Piping', text: 'The Tattoo feature starts here.' },{ href: '/research', title: 'Research', text: 'The science I write about and do.' }]} />
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label reveal"><h2>Biome</h2></div>
+      <div class="entries">
+        <Entry
+          title="Biome"
+          meta="Founder and editor · Since 2026"
+          links={[
+            { label: 'Biome', href: LINKS.biome },
+            { label: 'Deep Dives', href: LINKS.biomeDives },
+            { label: 'The Biology Of…', href: LINKS.biomeBio },
+          ]}
+        >
+          <p>
+            Biome is where my writing lives. It began as The Biome, a biology publication with two series. The Deep Dives are long pieces such as
+            <em>The Unstable Genome</em>, <em>Immunity Is Memory</em>, and <em>The Jellyfish That Refuses to Die</em>. <em>The Biology Of…</em>
+            series takes one subject at a time: bluebells, brain coral, adders, skin, and honey so far.
+          </p>
+          <p>It is becoming the repository for everything I write, including these books as they develop.</p>
+        </Entry>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label reveal"><h2>Scientific writing</h2></div>
+      <div class="prose reveal">
+        <p>
+          My scientific writing is listed with the research it belongs to: the <a href="/research#syrinx">Syrinx registered report</a>, the
+          <a href="/research#openceb">OpenCEB methods paper</a>, and two <a href="/research#biosecurity-governance">papers on biosecurity governance</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="commissions">
+    <div class="wrap block-grid">
+      <div class="block-label reveal"><h2>Commissions</h2></div>
+      <div class="entries">
+        <Entry title="Commission a piece of writing" meta="Speeches · Poems · Tributes · Articles" status="Open" id="commission-writing" links={[{ label: 'Email about a commission', href: commission }]}>
+          <p>
+            I write to commission. That includes speeches and toasts for weddings, Burns Suppers, and other occasions; poems, in English or
+            Gàidhlig; tributes and eulogies; and articles or features on science, history, or Scottish culture.
+          </p>
+          <p>Email me with the occasion, the length, and the date, and I'll reply with what I can do.</p>
+        </Entry>
+      </div>
+    </div>
+  </section>
+
+  <Related items={[
+    { href: '/gaidhlig', title: 'Gàidhlig', text: 'The language behind several of these pieces.', tone: 'gaidhlig' },
+    { href: '/piping', title: 'Piping', text: 'The Tattoo, from the other side of the feature.', tone: 'piping' },
+    { href: '/research', title: 'Research', text: 'The science I write about, and do.', tone: 'research' },
+  ]} />
 </BaseLayout>

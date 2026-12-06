@@ -3,52 +3,105 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHead from '../components/PageHead.astro';
 import Related from '../components/Related.astro';
 import Entry from '../components/Entry.astro';
+import Icon from '../components/Icon.astro';
 import { LINKS } from '../data/site';
 ---
 
-<BaseLayout title="Piping" description="Felix Walker's Highland piping: the Royal Edinburgh Military Tattoo, solo and ceremonial work, tuition, and composition.">
+<BaseLayout
+  title="Piping"
+  tone="piping"
+  description="Felix Walker is a professional Highland piper: Royal Edinburgh Military Tattoo since 2024, Lone Piper at the Scottish National War Memorial, Tartan Day parades, tuition, and compositions through Ceòlmhor."
+>
   <PageHead
     eyebrow="Piping"
     title="Performance, tuition, and new tunes."
-    lede="I am a professional Highland piper. The Tattoo is the largest stage, and Ceòlmhor is where the rest of it lives."
-  />
+    lede="I'm a professional Highland piper. The Tattoo is the biggest stage I play on, and Ceòlmhor, my piping service, is where you can book me, learn with me, or commission a tune."
+  >
+    <a class="btn btn--primary" href={LINKS.ceolmhor} rel="noopener">Book through Ceòlmhor <Icon name="external" size={16} /></a>
+    <a class="btn" href="#teaching">Lessons and compositions</a>
+  </PageHead>
 
   <section class="block">
     <div class="wrap block-grid">
-      <div class="block-label"><h2>Performance</h2></div>
+      <div class="block-label reveal"><h2>How I learned</h2></div>
+      <div class="prose reveal">
+        <p>
+          I started on the practice chanter with Fèis Dhùn Èideann, Edinburgh's Gaelic arts festival, while I was at Gaelic-medium primary
+          school in the city. The pipes themselves came later, as a Christmas present. School tuition gave me a grounding in pipe band playing,
+          and the Fèis kept the traditional music and the language at the centre, so the Gàidhlig and the music arrived together for me.
+        </p>
+        <p class="pull">
+          The music and its language were never separate.
+        </p>
+        <p>
+          That is still how I teach and perform. My long-term aim is to play the Lone Piper's part on the Castle ramparts at the Tattoo one day.
+          It will take years more work.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label reveal"><h2>Performance</h2></div>
       <div class="entries">
-        <Entry title="Royal Edinburgh Military Tattoo" meta="Pipes and Drums · Castle Esplanade · Since 2024" links={[{ label: 'The Tattoo', href: LINKS.tattoo }]}>
+        <Entry title="Royal Edinburgh Military Tattoo" meta="Pipes and Drums · Castle Esplanade · Since 2024" status="Current" links={[{ label: 'The Tattoo', href: LINKS.tattoo }]}>
           <p>
-            I perform nightly each August on the Castle Esplanade before around nine thousand people in the stands, and a global
-            broadcast audience. I was nominated for the Pooley Sword in 2024 and 2025, and selected for the 2026 Australia and New Zealand tour.
+            Every August I perform nightly on the Castle Esplanade before around 9,000 people in the stands and a broadcast audience of millions.
+            I was part of the Tattoo's 2026 tour to Australia and New Zealand.
+          </p>
+          <p>
+            The cast has nominated me for the Pooley Sword three years running, in 2024, 2025, and 2026. The sword is awarded each year by cast vote
+            to the act that contributes most to the Tattoo. I was also picked for the Tattoo's official press photography, published in
+            <em>The Scotsman</em>, <em>The Herald</em>, and <em>The National</em>.
           </p>
         </Entry>
         <Entry title="Lone Piper, Armistice Day" meta="Scottish National War Memorial · November 2024">
           <p>
-            I was the Lone Piper at the national Armistice Day service at the Scottish National War Memorial in Edinburgh Castle.
+            I was invited to play as the Lone Piper at the Armistice Day service at the Scottish National War Memorial in Edinburgh Castle, before
+            officers of HQ 51st Infantry Brigade and Headquarters Scotland.
           </p>
         </Entry>
-        <Entry title="Engagements" meta="Across Scotland">
+        <Entry title="Tartan Day parades" meta="New York · Edinburgh">
+          <p>I was selected to pipe in the New York Tartan Day Parade on Sixth Avenue, and in the first Edinburgh Tartan Day Parade.</p>
+        </Entry>
+        <Entry title="Engagements" meta="Across Scotland · Since 2023" links={[{ label: 'Performance through Ceòlmhor', href: LINKS.ceolmhorPerformance }]}>
           <p>
-            Professional work at Stirling Castle, Burns Cottage for the National Trust for Scotland, and the New Club in Edinburgh.
-            In summer 2024 I served as an Officer Cadet with the British Army and performed ceremonial duties with the Scottish National
-            Infantry Yeomanry Pipes and Drums.
+            I play for weddings, funerals, Burns Suppers, Hogmanay, corporate dinners, and military and civic ceremonies. Venues and clients have
+            included Stirling Castle, Burns Cottage for the National Trust for Scotland, the New Club in Edinburgh, the Scottish National War Memorial,
+            and the City of Edinburgh Universities Officers' Training Corps, along with hotels, festivals, and arts organisations.
           </p>
+          <p>
+            In summer 2024 I served as an Officer Cadet with the British Army and performed ceremonial duties with the Scottish National Infantry
+            Yeomanry Pipes and Drums.
+          </p>
+        </Entry>
+        <Entry title="Competition" meta="Army Piping Championships · December 2026" status="Entered">
+          <p>I'm entered in the confined march and the confined strathspey and reel.</p>
         </Entry>
       </div>
     </div>
   </section>
 
-  <section class="block">
+  <section class="block" id="teaching">
     <div class="wrap block-grid">
-      <div class="block-label"><h2>Tuition</h2></div>
+      <div class="block-label reveal"><h2>Teaching</h2></div>
       <div class="entries">
-        <Entry title="Ceòlmhor" meta="Tuition and performance" links={[{ label: 'ceolmhor.scot', href: LINKS.ceolmhor }]}>
+        <Entry title="Tuition through Ceòlmhor" meta="Edinburgh or online · From first chanter to competition" links={[{ label: 'Lessons on Ceòlmhor', href: LINKS.ceolmhorTuition }]}>
           <p>
-            I teach students across Scotland and internationally, and book performances through Ceòlmhor.
-            Since November 2023 I have also been assistant tutor to the pipe band at James Gillespie's High School,
-            teaching beginner pipers and drummers every week.
+            I teach in person in Edinburgh and by video call to students anywhere. The curriculum runs in four tiers, each with set standards for
+            starting and finishing:
           </p>
+          <p>
+            <strong>Foundational</strong>, on the practice chanter: hand position, the scale, reading music, and first tunes.
+            <strong>Developing</strong>: gracenotes, doublings, and a growing repertoire.
+            <strong>Proficient</strong>, on the full pipes: blowing, tuning, band tunes, and playing in public.
+            <strong>Advanced</strong>: march, strathspey, and reel, an introduction to pìobaireachd, and competition pieces.
+          </p>
+          <p>Students get written feedback after every lesson, with sheet music, recordings, and notes.</p>
+        </Entry>
+        <Entry title="Assistant tutor" meta="James Gillespie's High School pipe band · Since 2023">
+          <p>I help teach the school's beginner pipers and drummers every week, for parades, concerts, and competitions.</p>
         </Entry>
       </div>
     </div>
@@ -56,22 +109,33 @@ import { LINKS } from '../data/site';
 
   <section class="block">
     <div class="wrap block-grid">
-      <div class="block-label"><h2>Composition</h2></div>
+      <div class="block-label reveal"><h2>Composition</h2></div>
       <div class="entries">
         <Entry title="The Stromness Air" meta="Slow air for two pipers" status="Composed">
           <p>
-            A two-part slow air with a counterpointed harmony for two pipers. I am building it into a set called
-            <em>Daniel's</em> with the jig <em>Trip o' the Trows</em> and the reel <em>Daniel Kirkpatrick's</em>.
+            A two-part slow air with a counterpointed harmony for a second piper. I'm building it into a set called <em>Daniel's</em>, with the jig
+            <em>Trip o' the Trows</em> and the reel <em>Daniel Kirkpatrick's</em>.
           </p>
         </Entry>
-        <Entry title="Brass and pipe band" meta="Hybrid arrangement" status="In development">
-          <p>A pipe band and brass composition built around a thirty-two bar lead melody.</p>
+        <Entry title="Other work" meta="Marches, airs, lullabies, and pìobaireachd">
+          <p>
+            I write for solo pipes and for duos, often with Gàidhlig titles. I'm also working on a piece that pairs a pipe band with brass, built
+            around a 32-bar lead melody.
+          </p>
         </Entry>
-        <Entry title="Commissions" meta="Through Ceòlmhor" links={[{ label: 'Ask about a commission', href: LINKS.ceolmhor }]}>
-          <p>I compose to commission for events, ceremonies, and individuals.</p>
+        <Entry title="Commissions" meta="Through Ceòlmhor" status="Open" links={[{ label: 'Compositions on Ceòlmhor', href: LINKS.ceolmhorCompositions }]}>
+          <p>
+            I compose to commission for weddings and other milestones, for pipe bands, and for institutions and heritage occasions. A new piece can
+            be premiered at the event it was written for.
+          </p>
         </Entry>
       </div>
     </div>
   </section>
-  <Related items={[{ href: '/gaidhlig', title: 'Gàidhlig', text: 'Canntaireachd and the language of the tradition.' },{ href: '/ventures', title: 'Ventures', text: 'Ceòlmhor, tuition, and commissions.' },{ href: '/writing', title: 'Writing', text: 'The Tattoo feature, To Call Us Home.' }]} />
+
+  <Related items={[
+    { href: '/gaidhlig', title: 'Gàidhlig', text: 'The language that came with the music.', tone: 'gaidhlig' },
+    { href: '/ventures', title: 'Ventures', text: 'Ceòlmhor, and the other things I run.', tone: 'ventures' },
+    { href: '/writing', title: 'Writing', text: 'To Call Us Home, my feature on the 2026 Tattoo.', tone: 'writing' },
+  ]} />
 </BaseLayout>

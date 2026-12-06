@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout title="Page not found" description="This page does not exist on Felix Walker's site.">
+  <section class="notfound">
+    <div class="backdrop" aria-hidden="true"></div>
+    <div>
+      <p class="code" aria-hidden="true">404</p>
+      <h1>This page has wandered off.</h1>
+      <p><span class="gd" lang="gd">Chan eil an duilleag seo ann.</span> The page you were after doesn't exist, or it has moved since the site was rebuilt.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="/">Go to the home page <Icon name="arrow" size={18} /></a>
+        <a class="btn" href="/elsewhere">See everywhere else I am</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

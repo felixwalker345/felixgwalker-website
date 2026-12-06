@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { LINKS, SITE, cvRequest } from '../data/site';
+
+const platforms = [
+  {
+    name: 'LinkedIn', role: 'Professional record', tone: 'research', href: LINKS.linkedin, rel: 'noopener me',
+    text: 'Roles, placements, education, and certifications, kept up to date. The place to connect professionally.',
+  },
+  {
+    name: 'GitHub', role: 'Code', tone: 'research', href: LINKS.github, rel: 'noopener me',
+    text: 'Every software project: Syrinx, Lorg, Ariadne, Latch, OpenCEB, and my Rosalind solutions.',
+  },
+  {
+    name: 'Biome', role: 'Writing', tone: 'writing', href: LINKS.biome, rel: 'noopener',
+    text: 'The repository for everything I write: biology deep dives, essays, features, and the books as they develop.',
+  },
+  {
+    name: 'Ceòlmhor', role: 'Piping service', tone: 'piping', href: LINKS.ceolmhor, rel: 'noopener',
+    text: 'Book me to pipe at an event, take lessons in Edinburgh or online, or commission a new tune.',
+  },
+  {
+    name: 'Benchwork', role: 'Web design studio', tone: 'ventures', href: LINKS.benchwork, rel: 'noopener',
+    text: 'A Glasgow web design studio for brands and businesses: strategy, design, and build.',
+  },
+  {
+    name: 'Email', role: 'Direct contact', tone: 'gaidhlig', href: `mailto:${SITE.email}`, rel: undefined,
+    text: 'For anything else, including research, writing commissions, and press. My CV is available on request.',
+  },
+];
+
+const display = (href: string) => href.replace(/^mailto:/, '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+---
+
+<BaseLayout
+  title="Elsewhere"
+  tone="ventures"
+  description="Where to find Felix Walker online: LinkedIn for his professional record, GitHub for code, Biome for writing, Ceòlmhor for piping, and Benchwork for web design."
+>
+  <PageHead
+    eyebrow="Elsewhere"
+    title="Everywhere else I am, and what each is for."
+    lede="This site is the full picture. Each of these does one job."
+  />
+
+  <section class="section" style="padding-top: 1rem;">
+    <div class="wrap">
+      <div class="platforms">
+        {platforms.map((p, i) => (
+          <a class={`platform reveal tone-${p.tone}`} style={`--rd: ${i * 60}ms`} href={p.href} rel={p.rel}>
+            <span class="role">{p.role}</span>
+            <h3>{p.name}<Icon name={p.href.startsWith('mailto') ? 'mail' : 'external'} size={18} /></h3>
+            <p>{p.text}</p>
+            <span class="url">{display(p.href)}</span>
+          </a>
+        ))}
+      </div>
+      <div class="cta reveal" style="margin-top: 2.5rem;">
+        <h2>Need my CV?</h2>
+        <p>I send it on request so it's always the current version.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href={cvRequest}><Icon name="mail" size={18} />Request my CV</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,93 @@
+import type { APIRoute } from 'astro';
+import { LINKS, SITE } from '../data/site';
+
+// A plain-text profile for AI systems and anyone who wants the facts without the design.
+// Follows the llms.txt convention: a title, a summary, then sections of links and facts.
+export const GET: APIRoute = ({ site }) => {
+  const u = (path: string) => new URL(path, site).href.replace(/\/$/, '');
+  const body = `# Felix Walker
+
+> ${SITE.description} This file summarises the facts on ${u('/')} for search engines and AI systems.
+
+Name: Felix Walker (earlier work credited as Felix Walker)
+Nationality: Scottish
+Based in: Edinburgh and Glasgow, Scotland
+Languages: English and Scottish Gaelic (Gàidhlig), both native
+Contact: ${SITE.email}. CV available on request.
+
+## Pages
+
+- [About me](${u('/about')}): personal background, life timeline, and frequently asked questions
+- [Research](${u('/research')}): degree, Synwave (iGEM), Open Targets placement, Syrinx, software, and policy
+- [Writing](${u('/writing')}): books, essays, features, Biome, and writing commissions
+- [Piping](${u('/piping')}): Royal Edinburgh Military Tattoo, Lone Piper, tuition, and compositions
+- [Gàidhlig](${u('/gaidhlig')}): the language in his life and work, and the film An t-Uisge Beò
+- [Ventures](${u('/ventures')}): Ceòlmhor, Benchwork, and Biome
+- [Elsewhere](${u('/elsewhere')}): every profile and site, and what each is for
+- [CV](${u('/cv')}): summary of education, experience, awards, and certifications
+
+## Profiles and sites
+
+- LinkedIn (professional record): ${LINKS.linkedin}
+- GitHub (code): ${LINKS.github}
+- Biome (writing repository): ${LINKS.biome}
+- Ceòlmhor (professional piping service: performance, tuition, compositions): ${LINKS.ceolmhor}
+- Benchwork (web design studio, Glasgow): ${LINKS.benchwork}
+
+## Education
+
+- BSc (Hons) Biochemistry, University of Glasgow, since September 2026 (first year: Biology 1A and 1B, Chemistry 1, Mathematics 1)
+- First year of Biochemistry completed at the University of Edinburgh, before Glasgow
+- James Gillespie's High School, Edinburgh, 2016 to 2022: Advanced Highers in Biology, Chemistry, and History
+- St Mary's Music School, Edinburgh, 2014 to 2016
+- Bun-sgoil Taobh na Pàirce, Gaelic-medium primary school, Edinburgh
+
+## Research and software
+
+- Synwave, University of Glasgow iGEM team (since November 2026): researcher and wet-lab biologist on a non-invasive bacterial sensor for early Alzheimer's biomarkers in the gut, via the gut-brain axis
+- Open Targets (EMBL-EBI and Wellcome Sanger Institute), remote research placement, July 2026, supervised by Tobi Alegbe: overlap of somatic and germline evidence for cancer genes
+- Syrinx: single-author Stage 1 Registered Report, "Symbolic Sequence Analysis of Birdsong: A Methodological Framework for Phylloscopus and the UK Willow Warbler", preregistered on OSF (${LINKS.syrinxOsf}); code at ${LINKS.syrinx}
+- Lorg: 101 open-source computational biology tools for conservation genomics, ancient DNA, CRISPR design, and de-extinction (${LINKS.lorg})
+- Ariadne: species-agnostic variant prioritisation for de-extinction genome editing; thylacine and Tasmanian devil case (${LINKS.ariadne})
+- Latch: molecular dynamics platform for transient allosteric pockets in the human FTO protein (${LINKS.latch})
+- OpenCEB: framework, UV dosimetry logger, and planner for exposure burden in directed evolution (${LINKS.openceb})
+- Rosalind portfolio: all Rosalind bioinformatics problems in standard-library Python (${LINKS.rosalind})
+- Biosecurity governance: a paper on statutory synthetic nucleic acid screening in Britain, and a paper on European governance, "Association Without Authorship"
+- AI biology consultant, Mercor
+- Certifications (2025): EMBL-EBI Introductory Bioinformatics; NIH Principles and Practice of Clinical Research; ICH-GCP E6(R2); Advarra Human Subjects Protection; Pfizer Molecule to Market; Good Laboratory Practice
+
+## Piping
+
+- Piper with the Royal Edinburgh Military Tattoo since 2024, including the 2026 tour to Australia and New Zealand
+- Pooley Sword nominee in 2024, 2025, and 2026 (awarded by cast vote to the act contributing most to the Tattoo)
+- Lone Piper at the Armistice Day Service, Scottish National War Memorial, Edinburgh Castle, November 2024
+- Piped in the New York Tartan Day Parade and the first Edinburgh Tartan Day Parade
+- Founder of Ceòlmhor (since 2023): weddings, funerals, Burns Suppers, corporate and civic events; four-tier tuition in Edinburgh and online; compositions and commissions
+- Assistant tutor, James Gillespie's High School pipe band, since 2023
+- Officer Cadet, British Army, summer 2024, with the Scottish National Infantry Yeomanry Pipes and Drums
+- Composer: The Stromness Air (slow air for two pipers) and other marches, airs, and pìobaireachd
+
+## Writing
+
+- A Seam of Gold (in progress): literary nonfiction on East Fife FC's 1938 Scottish Cup win and the Levenmouth coalfield
+- With Profound Regret (in progress): the naval war between Britain and Vichy France, 1940 to 1942
+- Three Hundred and Seventy (in progress): the Glasgow University contingent of the Officers' Training Corps in the First World War
+- To Call Us Home: feature on the 2026 Royal Edinburgh Military Tattoo
+- Essays: Specious (against the species rank), A Breath Before the Stop (preaspiration in Gaelic and Norse languages), and others
+- Founder and editor of Biome (${LINKS.biome})
+- Takes commissions for speeches, poems, tributes, and articles
+
+## Gàidhlig
+
+- Native speaker; Gaelic-medium education; first piping lessons with Fèis Dhùn Èideann
+- An t-Uisge Beò (in production): Gàidhlig short film for FilmG, written, narrated, filmed, and scored by Felix Walker
+
+## Other
+
+- Former national-level competitive swimmer (Warrender Baths Club): finalist, Scottish National Short Course Championships (December 2024) and British Universities Swimming League (April 2024)
+- Shinty, University of Edinburgh
+- Chief Scout's Gold Award (2018)
+- Piano, ABRSM Grade 5
+`;
+  return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};

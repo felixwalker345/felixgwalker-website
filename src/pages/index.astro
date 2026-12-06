@@ -1,89 +1,91 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
-import { LINKS, SITE } from '../data/site';
+import { LINKS, SITE, cvRequest } from '../data/site';
 
 const places = [
   'Open Targets',
   'EMBL-EBI',
   'Wellcome Sanger Institute',
   'University of Glasgow',
+  'University of Edinburgh',
   'Royal Edinburgh Military Tattoo',
+  'Scottish National War Memorial',
   'National Trust for Scotland',
   'Stirling Castle',
+  'New York Tartan Day Parade',
 ];
 
 const strands = [
   {
-    href: '/research', icon: 'helix', title: 'Research', wide: true,
-    text: 'Genomics and computational biology, from a placement at Open Targets to open-source tools and a preregistered study of how birds learn their songs.',
+    href: '/research', icon: 'helix', title: 'Research', tone: 'research', wide: true,
+    text: 'Genomics and computational biology: an iGEM project on early Alzheimer’s detection, a placement at Open Targets, a registered report on birdsong, and open-source tools for de-extinction science.',
     items: [
+      ['Synwave: a gut sensor for early Alzheimer’s detection', '/research#synwave'],
       ['Open Targets placement, 2026', '/research#open-targets'],
-      ['Lorg, a bioinformatics toolkit on PyPI', '/research#lorg'],
       ['Syrinx, a registered report on song learning', '/research#syrinx'],
-      ['Two papers on biosecurity governance', '/research#biosecurity-governance'],
+      ['Lorg, 101 bioinformatics tools', '/research#lorg'],
     ],
   },
   {
-    href: '/piping', icon: 'music', title: 'Piping',
-    text: 'Professional Highland piper. I perform at the Tattoo, teach, and compose.',
+    href: '/piping', icon: 'music', title: 'Piping', tone: 'piping',
+    text: 'Professional Highland piper with the Tattoo since 2024. I perform, teach, and compose.',
     items: [
       ['Royal Edinburgh Military Tattoo', '/piping#royal-edinburgh-military-tattoo'],
       ['Lone Piper, Armistice Day 2024', '/piping#lone-piper-armistice-day'],
-      ['The Stromness Air', '/piping#the-stromness-air'],
+      ['Tuition and compositions', '/piping#teaching'],
     ],
   },
   {
-    href: '/writing', icon: 'pen', title: 'Writing',
-    text: 'Narrative history, literary nonfiction, and essays on biology.',
+    href: '/writing', icon: 'pen', title: 'Writing', tone: 'writing',
+    text: 'Narrative history, literary nonfiction, essays on biology, and writing to commission.',
     items: [
       ['A Seam of Gold', '/writing#a-seam-of-gold'],
       ['With Profound Regret', '/writing#with-profound-regret'],
-      ['To Call Us Home', '/writing#to-call-us-home'],
+      ['Commission a speech or poem', '/writing#commissions'],
     ],
   },
   {
-    href: '/gaidhlig', icon: 'ga', title: 'Gàidhlig',
-    text: 'A native speaker, bringing the language into film, music, and writing.',
+    href: '/gaidhlig', icon: 'ga', title: 'Gàidhlig', tone: 'gaidhlig',
+    text: 'A native speaker. The language runs through my music, my film, and the names I give my work.',
     items: [
       ['An t-Uisge Beò, a short film', '/gaidhlig#an-t-uisge-beo'],
-      ['Writing in Gàidhlig', '/gaidhlig#writing-in-gaidhlig'],
+      ['Gàidhlig across my work', '/gaidhlig#gaidhlig-across-my-work'],
     ],
   },
   {
-    href: '/ventures', icon: 'briefcase', title: 'Ventures',
-    text: 'Three small ventures, each with its own site.',
+    href: '/ventures', icon: 'briefcase', title: 'Ventures', tone: 'ventures',
+    text: 'Ceòlmhor for piping, Benchwork for web design, and Biome for writing.',
     items: [
       ['Ceòlmhor', LINKS.ceolmhor],
-      ['Benchwork Agency', LINKS.benchwork],
+      ['Benchwork', LINKS.benchwork],
       ['Biome', LINKS.biome],
     ],
   },
 ];
 
 const stats = [
-  ['9,000', 'people a night in the stands at the Tattoo'],
-  ['20+', 'tools in Lorg, my Python toolkit'],
-  ['2', 'native languages, English and Gàidhlig'],
-  ['3', 'books in progress'],
+  ['9,000', 'people a night in the stands at the Tattoo', 'piping'],
+  ['101', 'open-source tools in Lorg', 'research'],
+  ['2', 'native languages, English and Gàidhlig', 'gaidhlig'],
+  ['3', 'books in progress', 'writing'],
 ];
 
 const now = [
   ['Studying', 'BSc Biochemistry at the University of Glasgow'],
-  ['Research', 'Finished a remote placement at Open Targets in July 2026'],
-  ['Team', 'Synwave, the University of Glasgow iGEM team'],
-  ['Performing', 'The Royal Edinburgh Military Tattoo, every August'],
-  ['Writing', 'A Seam of Gold, With Profound Regret, and essays for Biome'],
-  ['Building', 'Lorg and Ariadne, two open-source bioinformatics tools'],
+  ['Researching', 'With Synwave, Glasgow’s iGEM team, on a bacterial sensor for early Alzheimer’s detection'],
+  ['Performing', 'With the Royal Edinburgh Military Tattoo, and entered in the Army Piping Championships'],
+  ['Writing', 'With Profound Regret, A Seam of Gold, and essays for Biome'],
+  ['Building', 'Lorg, Ariadne, and Latch, all open source on GitHub'],
 ];
 
 const floaties = [
-  { icon: 'helix', style: 'top: 20%; left: 7%;' },
-  { icon: 'tartan', style: 'top: 54%; left: 4%;' },
-  { icon: 'pen', style: 'top: 80%; left: 13%;' },
-  { icon: 'music', style: 'top: 17%; right: 9%;' },
-  { icon: 'ga', style: 'top: 50%; right: 5%;' },
-  { icon: 'code', style: 'top: 78%; right: 14%;' },
+  { icon: 'helix', style: 'top: 20%; left: 7%; --fd: 0s;' },
+  { icon: 'tartan', style: 'top: 54%; left: 4%; --fd: -2s;' },
+  { icon: 'pen', style: 'top: 80%; left: 13%; --fd: -4s;' },
+  { icon: 'music', style: 'top: 17%; right: 9%; --fd: -1s;' },
+  { icon: 'ga', style: 'top: 50%; right: 5%; --fd: -3s;' },
+  { icon: 'code', style: 'top: 78%; right: 14%; --fd: -5s;' },
 ];
 
 const isExternal = (href: string) => /^https?:/.test(href);
@@ -105,18 +107,19 @@ const isExternal = (href: string) => /^https?:/.test(href);
           <span class="h-role rise" style="--d: 2">biochemist, piper, and writer</span>
         </h1>
         <p class="hero-lede rise" style="--d: 3">
-          I study living systems, build open-source tools for genomics, pipe with the Royal Edinburgh Military Tattoo,
-          and write history and essays. This site has the detail on all of it.
+          I'm a Scottish biochemistry student, a professional Highland piper with the Royal Edinburgh Military Tattoo,
+          a native Gàidhlig speaker, and a writer of history and essays. This site has the detail on all of it.
         </p>
         <div class="actions rise" style="--d: 4">
           <a class="btn btn--primary" href="/about">Read about me <Icon name="arrow" size={18} /></a>
-          <a class="btn" href={SITE.cv} download><Icon name="download" size={18} />Download CV</a>
+          <a class="btn" href={`mailto:${SITE.email}`}><Icon name="mail" size={18} />Get in touch</a>
         </div>
         <ul class="elsewhere rise" style="--d: 5">
-          <li><a href={LINKS.github} rel="noopener">GitHub <Icon name="external" size={14} /></a></li>
-          {LINKS.linkedin && <li><a href={LINKS.linkedin} rel="noopener">LinkedIn <Icon name="external" size={14} /></a></li>}
+          <li><a href={LINKS.linkedin} rel="noopener me">LinkedIn <Icon name="external" size={14} /></a></li>
+          <li><a href={LINKS.github} rel="noopener me">GitHub <Icon name="external" size={14} /></a></li>
           <li><a href={LINKS.biome} rel="noopener">Biome <Icon name="external" size={14} /></a></li>
           <li><a href={LINKS.ceolmhor} rel="noopener">Ceòlmhor <Icon name="external" size={14} /></a></li>
+          <li><a href={LINKS.benchwork} rel="noopener">Benchwork <Icon name="external" size={14} /></a></li>
         </ul>
       </div>
     </div>
@@ -131,13 +134,13 @@ const isExternal = (href: string) => /^https?:/.test(href);
 
   <section class="section">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <h2>Where to start</h2>
         <p>Each page goes into more detail than LinkedIn or a CV can. Pick a thread.</p>
       </div>
       <div class="bento">
-        {strands.map((s) => (
-          <article class={`tile${s.wide ? ' span-2' : ''}`}>
+        {strands.map((s, i) => (
+          <article class={`tile reveal tone-${s.tone}${s.wide ? ' span-2' : ''}`} style={`--rd: ${i * 70}ms`}>
             <span class="tile-icon"><Icon name={s.icon} size={22} /></span>
             <h3><a href={s.href}>{s.title}</a></h3>
             <p>{s.text}</p>
@@ -161,8 +164,8 @@ const isExternal = (href: string) => /^https?:/.test(href);
   <section class="stats" aria-label="In numbers">
     <div class="wrap">
       <ul>
-        {stats.map(([n, l]) => (
-          <li><span class="stat-num">{n}</span><span class="stat-label">{l}</span></li>
+        {stats.map(([n, l, t], i) => (
+          <li class={`reveal tone-${t}`} style={`--rd: ${i * 90}ms`}><span class="stat-num">{n}</span><span class="stat-label">{l}</span></li>
         ))}
       </ul>
     </div>
@@ -170,11 +173,11 @@ const isExternal = (href: string) => /^https?:/.test(href);
 
   <section class="section">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <h2>What I'm doing now</h2>
         <p>Updated December 2026.</p>
       </div>
-      <div class="card" style="max-width: 48rem; margin: 0 auto;">
+      <div class="card reveal" style="max-width: 48rem; margin: 0 auto;">
         <ul class="now">
           {now.map(([k, v]) => (
             <li><span class="k">{k}</span><span>{v}</span></li>
@@ -185,12 +188,13 @@ const isExternal = (href: string) => /^https?:/.test(href);
   </section>
 
   <section class="wrap">
-    <div class="cta">
+    <div class="cta reveal">
       <h2>Get in touch</h2>
-      <p>Email me about research, writing, or anything else. To book a piper or commission a tune, go through Ceòlmhor.</p>
+      <p>Email me about research, writing, performances, or anything else. My full CV is available on request.</p>
       <div class="actions">
         <a class="btn btn--primary" href={`mailto:${SITE.email}`}><Icon name="mail" size={18} />Email me</a>
-        <a class="btn" href={LINKS.ceolmhor} rel="noopener">Book a piper <Icon name="external" size={16} /></a>
+        <a class="btn" href={LINKS.linkedin} rel="noopener me">Connect on LinkedIn <Icon name="external" size={16} /></a>
+        <a class="btn" href={cvRequest}>Request my CV</a>
       </div>
     </div>
   </section>

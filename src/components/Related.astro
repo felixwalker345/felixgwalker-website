@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-interface Props { items: { href: string; title: string; text: string }[] }
+interface Props { items: { href: string; title: string; text: string; tone?: string }[] }
 const { items } = Astro.props;
 ---
 
@@ -9,7 +9,7 @@ const { items } = Astro.props;
     <h2>Keep reading</h2>
     <div class="link-cards">
       {items.map((c) => (
-        <a class="link-card" href={c.href}>
+        <a class={`link-card reveal tone-${c.tone ?? 'default'}`} href={c.href}>
           <h3>{c.title}<Icon name="arrow" size={18} /></h3>
           <p>{c.text}</p>
         </a>

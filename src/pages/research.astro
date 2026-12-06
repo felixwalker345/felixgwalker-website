@@ -6,33 +6,84 @@ import Entry from '../components/Entry.astro';
 import { LINKS } from '../data/site';
 ---
 
-<BaseLayout title="Research" description="Research, software, and policy work by Felix Walker: Open Targets, Syrinx, Lorg, Ariadne, and biosecurity governance.">
+<BaseLayout
+  title="Research"
+  tone="research"
+  description="Felix Walker's research in biochemistry, genomics, and computational biology: Synwave (iGEM), the Open Targets placement, Syrinx, Lorg, Ariadne, Latch, OpenCEB, and biosecurity policy."
+>
   <PageHead
     eyebrow="Research"
     title="Genomics, software, and the questions between them."
-    lede="Placements, open-source tools, a preregistered methods project, and policy papers. Some of this is finished, and some is still in progress. Each entry says which."
+    lede="My research sits where molecular biology meets computation. This page covers my degree, my iGEM team, my placement, a registered report, the software I've written, and my policy work. The code is on GitHub."
   />
 
   <section class="block">
     <div class="wrap block-grid">
-      <div class="block-label"><h2>Placement</h2></div>
+      <div class="block-label reveal"><h2>Degree and coursework</h2></div>
       <div class="entries">
         <Entry
+          title="BSc (Hons) Biochemistry, University of Glasgow"
+          meta="School of Molecular Biosciences · Since September 2026"
+          status="First year"
+          links={[{ label: 'University of Glasgow', href: LINKS.glasgow }]}
+        >
+          <p>
+            I started the four-year honours degree in Biochemistry at Glasgow in 2026. My first-year courses are Biology 1A
+            and 1B, Chemistry 1, and Mathematics 1. I keep my lecture notes in Obsidian, linked to the matching chapters of
+            <em>Biology: A Global Approach</em> and <em>Chemistry³</em>.
+          </p>
+          <p>
+            For the Biology 1A group project, <em>Darwin's Dilemma</em>, my group is arguing the case for eradicating an
+            invasive species: the stoat, both on Orkney, where it arrived by accident, and in New Zealand, where it was
+            introduced on purpose.
+          </p>
+        </Entry>
+        <Entry title="Biochemistry, University of Edinburgh" meta="First year completed">
+          <p>
+            Before Glasgow I completed the first year of Biochemistry at the University of Edinburgh, where I also played
+            shinty for the university.
+          </p>
+        </Entry>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label reveal"><h2>Current research</h2></div>
+      <div class="entries">
+        <Entry
+          title="Synwave"
+          meta="Researcher · University of Glasgow iGEM team · Since November 2026"
+          status="Active"
+          links={[{ label: 'About iGEM', href: LINKS.igem }]}
+        >
+          <p>
+            Synwave is the University of Glasgow's team for iGEM, the international synthetic biology competition. Our project is
+            on the early detection of Alzheimer's disease. We are building a non-invasive bacterial sensor that screens the gut for
+            early-stage Alzheimer's biomarkers, using the gut-brain axis to look for changes that may appear years before symptoms.
+          </p>
+          <p>
+            I work on it with two friends, a mathematician and a computer scientist, and I am the team's wet-lab biologist.
+          </p>
+        </Entry>
+        <Entry
           title="Open Targets"
-          meta="Remote research placement · July 2026"
+          meta="Research placement · Remote · July 2026"
           status="Completed"
           links={[{ label: 'Open Targets', href: LINKS.openTargets }]}
         >
           <p>
-            An informal remote placement with the Open Targets team at EMBL-EBI and the Wellcome Sanger Institute,
-            supervised by Tobi Alegbe and focused on human genetics and genomics.
+            The Open Targets Platform brings together genetic and other evidence linking genes to diseases, to help researchers choose
+            drug targets. I spent a month on a remote placement with the team at EMBL-EBI and the Wellcome Sanger Institute, supervised
+            by Tobi Alegbe, investigating how somatic and germline evidence for the same cancer genes overlap.
           </p>
           <p>
-            I worked on project ideas anchored to the genetic evidence layer of the Open Targets Platform and built to be
-            falsifiable against gold-standard sets. Three came out of it: the overlap between somatic and germline cancer genes
-            in medulloblastoma; validating the directionality of single-cell eQTLs against coding evidence; and a comparison of
-            causal and pathological cell types. The work involved the Platform's GraphQL API and its sources, among them
-            IntOGen, the Cancer Gene Census, the GWAS Catalog, and ClinVar, along with locus-to-gene scores and colocalisation.
+            Before settling on that question I developed three proposals, each built to be tested against a gold-standard set: the overlap
+            of somatic and germline cancer genes in medulloblastoma, a check on the direction of single-cell eQTL effects against coding
+            evidence, and a comparison of the cell types that cause a disease with those that show its damage. The work used the Platform's
+            GraphQL API and the sources behind it, among them IntOGen, the Cancer Gene Census, the GWAS Catalog, and ClinVar, along with
+            locus-to-gene scores and colocalisation.
           </p>
         </Entry>
       </div>
@@ -41,41 +92,116 @@ import { LINKS } from '../data/site';
 
   <section class="block">
     <div class="wrap block-grid">
-      <div class="block-label">
-        <h2>Software</h2>
-        <p>Open source, written in Python.</p>
-      </div>
+      <div class="block-label reveal"><h2>Registered report</h2></div>
       <div class="entries">
         <Entry
-          title="Lorg"
-          meta="Python toolkit · PyPI · 2025 to present"
-          status="Published"
-          links={[{ label: 'GitHub', href: LINKS.github }]}
+          title="Syrinx"
+          meta="Single-author Stage 1 Registered Report · Preregistered on OSF · 2026"
+          status="Submitted"
+          links={[
+            { label: 'Code on GitHub', href: LINKS.syrinx },
+            { label: 'OSF preregistration', href: LINKS.syrinxOsf },
+            { label: 'Xeno-canto', href: LINKS.xenoCanto },
+          ]}
         >
           <p>
-            A pip-installable bioinformatics toolkit of more than twenty tools across conservation genomics, ancient DNA,
-            CRISPR analysis, and variant interpretation. Tools include a Genomic
-            Resurrection Readiness Scorer developed against the thylacine and Tasmanian devil case, a CRISPR base editor window
-            visualiser, a horizontal gene transfer risk assessor, a synonymous variant scorer, and an ancient DNA damage
-            classifier. I am growing it into a toolkit for de-extinction work.
+            <em>Symbolic Sequence Analysis of Birdsong: A Methodological Framework for Phylloscopus and the UK Willow Warbler.</em>
+            Syrinx treats birdsong as sequence data and asks whether evolutionary history constrains the cultural transmission of
+            song. It applies the tools of genomic bioinformatics to recordings: pairwise alignment with empirically derived substitution
+            matrices, distance-based phylogenetics, and an error-controlled inferential pipeline built on multiple regression on
+            distance matrices.
+          </p>
+          <p>
+            The pipeline runs in nine stages. It segments recordings into syllables with BirdNET, extracts a 36-dimensional acoustic
+            profile for each, clusters them into a discrete vocabulary with HDBSCAN, aligns each species' syllable strings, and compares the
+            resulting acoustic tree with the molecular phylogenies of Alström (2018) and Tietze (2015). Segmentation was validated against
+            16,052 expert annotations across two reference corpora.
+          </p>
+          <p>
+            Three preregistered hypotheses are tested at three scales: across roughly eighty species of leaf warbler,
+            <em>Phylloscopus</em>; across Britain, where regional song diversity in the willow warbler, <em>Phylloscopus trochilus</em>,
+            is tested against Breeding Bird Survey trends from 1995, with Scottish populations highlighted; and within single populations,
+            where dialect structure is tested against geographic isolation, extending the chaffinch work of Lachlan and Slater (2003).
+          </p>
+          <p>
+            The project began with Lucio Arese's artwork <em>Seeing Birdsong</em>. It is written in Python 3.11 with an R backend, runs on
+            public recordings, and is open source. The name comes from the syrinx, the vocal organ of songbirds.
           </p>
         </Entry>
-        <Entry
-          title="Ariadne"
-          meta="Variant prioritisation"
-          status="In development"
-          links={[{ label: 'GitHub', href: LINKS.github }]}
-        >
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label reveal">
+        <h2>Software</h2>
+        <p>Open source, mostly Python, all on GitHub.</p>
+      </div>
+      <div class="entries">
+        <Entry title="Lorg" meta="101 command-line tools · Python · Since 2025" status="Open source" links={[{ label: 'Code on GitHub', href: LINKS.lorg }]}>
           <p>
-            A species-agnostic variant prioritisation tool. It is designed to work for any organism with a reference genome and
-            annotation, rather than assuming a human reference, and it is a candidate project for iGEM.
+            <em>Lorg</em> is Gàidhlig for a trace or a track, which suits tools that follow a signal through degraded, ancient, or
+            incomplete genomic data. It holds 101 standalone tools. They cover conservation genomics (effective population size,
+            inbreeding risk, bottlenecks, and genetic rescue candidates), ancient DNA (damage classification, sample authentication, and
+            contamination), CRISPR design (guide RNA off-target scoring, base and prime editing, and HDR templates), comparative genomics
+            and assembly checks, and variant interpretation. Among them are a Genomic Resurrection Readiness Scorer, first built around the
+            thylacine and the Tasmanian devil, and a horizontal gene transfer risk assessor. I am shaping it into a toolkit for
+            de-extinction work.
+          </p>
+        </Entry>
+        <Entry title="Ariadne" meta="Variant prioritisation · Snakemake pipeline" status="In development" links={[{ label: 'Code on GitHub', href: LINKS.ariadne }]}>
+          <p>
+            A reconstructed genome differs from its closest living relative at millions of positions, but only a few of those differences
+            drive what makes a species distinct. Ariadne is a species-agnostic framework that ranks which variants a de-extinction programme
+            should edit, in what order, and with what confidence. Given an extant genome and one reconstructed from ancient DNA, it returns a
+            tiered, auditable edit list a wet lab can act on.
+          </p>
+          <p>
+            The demonstration case is the thylacine against the Tasmanian devil, using the Pask laboratory's 2022 reference genome. Six
+            modules feed the ranking: ancient DNA quality weighting, alignment and variant calling, lineage-specific selection with convergence
+            detection, structural scoring with molecular dynamics, Enformer-based regulatory prediction, and CRISPR editability. The plan
+            includes two validation experiments and a data sovereignty consultation with the palawa community. It is a candidate for iGEM.
+          </p>
+        </Entry>
+        <Entry title="Latch" meta="Molecular dynamics · Python, OpenMM, and Streamlit" status="Prototype" links={[{ label: 'Code on GitHub', href: LINKS.latch }]}>
+          <p>
+            FTO is an RNA demethylase and a drug target in obesity, type 2 diabetes, and several cancers. Existing inhibitors bind its
+            active site, which is shared across a family of related enzymes. Latch looks for hidden allosteric pockets instead: it runs
+            molecular dynamics on FTO crystal structures, detects cavities in every frame, and ranks them by persistence, volume,
+            druggability, and evolutionary conservation, with results in an interactive dashboard.
+          </p>
+          <p>
+            In a 20 ns simulation it found a transient pocket at the interface of the catalytic and C-terminal domains. The pocket opens after
+            a domain rotation of about 9° and is absent from every crystal structure.
+          </p>
+        </Entry>
+        <Entry title="OpenCEB" meta="Biosafety · Paper, hardware, and software" status="In development" links={[{ label: 'Code on GitHub', href: LINKS.openceb }]}>
+          <p>
+            Directed evolution exposes researchers to mutagens and UV light in ways that are rarely measured. OpenCEB has three parts: a
+            methods paper defining cumulative exposure burden for the main mutagenesis methods, an open-hardware UV-C dosimetry logger that
+            costs under £50 to build, and a web planner that ranks methods by exposure and drafts a risk assessment before an experiment starts.
+          </p>
+        </Entry>
+        <Entry title="Rosalind portfolio" meta="Python standard library only" status="Complete" links={[{ label: 'Code on GitHub', href: LINKS.rosalind }]}>
+          <p>
+            Solutions to every problem on Rosalind, the bioinformatics problem set, written without BioPython or any other bioinformatics
+            library. That covers 105 problems in the Bioinformatics Stronghold, 34 in Algorithmic Heights, and 124 in the textbook track.
           </p>
         </Entry>
         <Entry title="Cabar" meta="Computational modelling" status="Personal project">
           <p>
-            A computational model of deer antler morphogenesis. The directions I am weighing are reconstructing the developmental
-            architecture of <em>Megaloceros giganteus</em> antlers, and modelling how injury changes regeneration and branching
-            in modern cervids. A short write-up will follow.
+            <em>Cabar</em> is Gàidhlig for antler. It is a computational model of how antlers grow. I'm working on two directions:
+            reconstructing how the antlers of the giant deer, <em>Megaloceros giganteus</em>, developed, and modelling how injury changes
+            regeneration and branching in living deer. A write-up will follow.
+          </p>
+        </Entry>
+        <Entry title="Earlier and smaller projects" meta="Various" status="Early stage">
+          <p>
+            <strong>Taghadh Nàdarra</strong> (natural selection) is a gamified population genetics simulator, meant as a teaching tool and a
+            calm sandbox rather than a dashboard. <strong>Locus</strong> is a virtual museum of biology, built around a stone corridor that
+            opens into halls on genomes, cells, evolution, and more. I have also prototyped a <strong>batch variant interpretation
+            platform</strong> that annotates VCF files for research teams.
           </p>
         </Entry>
       </div>
@@ -84,44 +210,13 @@ import { LINKS } from '../data/site';
 
   <section class="block">
     <div class="wrap block-grid">
-      <div class="block-label"><h2>Methods project</h2></div>
-      <div class="entries">
-        <Entry title="Syrinx" meta="Stage 1 Registered Report · 2026" status="Manuscript in preparation" links={[{ label: 'Xeno-canto', href: LINKS.xenoCanto }]}>
-          <p>
-            A single-author methodological framework for the comparative biology of vocal learning. Syrinx encodes avian song as
-            symbolic sequence data and applies genomic bioinformatics to it: pairwise sequence alignment with empirically derived
-            substitution matrices, distance-based phylogenetic reconstruction, and an error-controlled inferential pipeline built
-            on multiple regression on distance matrices. The question is whether evolutionary history constrains the cultural
-            transmission of song.
-          </p>
-          <p>
-            Three preregistered hypotheses are tested at three scales. At the genus scale, acoustic distance is regressed against
-            molecular phylogenetic distance across the leaf warblers, <em>Phylloscopus</em>, roughly eighty species. At the scale of
-            Britain, regional acoustic diversity in the willow warbler, <em>Phylloscopus trochilus</em>, is tested against Breeding Bird
-            Survey trends from the 1995 baseline, predicting reduced diversity where populations have declined, through erosion of the
-            tutor pool. Within a single population, dialect structure is tested against geographic isolation, extending the chaffinch
-            dialect paradigm of Lachlan and Slater (2003) with sequence-alignment distances in place of feature correlations.
-          </p>
-          <p>
-            It is implemented in Python 3.11 with an R backend for the regression and phylogenetic comparative components, runs on public
-            Xeno-canto recordings and standard hardware, and will be released open source. The name comes from the syrinx, the vocal
-            organ of songbirds, and also what Pan made his pipes from.
-          </p>
-        </Entry>
-      </div>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="wrap block-grid">
-      <div class="block-label"><h2>Policy</h2></div>
+      <div class="block-label reveal"><h2>Policy</h2></div>
       <div class="entries">
         <Entry title="Biosecurity governance" meta="Two papers" status="In development">
           <p>
-            The first paper concerns Britain and the case for statutory screening of synthetic nucleic acid orders, with attention to
-            the seam between devolved and reserved powers, where responsibility for biosecurity is least clear. It targets
-            <em>Global Biosecurity</em>. The second paper, <em>Association Without Authorship</em>, examines European governance of
-            the same problem.
+            The first paper makes the case for statutory screening of synthetic nucleic acid orders in Britain, with attention to the seam
+            between devolved and reserved powers, where responsibility for biosecurity is least clear. It targets <em>Global Biosecurity</em>.
+            The second, <em>Association Without Authorship</em>, examines how Europe governs the same problem.
           </p>
         </Entry>
       </div>
@@ -130,33 +225,28 @@ import { LINKS } from '../data/site';
 
   <section class="block">
     <div class="wrap block-grid">
-      <div class="block-label"><h2>Teams</h2></div>
-      <div class="entries">
-        <Entry title="Synwave" meta="University of Glasgow iGEM team · 2026" status="Member" links={[{ label: 'iGEM', href: LINKS.igem }]}>
-          <p>
-            I joined Synwave in autumn 2026. Within it I am planning a project with two friends, one a mathematician and one a
-            computer scientist. I am the wet-lab biologist on that team.
-          </p>
-        </Entry>
+      <div class="block-label reveal"><h2>Other work and training</h2></div>
+      <div class="prose reveal">
+        <p>
+          I work as an AI biology consultant with Mercor, using domain knowledge to improve how AI models reason about genomics, data
+          interpretation, and technical problems.
+        </p>
+        <p>
+          Independent study includes a review of CRISPR mechanisms, therapeutic uses, and ethics (2025), and a DNA barcoding exercise covering
+          extraction, PCR, and COI sequence analysis with BLAST (2025). In the lab I have worked with nucleic acid extraction, PCR, gel
+          electrophoresis, and spectrophotometric quantification. I write code in Python, R, JavaScript, and TypeScript.
+        </p>
+        <p>
+          Certifications: Introductory Bioinformatics (EMBL-EBI); Principles and Practice of Clinical Research (NIH); ICH-GCP E6(R2) (The Global
+          Health Network); Human Subjects Protection (Advarra); Molecule to Market (Pfizer); Good Laboratory Practice (Alison). All 2025.
+        </p>
       </div>
     </div>
   </section>
 
-  <section class="block">
-    <div class="wrap block-grid">
-      <div class="block-label"><h2>Training</h2></div>
-      <div class="prose">
-        <p>
-          Independent work in DNA barcoding for biodiversity studies, covering nucleic acid extraction, PCR amplification, and COI
-          sequence analysis with BLAST and reference databases. An ongoing literature review of CRISPR mechanisms, therapeutic
-          applications, and ethics. The full Rosalind bioinformatics problem set.
-        </p>
-        <p>
-          Certifications: NIH Principles and Practice of Clinical Research; ICH-GCP E6(R2) from The Global Health Network; Human
-          Subjects Protection from Advarra; Introductory Bioinformatics from EMBL-EBI. All 2025.
-        </p>
-      </div>
-    </div>
-  </section>
-  <Related items={[{ href: '/writing', title: 'Writing', text: 'Essays and books, including the biology essays.' },{ href: '/ventures', title: 'Ventures', text: 'Benchwork Agency and the other things I run.' },{ href: '/cv', title: 'CV', text: 'Education, placements, and certifications.' }]} />
+  <Related items={[
+    { href: '/writing', title: 'Writing', text: 'Essays on biology, and the books.', tone: 'writing' },
+    { href: '/elsewhere', title: 'Elsewhere', text: 'GitHub for code, LinkedIn for the professional record.', tone: 'ventures' },
+    { href: '/cv', title: 'CV', text: 'The record in one place. Full CV on request.', tone: 'research' },
+  ]} />
 </BaseLayout>

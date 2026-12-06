@@ -6,24 +6,26 @@ import Entry from '../components/Entry.astro';
 import { LINKS } from '../data/site';
 ---
 
-<BaseLayout title="Gàidhlig" description="Felix Walker is a native speaker of Scottish Gàidhlig. Film, writing, and the language in his work.">
+<BaseLayout
+  title="Gàidhlig"
+  tone="gaidhlig"
+  description="Felix Walker is a native speaker of Scottish Gaelic (Gàidhlig). His Gaelic short film An t-Uisge Beò, his writing, and the language across his music and research."
+>
   <PageHead
     eyebrow="Gàidhlig"
     title="A native language, and a working one."
-    lede="I grew up speaking Scottish Gàidhlig in Edinburgh, and I try to bring it into every project I take on."
+    lede="I grew up speaking Gàidhlig and English in Edinburgh. Every project I take on has a Gàidhlig side to it, from my music and my film to the names I give my software."
   />
 
   <section class="block">
     <div class="wrap block-grid">
-      <div class="block-label"><h2>Background</h2></div>
-      <div class="prose">
+      <div class="block-label reveal"><h2>Sa Ghàidhlig</h2></div>
+      <div class="prose gd-block reveal" lang="gd">
+        <p>Fàilte</p>
         <p>
-          Gàidhlig is my first language alongside English. I went to Bun-sgoil Taobh na Pàirce, the Gaelic-medium primary school in
-          Edinburgh, and I have used the language in music, film, and writing since.
-        </p>
-        <p>
-          Piping and Gàidhlig share an inheritance. The pipes were taught for centuries by canntaireachd, the vocal notation of the
-          Highland tradition, and I keep that link in mind when I teach and compose.
+          Is mise Felix Walker. Thogadh mi ann an Dùn Èideann le Gàidhlig agus Beurla. Tha mi ag ionnsachadh bith-cheimigeachd aig Oilthigh
+          Ghlaschu, tha mi nam phìobaire proifeiseanta, agus tha mi a' sgrìobhadh. Tha a' Ghàidhlig a' ruith tro m' obair gu lèir, bhon cheòl
+          gu na h-ainmean a bheir mi air na pròiseactan agam.
         </p>
       </div>
     </div>
@@ -31,22 +33,59 @@ import { LINKS } from '../data/site';
 
   <section class="block">
     <div class="wrap block-grid">
-      <div class="block-label"><h2>Work</h2></div>
+      <div class="block-label reveal"><h2>Background</h2></div>
+      <div class="prose reveal">
+        <p>
+          I went to Bun-sgoil Taobh na Pàirce, the Gaelic-medium primary school in Edinburgh, and started the practice chanter with Fèis Dhùn
+          Èideann, the city's Gaelic arts festival, at the same time. The language and the music arrived together, and they have stayed together.
+        </p>
+        <p>
+          Gàidhlig is one of the most endangered languages in Europe, and its survival depends on it being passed from one generation to the next.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label reveal"><h2>Film</h2></div>
       <div class="entries">
-        <Entry title="An t-Uisge Beò" meta="Short film · 2026" status="Entered to FilmG" links={[{ label: 'FilmG', href: LINKS.filmg }]}>
+        <Entry title="An t-Uisge Beò" meta="Gàidhlig short film · FilmG" status="In production" links={[{ label: 'FilmG', href: LINKS.filmg }]}>
           <p>
-            A Gàidhlig short film, entered to FilmG, the national Gaelic film competition. I wrote and directed it and composed the original score.
+            <em>An t-Uisge Beò</em> means the living water. The film is built on an original poem of mine, spoken in the voice of the Gàidhlig
+            language itself, which traces the language in four movements: origin, rupture, persistence, and return.
           </p>
-        </Entry>
-        <Entry title="Writing in Gàidhlig" meta="Essays and translation">
           <p>
-            My essay <em>A Breath Before the Stop</em> looks at the sound of Gàidhlig and its neighbours. I also plan to translate
-            my Tattoo feature into Gàidhlig for Gaelic publishers.
+            I'm writing, narrating, filming, and scoring it myself for FilmG, MG ALBA's Gaelic short film competition.
           </p>
-          <p><a href="/writing">See all writing</a></p>
         </Entry>
       </div>
     </div>
   </section>
-  <Related items={[{ href: '/piping', title: 'Piping', text: 'Music in the same tradition.' },{ href: '/writing', title: 'Writing', text: 'Essays and the Tattoo feature.' },{ href: '/about', title: 'About', text: 'Where the language fits in the wider picture.' }]} />
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label reveal"><h2>Gàidhlig across my work</h2></div>
+      <div class="entries">
+        <Entry title="Gàidhlig across my work" meta="Names, music, and writing">
+          <p>
+            <strong>Ceòlmhor</strong>, my piping service, means melodious. <strong>Lorg</strong>, my bioinformatics toolkit, means a trace or track.
+            <strong>Cabar</strong>, my antler model, means antler. <strong>Taghadh Nàdarra</strong>, my population genetics game, means natural
+            selection. Many of my pipe tunes carry Gàidhlig titles, and Ceòlmhor's tuition is rooted in the Gaelic tradition from the first lesson.
+          </p>
+          <p>
+            I plan to translate my Tattoo feature, <em>To Call Us Home</em>, into Gàidhlig, and my essay <em>A Breath Before the Stop</em> looks at a
+            sound Gàidhlig shares with Icelandic and Faroese.
+          </p>
+          <p>More on my <a href="/writing">writing</a> and my <a href="/piping">piping</a>.</p>
+        </Entry>
+      </div>
+    </div>
+  </section>
+
+  <Related items={[
+    { href: '/piping', title: 'Piping', text: 'Music in the same tradition.', tone: 'piping' },
+    { href: '/writing', title: 'Writing', text: 'Essays, books, and the Tattoo feature.', tone: 'writing' },
+    { href: '/about', title: 'About', text: 'The longer, more personal version.', tone: 'research' },
+  ]} />
 </BaseLayout>

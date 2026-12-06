@@ -6,36 +6,80 @@ import Entry from '../components/Entry.astro';
 import { LINKS } from '../data/site';
 ---
 
-<BaseLayout title="Ventures" description="The businesses and publications Felix Walker runs: Ceòlmhor, Benchwork Agency, and Biome.">
+<BaseLayout
+  title="Ventures"
+  tone="ventures"
+  description="The ventures Felix Walker runs: Ceòlmhor, a professional piping service; Benchwork, a web design studio; and Biome, the home of his writing."
+>
   <PageHead
     eyebrow="Ventures"
     title="Things I run."
-    lede="Three small ventures, each with its own site."
+    lede="Three ventures, each with its own site and its own job: Ceòlmhor for piping, Benchwork for web design, and Biome for writing."
   />
 
   <section class="block">
     <div class="wrap block-grid">
-      <div class="block-label"><h2>Current</h2></div>
+      <div class="block-label reveal"><h2>Ceòlmhor</h2></div>
       <div class="entries">
-        <Entry title="Ceòlmhor" meta="Highland piping · Founder" links={[{ label: 'ceolmhor.scot', href: LINKS.ceolmhor }]}>
+        <Entry
+          title="Ceòlmhor"
+          meta="Professional piping service · Edinburgh · Founder · Since 2023"
+          links={[
+            { label: 'ceolmhor.scot', href: LINKS.ceolmhor },
+            { label: 'Performance', href: LINKS.ceolmhorPerformance },
+            { label: 'Tuition', href: LINKS.ceolmhorTuition },
+            { label: 'Compositions', href: LINKS.ceolmhorCompositions },
+          ]}
+        >
           <p>
-            Performance and tuition in Highland piping, with a growing focus on events and on compositions written to commission.
-            See <a href="/piping">piping</a> for the detail.
+            <em>Ceòlmhor</em> is Gàidhlig for melodious. It is how to book me as a piper, learn the pipes with me, or commission a tune. I play for
+            weddings, funerals, Burns Suppers, Hogmanay, corporate dinners, and military and civic ceremonies, and I work with hotels, universities,
+            festivals, and cultural organisations.
           </p>
-        </Entry>
-        <Entry title="Benchwork Agency" meta="Automation for UK trades · Co-founder" links={[{ label: 'benchwork.agency', href: LINKS.benchwork }]}>
           <p>
-            A GoHighLevel reseller and automation agency for trades businesses in Britain. It sets up CRM systems, follow-up
-            automation, and an AI receptionist so that plumbers, electricians, and similar firms stop losing work to missed calls.
-          </p>
-        </Entry>
-        <Entry title="Biome" meta="Writing · Founder and editor" links={[{ label: 'Biome', href: LINKS.biome }]}>
-          <p>
-            The home of my writing. See <a href="/writing">writing</a> for what is on it and what is on the way.
+            Tuition runs from first chanter to competition standard in four tiers, in Edinburgh or online. Compositions cover marches, airs, and
+            pìobaireachd, and I write new pieces to commission. Gàidhlig and Highland tradition sit at the centre of all of it.
           </p>
         </Entry>
       </div>
     </div>
   </section>
-  <Related items={[{ href: '/piping', title: 'Piping', text: 'What Ceòlmhor sells.' },{ href: '/writing', title: 'Writing', text: 'What Biome publishes.' },{ href: '/research', title: 'Research', text: 'The software behind my other work.' }]} />
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label reveal"><h2>Benchwork</h2></div>
+      <div class="entries">
+        <Entry title="Benchwork" meta="Web design studio · Glasgow" links={[{ label: 'benchwork.agency', href: LINKS.benchwork }]}>
+          <p>
+            Benchwork is a web design studio in Glasgow that works with clients anywhere. It combines strategy, design, and engineering: positioning
+            and brand, interface and product design, and fast sites built on Next.js or Framer with a CMS and search set up properly.
+          </p>
+          <p>
+            Projects run through four stages, discovery, design, build, and launch, and are priced at a fixed rate rather than by the hour.
+          </p>
+        </Entry>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label reveal"><h2>Biome</h2></div>
+      <div class="entries">
+        <Entry title="Biome" meta="Writing · Founder and editor · Since 2026" links={[{ label: 'Biome', href: LINKS.biome }]}>
+          <p>
+            Biome is the repository for my writing. It started as a biology publication, with long Deep Dives and a series called <em>The Biology
+            Of…</em>, and now holds everything I write: essays, features, and the books as they develop.
+          </p>
+          <p>See <a href="/writing">writing</a> for the full index.</p>
+        </Entry>
+      </div>
+    </div>
+  </section>
+
+  <Related items={[
+    { href: '/piping', title: 'Piping', text: 'The detail behind Ceòlmhor.', tone: 'piping' },
+    { href: '/writing', title: 'Writing', text: 'Everything that lives on Biome.', tone: 'writing' },
+    { href: '/elsewhere', title: 'Elsewhere', text: 'Every site and profile, and what each is for.', tone: 'ventures' },
+  ]} />
 </BaseLayout>
