@@ -61,6 +61,7 @@ Contact: ${SITE.email}. CV available on request.
 ## Piping
 
 - Piper with the Royal Edinburgh Military Tattoo since 2024, including the 2026 tour to Australia and New Zealand
+- Sounded the carnyx on Calton Hill in May 2026 to launch the Tattoo's 2026 show, A Call to Gather (${LINKS.tattooCarnyx}; The Herald: ${LINKS.heraldCarnyx})
 - Pooley Sword nominee in 2024, 2025, and 2026 (awarded by cast vote to the act contributing most to the Tattoo)
 - Lone Piper at the Armistice Day Service, Scottish National War Memorial, Edinburgh Castle, November 2024
 - Piped in the New York Tartan Day Parade and the first Edinburgh Tartan Day Parade

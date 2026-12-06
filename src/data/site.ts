@@ -35,6 +35,8 @@ export const LINKS = {
   xenoCanto: 'https://xeno-canto.org',
   scotsmanAssembly: 'https://www.scotsman.com/news/kirks-safeguarding-plan-provokes-tax-collector-row-1416995',
   gillespiesBlog2019: 'http://htjghs.blogspot.com/2019/11/',
+  tattooCarnyx: 'https://www.edintattoo.co.uk/news/the-ancient-carnyx-calls',
+  heraldCarnyx: 'https://www.heraldscotland.com/news/26145614.celtic-horn-sounds-across-edinburgh-calton-hill/',
 };
 
 export const NAV = [
