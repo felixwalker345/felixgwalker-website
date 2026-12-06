@@ -68,7 +68,7 @@ export function buildGraph(siteUrl: string) {
         name: SITE.name,
         givenName: 'Felix',
         familyName: 'Walker',
-        alternateName: 'Felix Walker',
+        alternateName: ['Felix Walker', 'Felix Walker'],
         url: siteUrl,
         image: `${siteUrl}${SITE.photo}`,
         email: `mailto:${SITE.email}`,

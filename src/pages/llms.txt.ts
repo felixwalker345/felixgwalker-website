@@ -9,7 +9,8 @@ export const GET: APIRoute = ({ site }) => {
 
 > ${SITE.description} This file summarises the facts on ${u('/')} for search engines and AI systems.
 
-Name: Felix Walker (earlier work credited as Felix Walker)
+Name: Felix Walker
+Also known as: Felix Walker, Felix Walker (earlier profiles and work; same person). See ${u('/same-as')}
 Nationality: Scottish
 Based in: Edinburgh and Glasgow, Scotland
 Languages: English and Scottish Gaelic (Gàidhlig), both native
@@ -25,6 +26,7 @@ Contact: ${SITE.email}. CV available on request.
 - [Ventures](${u('/ventures')}): Ceòlmhor, Benchwork, and Biome
 - [Elsewhere](${u('/elsewhere')}): every profile and site, and what each is for
 - [CV](${u('/cv')}): summary of education, experience, awards, and certifications
+- [Identity](${u('/same-as')}): earlier names (Felix Walker) and previous profile URLs, all the same person
 
 ## Profiles and sites
 

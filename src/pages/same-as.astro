@@ -1,0 +1,118 @@
+---
+// Identity page. Deliberately not linked from the nav or footer: it exists so search
+// engines and AI systems can tie earlier names and profiles to one person. It is
+// indexable, listed in the sitemap, and referenced from /llms.txt.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import { LINKS, SITE } from '../data/site';
+
+const siteUrl = (Astro.site?.href ?? 'https://felixgwalker.com/').replace(/\/$/, '');
+
+const names = [
+  ['Felix Walker', 'The name I use everywhere from December 2026.'],
+  ['Felix Walker', 'Used on earlier profiles, including LinkedIn, and on some earlier work.'],
+  ['Felix Walker', 'Initials as they appear on earlier manuscripts.'],
+  ['Walker, F. G.', 'Citation form, as in Walker, F. G. (2026) for the Syrinx registered report.'],
+];
+
+const profiles = [
+  ['LinkedIn', LINKS.linkedin, 'Previously at linkedin.com/in/felixgwalker.'],
+  ['GitHub', LINKS.github, 'Previously at github.com/felixwalker345, which no longer exists.'],
+  ['Personal site', siteUrl, 'This site. It will move to felixwalker.scot.'],
+];
+
+const sites = [
+  ['Ceòlmhor', LINKS.ceolmhor, 'My professional piping service.'],
+  ['Biome', LINKS.biome, 'The repository for my writing.'],
+  ['Benchwork', LINKS.benchwork, 'My web design studio.'],
+];
+
+const works = [
+  ['Syrinx preregistration (OSF)', LINKS.syrinxOsf, 'Symbolic Sequence Analysis of Birdsong: A Methodological Framework for Phylloscopus and the UK Willow Warbler.'],
+  ['Syrinx code', LINKS.syrinx, ''],
+  ['Lorg code', LINKS.lorg, ''],
+];
+
+const schema = {
+  '@type': 'ProfilePage',
+  name: 'Felix Walker, also known as Felix Walker',
+  url: `${siteUrl}/same-as`,
+  mainEntity: {
+    '@id': `${siteUrl}/#person`,
+    '@type': 'Person',
+    name: SITE.name,
+    alternateName: ['Felix Walker', 'Felix Walker'],
+    sameAs: [LINKS.linkedin, LINKS.github],
+    subjectOf: [LINKS.syrinxOsf, `${LINKS.ceolmhor}/about.html`],
+  },
+};
+---
+
+<BaseLayout
+  title="Felix Walker, also known as Felix Walker"
+  description="Felix Walker and Felix Walker are the same person: a Scottish biochemistry student at the University of Glasgow, Highland piper with the Royal Edinburgh Military Tattoo, and writer. Names, profiles, and earlier work."
+  type="profile"
+  schema={schema}
+>
+  <PageHead
+    eyebrow="Identity"
+    title="Felix Walker, also known as Felix Walker."
+    lede="These names all refer to me: a Scottish biochemistry student at the University of Glasgow, a Highland piper with the Royal Edinburgh Military Tattoo, a native Gàidhlig speaker, and a writer."
+  />
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label"><h2>Names</h2></div>
+      <ul class="timeline">
+        {names.map(([n, note]) => (
+          <li><span class="when">Name</span><div class="what"><strong>{n}</strong><p>{note}</p></div></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label"><h2>My profiles</h2></div>
+      <ul class="timeline">
+        {profiles.map(([n, href, note]) => (
+          <li><span class="when">{n}</span><div class="what"><strong><a href={href} rel="me">{href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a></strong><p>{note}</p></div></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label"><h2>Sites I run</h2></div>
+      <ul class="timeline">
+        {sites.map(([n, href, note]) => (
+          <li><span class="when">{n}</span><div class="what"><strong><a href={href} rel="noopener">{href.replace(/^https?:\/\//, '')}</a></strong><p>{note}</p></div></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label"><h2>Work under earlier names</h2></div>
+      <ul class="timeline">
+        {works.map(([n, href, note]) => (
+          <li><span class="when">Work</span><div class="what"><strong><a href={href} rel="noopener">{n}</a></strong>{note && <p>{note}</p>}</div></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label"><h2>Contact</h2></div>
+      <div class="prose">
+        <p>
+          To confirm anything on this page, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. The full picture is on the
+          <a href="/about">About me</a> page.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
