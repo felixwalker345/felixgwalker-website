@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 
-// Search engines and AI crawlers are all welcome: the site exists to be read and cited.
+// Search engines and AI crawlers are all welcome: the site exists to be read and cited. User-agent * covers every crawler.
 const agents = ['*', 'Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'CCBot'];
 
 export const GET: APIRoute = ({ site }) => {
