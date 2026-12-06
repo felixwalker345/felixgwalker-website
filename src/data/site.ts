@@ -33,6 +33,8 @@ export const LINKS = {
   igem: 'https://igem.org',
   filmg: 'https://www.filmg.co.uk',
   xenoCanto: 'https://xeno-canto.org',
+  scotsmanAssembly: 'https://www.scotsman.com/news/kirks-safeguarding-plan-provokes-tax-collector-row-1416995',
+  gillespiesBlog2019: 'http://htjghs.blogspot.com/2019/11/',
 };
 
 export const NAV = [

@@ -82,8 +82,8 @@ Contact: ${SITE.email}. CV available on request.
 ## Gàidhlig
 
 - Native speaker; Gaelic-medium education; first piping lessons with Fèis Dhùn Èideann
-- Gave a Gaelic reading at the General Assembly of the Church of Scotland in 2019, while a pupil at James Gillespie's High School, Edinburgh
-- In November 2019, one of seven S4 pupils at James Gillespie's selected to make a short film through the FilmG workshops with BBC ALBA
+- Gave a Gaelic reading at the General Assembly of the Church of Scotland in 2019, while a pupil at James Gillespie's High School, Edinburgh (reported in The Scotsman: ${LINKS.scotsmanAssembly})
+- In November 2019, one of seven S4 pupils at James Gillespie's selected to make a short film through the FilmG workshops with BBC ALBA (${LINKS.gillespiesBlog2019})
 - An t-Uisge Beò (in production): Gàidhlig short film for FilmG, written, narrated, filmed, and scored by Felix Walker
 
 ## Other

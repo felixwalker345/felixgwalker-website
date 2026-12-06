@@ -33,6 +33,11 @@ const works = [
   ['Lorg code', LINKS.lorg, ''],
 ];
 
+const mentions = [
+  ['The Scotsman, 2019', LINKS.scotsmanAssembly, 'Reports a Gaelic reading by Felix Walker, a James Gillespie\'s pupil, at the Church of Scotland General Assembly.'],
+  ["James Gillespie's High School blog, November 2019", LINKS.gillespiesBlog2019, 'The FilmG workshop film made with BBC ALBA.'],
+];
+
 const schema = {
   '@type': 'ProfilePage',
   name: 'Felix Walker, also known as Felix Walker',
@@ -43,7 +48,7 @@ const schema = {
     name: SITE.name,
     alternateName: ['Felix Walker', 'Felix Walker'],
     sameAs: [LINKS.linkedin, LINKS.github],
-    subjectOf: [LINKS.syrinxOsf, `${LINKS.ceolmhor}/about.html`],
+    subjectOf: [LINKS.syrinxOsf, `${LINKS.ceolmhor}/about.html`, LINKS.scotsmanAssembly, LINKS.gillespiesBlog2019],
   },
 };
 ---
@@ -99,6 +104,17 @@ const schema = {
       <ul class="timeline">
         {works.map(([n, href, note]) => (
           <li><span class="when">Work</span><div class="what"><strong><a href={href} rel="noopener">{n}</a></strong>{note && <p>{note}</p>}</div></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label"><h2>Mentioned in</h2></div>
+      <ul class="timeline">
+        {mentions.map(([n, href, note]) => (
+          <li><span class="when">Source</span><div class="what"><strong><a href={href} rel="noopener">{n}</a></strong><p>{note}</p></div></li>
         ))}
       </ul>
     </div>
