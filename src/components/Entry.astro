@@ -12,12 +12,14 @@ const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
 const id = Astro.props.id ?? slug(title);
 const metaParts = meta ? meta.split(' · ') : [];
 const isExternal = (href: string) => /^https?:/.test(href);
+// Finished work gets a neutral tag; anything still live or in progress takes the gold accent.
+const done = ['Completed', 'Complete', 'Composed'].includes(status ?? '');
 ---
 
 <article class="entry reveal" id={id}>
   <div class="entry-top">
     <h3>{title}</h3>
-    {status && <span class="tag">{status}</span>}
+    {status && <span class={done ? 'tag tag--done' : 'tag'}>{status}</span>}
   </div>
   {metaParts.length > 0 && <p class="entry-meta">{metaParts.map((m) => <span>{m}</span>)}</p>}
   <div class="prose"><slot /></div>
