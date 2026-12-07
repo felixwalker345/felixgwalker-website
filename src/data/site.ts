@@ -27,6 +27,7 @@ export const LINKS = {
   latch: 'https://github.com/felixwalker345/latch',
   openceb: 'https://github.com/felixwalker345/openCEB',
   rosalind: 'https://github.com/felixwalker345/rosalind-portfolio',
+  splice: 'https://github.com/felixwalker345/splice',
   openTargets: 'https://www.opentargets.org',
   tattoo: 'https://www.edintattoo.co.uk',
   glasgow: 'https://www.gla.ac.uk',

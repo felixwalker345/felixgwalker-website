@@ -52,6 +52,7 @@ Contact: ${SITE.email}. CV available on request.
 - Ariadne: species-agnostic variant prioritisation for de-extinction genome editing; thylacine and Tasmanian devil case (${LINKS.ariadne})
 - Latch: molecular dynamics platform for transient allosteric pockets in the human FTO protein (${LINKS.latch})
 - OpenCEB: framework, UV dosimetry logger, and planner for exposure burden in directed evolution (${LINKS.openceb})
+- Splice: browser-based gene circuit lab for teaching synthetic biology; snap BioBrick parts together and simulate them in an E. coli cell (${LINKS.splice})
 - Rosalind portfolio: all Rosalind bioinformatics problems in standard-library Python (${LINKS.rosalind})
 - Biosecurity governance: a paper on statutory synthetic nucleic acid screening in Britain, and a paper on European governance, "Association Without Authorship"
 - AI biology consultant, Mercor

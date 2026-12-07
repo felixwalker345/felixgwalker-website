@@ -25,12 +25,13 @@ export function buildGraph(siteUrl: string) {
       ['Latch', 'A molecular dynamics platform for finding transient allosteric pockets in the human FTO protein.', LINKS.latch],
       ['OpenCEB', 'An open framework, UV dosimetry logger, and planning tool for cumulative exposure burden in directed evolution.', LINKS.openceb],
       ['Rosalind portfolio', 'Solutions to the Rosalind bioinformatics problems in standard-library Python.', LINKS.rosalind],
-    ].map(([name, description, url]) => ({
+      ['Splice', 'A browser-based gene circuit lab for teaching synthetic biology, with a simulated E. coli cell.', LINKS.splice, 'JavaScript'],
+    ].map(([name, description, url, programmingLanguage = 'Python']) => ({
       '@type': 'SoftwareSourceCode',
       name,
       description,
       codeRepository: url,
-      programmingLanguage: 'Python',
+      programmingLanguage,
       author: person,
     })),
     {

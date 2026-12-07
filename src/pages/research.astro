@@ -9,7 +9,7 @@ import { LINKS } from '../data/site';
 <BaseLayout
   title="Research"
   tone="research"
-  description="Felix Walker's research in biochemistry, genomics, and computational biology: Synwave (iGEM), the Open Targets placement, Syrinx, Lorg, Ariadne, Latch, OpenCEB, and biosecurity policy."
+  description="Felix Walker's research in biochemistry, genomics, and computational biology: Synwave (iGEM), the Open Targets placement, Syrinx, Lorg, Ariadne, Latch, OpenCEB, Splice, and biosecurity policy."
 >
   <PageHead
     eyebrow="Research"
@@ -181,6 +181,21 @@ import { LINKS } from '../data/site';
             Directed evolution exposes researchers to mutagens and UV light in ways that are rarely measured. OpenCEB has three parts: a
             methods paper defining cumulative exposure burden for the main mutagenesis methods, an open-hardware UV-C dosimetry logger that
             costs under £50 to build, and a web planner that ranks methods by exposure and drafts a risk assessment before an experiment starts.
+          </p>
+        </Entry>
+        <Entry title="Splice" meta="Synthetic biology teaching tool · JavaScript, in the browser" status="In development" links={[{ label: 'Code on GitHub', href: LINKS.splice }]}>
+          <p>
+            Splice is a gene circuit lab that runs in the browser, built to work like Scratch for biologists. You snap genetic parts
+            together as blocks (promoters, ribosome binding sites, genes, and terminators), run the circuit, and watch a cutaway of an
+            <em>E. coli</em> cell carry it out: polymerase reading the strand, ribosomes landing on the message, and protein building up.
+            When a circuit is broken, the animation fails at the step that breaks, so the error is something you see rather than read.
+          </p>
+          <p>
+            Underneath is a small kinetic model: mRNA and protein equations for each gene, Hill functions for repression and activation,
+            and inducers that pull repressors off their promoters, integrated with RK4 over four simulated hours. The parts are a curated
+            set of 18 BioBricks, and the simulation engine is pure functions with its own test suite. Lessons check objectives against the
+            simulation rather than an answer key, so any circuit that works passes. Parameters are plausible but not yet traced to published
+            measurements; that pass comes next.
           </p>
         </Entry>
         <Entry title="Rosalind portfolio" meta="Python standard library only" status="Complete" links={[{ label: 'Code on GitHub', href: LINKS.rosalind }]}>
