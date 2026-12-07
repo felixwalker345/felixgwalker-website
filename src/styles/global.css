@@ -243,6 +243,7 @@ a.pill--accent:hover { background: var(--accent-hover); color: var(--on-accent);
   font-family: var(--serif); font-style: italic; font-weight: 400;
   font-size: clamp(1.9rem, 5vw, 3.3rem); letter-spacing: -0.02em; line-height: 1.1;
   color: var(--accent);
+  text-wrap: balance;
 }
 .hero-lede {
   max-width: 38rem; margin: 1.6rem auto 0;
