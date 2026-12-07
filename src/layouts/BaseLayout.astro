@@ -74,6 +74,7 @@ const pageSchema = schema ? JSON.stringify({ '@context': 'https://schema.org', .
       <slot />
     </main>
     <Footer />
+    <script>import '../scripts/cells';</script>
     <script is:inline>
       (function () {
         var els = document.querySelectorAll('.reveal');
