@@ -72,8 +72,8 @@ export function buildGraph(siteUrl: string) {
         image: `${siteUrl}${SITE.photo}`,
         email: `mailto:${SITE.email}`,
         description: SITE.description,
-        jobTitle: ['Biochemistry student', 'Highland piper', 'Writer'],
-        homeLocation: { '@type': 'Place', name: 'Edinburgh and Glasgow, Scotland' },
+        jobTitle: ['Biologist', 'Writer', 'Highland piper'],
+        homeLocation: { '@type': 'Place', name: 'Edinburgh, Scotland' },
         knowsLanguage: [
           { '@type': 'Language', name: 'English', alternateName: 'en' },
           { '@type': 'Language', name: 'Scottish Gaelic', alternateName: 'gd' },

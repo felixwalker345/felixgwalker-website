@@ -3,7 +3,7 @@ export const SITE = {
   email: 'felixwalker345@gmail.com',
   photo: '/felix-walker.jpg',
   description:
-    'Felix Walker is a Scottish biochemistry student at the University of Glasgow, a professional Highland piper with the Royal Edinburgh Military Tattoo, a native Gàidhlig speaker, and a writer.',
+    'Felix Walker is a Scottish biologist, writer, and Highland piper based in Edinburgh. He studies biochemistry at the University of Glasgow, pipes with the Royal Edinburgh Military Tattoo, and is a native Gàidhlig speaker.',
 };
 
 export const cvRequest = `mailto:${SITE.email}?subject=${encodeURIComponent('CV request')}`;

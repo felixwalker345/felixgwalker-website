@@ -11,7 +11,7 @@ export const GET: APIRoute = ({ site }) => {
 
 Name: Felix Walker
 Nationality: Scottish
-Based in: Edinburgh and Glasgow, Scotland
+Based in: Edinburgh, Scotland (studies in Glasgow)
 Languages: English and Scottish Gaelic (Gàidhlig), both native
 Contact: ${SITE.email}. CV available on request.
 
