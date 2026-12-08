@@ -41,7 +41,7 @@ Contact: ${SITE.email}. CV available on request.
 - BSc (Hons) Biochemistry, University of Glasgow, since September 2026 (first year: Biology 1A and 1B, Chemistry 1, Mathematics 1)
 - First year of Biochemistry completed at the University of Edinburgh, before Glasgow
 - James Gillespie's High School, Edinburgh, 2016 to 2022: Advanced Highers in Biology, Chemistry, and History
-- St Mary's Music School, Edinburgh, 2014 to 2016
+- St Mary's Music School, Edinburgh, 2014 to 2016 (singing and cello)
 - Bun-sgoil Taobh na Pàirce, Gaelic-medium primary school, Edinburgh
 
 ## Research and software
@@ -73,7 +73,9 @@ Contact: ${SITE.email}. CV available on request.
 ## Music beyond the pipes
 
 - Pianist, ABRSM Grade 5
-- Studied music at St Mary's Music School, Edinburgh, 2014 to 2016
+- Chorister at St Mary's Cathedral, Edinburgh
+- Studied singing and cello at St Mary's Music School, Edinburgh, 2014 to 2016
+- Competed as a Gàidhlig singer in his youth, at school and through the Mòd
 - Conductor: guest orchestra director at the Royal Conservatoire of Scotland, Glasgow, April 2024, directing a student ensemble in an academic performance
 - Composer: The Stromness Air (slow air for two pipers), the set Daniel's (in progress), a piece for pipe band and brass (in progress), the score for his Gàidhlig short film An t-Uisge Beò, and commissions through Ceòlmhor
 

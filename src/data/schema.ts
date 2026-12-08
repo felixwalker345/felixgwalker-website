@@ -105,7 +105,7 @@ export function buildGraph(siteUrl: string) {
         ],
         knowsAbout: [
           'Biochemistry', 'Genomics', 'Bioinformatics', 'Computational biology', 'Ancient DNA',
-          'De-extinction', 'CRISPR', 'Biosecurity', 'Great Highland Bagpipe', 'Piano', 'Conducting', 'Music composition', 'Scottish Gaelic', 'Scottish history',
+          'De-extinction', 'CRISPR', 'Biosecurity', 'Great Highland Bagpipe', 'Piano', 'Conducting', 'Music composition', 'Choral singing', 'Gaelic song', 'Scottish Gaelic', 'Scottish history',
         ],
         sameAs: [LINKS.linkedin, LINKS.github],
       },
