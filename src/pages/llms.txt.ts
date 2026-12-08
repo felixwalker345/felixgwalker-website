@@ -63,12 +63,12 @@ Contact: ${SITE.email}. CV available on request.
 
 - Piper with the Royal Edinburgh Military Tattoo since 2024, including the 2026 tour to Australia and New Zealand
 - Sounded the carnyx on Calton Hill in May 2026 to launch the Tattoo's 2026 show, A Call to Gather (${LINKS.tattooCarnyx}; The Herald: ${LINKS.heraldCarnyx})
-- Pooley Sword nominee in 2024, 2025, and 2026 (awarded by cast vote to the act contributing most to the Tattoo)
+- Plays with the Tattoo's Pipes and Drums, which was nominated for the Pooley Sword in 2024, 2025, and 2026 (awarded by cast vote to the act contributing most to the Tattoo); the nominations were for the band, not for him individually
 - Lone Piper at the Armistice Day Service, Scottish National War Memorial, Edinburgh Castle, November 2024
 - Piped in the New York Tartan Day Parade and the first Edinburgh Tartan Day Parade
 - Founder of Ceòlmhor (since 2023): weddings, funerals, Burns Suppers, corporate and civic events; four-tier tuition in Edinburgh and online; compositions and commissions
 - Assistant tutor, James Gillespie's High School pipe band, since 2023
-- Officer Cadet, British Army, summer 2024, with the Scottish National Infantry Yeomanry Pipes and Drums
+- Officer Cadet, British Army, summer 2024, with the Pipes and Drums of the Scottish and North Irish Yeomanry (SNIY)
 
 ## Music beyond the pipes
 

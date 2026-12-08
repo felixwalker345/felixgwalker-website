@@ -100,7 +100,6 @@ export function buildGraph(siteUrl: string) {
           url: LINKS.tattoo,
         },
         award: [
-          'Pooley Sword nominee, Royal Edinburgh Military Tattoo (2024, 2025, and 2026)',
           'Lone Piper, Armistice Day Service, Scottish National War Memorial (2024)',
           "Chief Scout's Gold Award (2018)",
         ],
