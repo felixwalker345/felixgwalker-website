@@ -1,7 +1,8 @@
 // Slow, faint cell pattern behind the whole page.
 // Uses the CELLS effect from Vanta.js (MIT) running on three.js (MIT), tinted with the site's gold and blue.
 // The shader is adjusted so the cells jostle and reshape one another, the pattern drifts slowly as you scroll,
-// and, with a mouse, the cell walls near the pointer turn from gold to violet and fade back when it leaves.
+// and, with a mouse, the cells under the pointer swell and press into their neighbours while their walls
+// turn from gold to violet, then settle back when the pointer moves away.
 // The animation's clock carries over between pages, so it continues rather than restarting on each one.
 // Skipped for reduced motion and data saver. Phones render it at a lower resolution to save battery.
 
@@ -35,6 +36,7 @@ const SWAY = 60; // sideways drift of the pattern, in CSS pixels
 const SPEED = 0.45; // the effect's own animation speed
 const CLOCK = 'cells-clock'; // sessionStorage key for carrying the animation's clock between pages
 const GLOW_RADIUS = 240; // reach of the pointer highlight, in CSS pixels
+const SWELL = 0.42; // how much the cells under the pointer grow: 0.42 makes them about 1.7 times larger
 
 // The cells' own changes: seed points that drift so neighbouring cells push and reshape each other,
 // a stronger pulse through the walls, an even brightness across the screen, and the pointer highlight.
@@ -46,7 +48,13 @@ const patchShader = (src: string) =>
       'float n = noise(tp);\n            vec2 seed = vec2(n, noise(tp + 7.31)) + 0.24 * sin(iTime * 0.9 + 6.2831 * vec2(n, noise(tp + 3.17)));\n            d = min(d, length2(p - tp - seed));',
     )
     .replace('0.15 * sin(iTime * 2.0', '0.26 * sin(iTime * 2.0')
-    .replace('fworley(uv * iResolution.xy / 1500.0)', 'fworley((gl_FragCoord.xy + uOffset) / 1500.0)')
+    // Swell: magnify the pattern around the pointer. Cells near it grow, and the ring around them is
+    // squeezed, so they push into their neighbours. Strength follows uGlow, so it eases in and out.
+    .replace(
+      'void main() {',
+      `vec2 swell(vec2 q) {\n    vec2 c = (uPointer + uOffset) / 1500.0;\n    vec2 dq = q - c;\n    float r = uRadius / 1500.0;\n    float k = uGlow * ${SWELL.toFixed(2)} * exp(-dot(dq, dq) / (r * r));\n    return c + dq * (1.0 - k);\n}\n\nvoid main() {`,
+    )
+    .replace('fworley(uv * iResolution.xy / 1500.0)', 'fworley(swell((gl_FragCoord.xy + uOffset) / 1500.0))')
     .replace(
       't *= exp(-length2(abs(0.7*uv - 1.0)));',
       'float g = uGlow * exp(-length2((gl_FragCoord.xy - uPointer) / uRadius));\n    float core = exp(-length2((gl_FragCoord.xy - uPointer) / (uRadius * 0.55)));\n    t *= 0.74 + g * 0.16;',
