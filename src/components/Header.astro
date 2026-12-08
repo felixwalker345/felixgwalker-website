@@ -1,17 +1,10 @@
 ---
-import { NAV, LINKS, SITE } from '../data/site';
+import { NAV } from '../data/site';
 import Icon from './Icon.astro';
 const { current = '/' } = Astro.props;
-const isActive = (href: string) =>
-  href === '/' ? current === '/' || current === '/index.html' : current === href || current === `${href}.html` || current === `${href}/`;
-const pages = [{ href: '/', label: 'Home' }, ...NAV];
-const elsewhere = [
-  { label: 'LinkedIn', href: LINKS.linkedin },
-  { label: 'GitHub', href: LINKS.github },
-  { label: 'Biome', href: LINKS.biome },
-  { label: 'Ceòlmhor', href: LINKS.ceolmhor },
-  { label: 'Benchwork', href: LINKS.benchwork },
-];
+const isActive = (href: string) => current === href || current === `${href}.html` || current === `${href}/`;
+// The logo goes home and the CV has its own button, so the menu lists the other pages.
+const pages = NAV.filter((n) => n.href !== '/cv');
 ---
 
 <header class="site-header">
@@ -20,42 +13,36 @@ const elsewhere = [
       <span class="mark" aria-hidden="true">FW</span>
       <span class="brand-name">Felix Walker</span>
     </a>
+
     <div class="nav-actions">
-      <button class="pill theme-toggle" type="button" aria-label="Switch between light and dark mode" title="Light or dark">
-        <span class="i-moon"><Icon name="moon" size={18} /></span>
-        <span class="i-sun"><Icon name="sun" size={18} /></span>
-      </button>
-      <button class="pill menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+      <button class="pill menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
         <span class="i-open"><Icon name="menu" size={18} /></span>
         <span class="i-close"><Icon name="close" size={18} /></span>
-        <span class="menu-label">Menu</span>
+        <span class="menu-label" aria-hidden="true">Menu</span>
       </button>
-      <a class="pill pill--gold" href="/cv">CV</a>
+      <div class="pill nav-cluster">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch between light and dark mode" title="Light or dark">
+          <span class="i-moon"><Icon name="moon" size={18} /></span>
+          <span class="i-sun"><Icon name="sun" size={18} /></span>
+        </button>
+        <a class="cta-gold" href="/cv">CV</a>
+      </div>
     </div>
-  </div>
 
-  <div class="menu-scrim" hidden></div>
-  <nav class="menu-sheet" id="site-menu" aria-label="Site menu" hidden>
-    <div class="menu-grid">
-      <ul class="menu-pages">
-        {pages.map((p, i) => (
-          <li style={`--i: ${i}`}>
-            <a href={p.href} aria-current={isActive(p.href) ? 'page' : undefined}>{p.label}</a>
+    <nav class="menu-sheet" id="site-menu" aria-label="Site menu" hidden>
+      <ul>
+        {pages.map((p) => (
+          <li>
+            <a href={p.href} aria-current={isActive(p.href) ? 'page' : undefined}>
+              <span>{p.label}</span>
+              <Icon name="external" size={18} />
+            </a>
           </li>
         ))}
       </ul>
-      <div class="menu-side">
-        <p class="menu-head">Find me on</p>
-        <ul class="menu-links">
-          {elsewhere.map((l) => (
-            <li><a href={l.href} rel="noopener">{l.label}<Icon name="external" size={15} /></a></li>
-          ))}
-        </ul>
-        <p class="menu-head">Get in touch</p>
-        <a class="menu-mail" href={`mailto:${SITE.email}`}><Icon name="mail" size={16} />{SITE.email}</a>
-      </div>
-    </div>
-  </nav>
+    </nav>
+  </div>
+  <div class="menu-scrim" hidden></div>
 
   <script is:inline>
     (function () {
@@ -75,9 +62,11 @@ const elsewhere = [
       var timer;
       var isOpen = function () { return btn.getAttribute('aria-expanded') === 'true'; };
 
-      function setOpen(open, returnFocus) {
+      function setOpen(open, opts) {
+        opts = opts || {};
         clearTimeout(timer);
         btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
         label.textContent = open ? 'Close' : 'Menu';
         root.classList.toggle('menu-open', open);
         document.querySelectorAll('main, footer, .skip').forEach(function (el) {
@@ -89,22 +78,22 @@ const elsewhere = [
           requestAnimationFrame(function () {
             requestAnimationFrame(function () {
               header.classList.add('is-open');
-              var first = sheet.querySelector('a');
-              if (first) first.focus({ preventScroll: true });
+              // Move focus into the menu only for keyboard users, so taps don't leave a focus ring.
+              if (opts.keyboard) { var first = sheet.querySelector('a'); if (first) first.focus({ preventScroll: true }); }
             });
           });
         } else {
           header.classList.remove('is-open');
-          timer = setTimeout(function () { sheet.hidden = true; scrim.hidden = true; }, 280);
-          if (returnFocus) btn.focus();
+          timer = setTimeout(function () { sheet.hidden = true; scrim.hidden = true; }, 240);
+          if (opts.returnFocus) btn.focus();
         }
       }
 
-      btn.addEventListener('click', function () { setOpen(!isOpen(), false); });
-      scrim.addEventListener('click', function () { setOpen(false, false); });
-      sheet.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false, false); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) setOpen(false, true); });
-      window.addEventListener('pageshow', function () { if (isOpen()) setOpen(false, false); });
+      btn.addEventListener('click', function (e) { setOpen(!isOpen(), { keyboard: e.detail === 0 }); });
+      scrim.addEventListener('click', function () { setOpen(false); });
+      sheet.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) setOpen(false, { returnFocus: true }); });
+      window.addEventListener('pageshow', function () { if (isOpen()) setOpen(false); });
     })();
   </script>
 </header>
