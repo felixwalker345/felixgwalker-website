@@ -1,0 +1,141 @@
+---
+// A short form that opens from any "request my CV" link and sends the details by email.
+// Without JavaScript, those links stay ordinary email links.
+import Icon from './Icon.astro';
+import { SITE, CV_FORM_KEY } from '../data/site';
+const purposes = ['Job or internship', 'Research or placement', 'Study or scholarship', 'Piping or music', 'Press or writing', 'Something else'];
+---
+
+<dialog class="cvr" id="cv-request" aria-labelledby="cvr-title" data-key={CV_FORM_KEY} data-to={SITE.email}>
+  <div class="cvr-head">
+    <h2 id="cvr-title">Request my CV</h2>
+    <button type="button" class="cvr-close" aria-label="Close" data-cvr-close><Icon name="close" size={18} /></button>
+  </div>
+
+  <form class="cvr-form">
+    <p class="cvr-lede">A few details so I can send the right version. It takes under a minute.</p>
+    <div class="cvr-grid">
+      <label class="cvr-field"><span>Name</span><input name="name" autocomplete="name" required maxlength="100" /></label>
+      <label class="cvr-field"><span>Email</span><input type="email" name="email" autocomplete="email" required maxlength="160" /></label>
+      <label class="cvr-field cvr-wide"><span>Organisation <small>Optional</small></span><input name="organisation" autocomplete="organization" maxlength="160" /></label>
+    </div>
+    <fieldset class="cvr-chips">
+      <legend>What's it for?</legend>
+      {purposes.map((p, i) => (
+        <label><input type="radio" name="purpose" value={p} required={i === 0} /><span>{p}</span></label>
+      ))}
+    </fieldset>
+    <label class="cvr-field cvr-wide">
+      <span>Anything else <small>Optional</small></span>
+      <textarea name="note" rows="3" maxlength="600" placeholder="The role, a deadline, or where we met"></textarea>
+    </label>
+    <label class="cvr-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+    <p class="cvr-privacy">Your details come straight to me by email, only so I can reply. Nothing is stored on this site.</p>
+    <div class="cvr-actions">
+      <button type="submit" class="btn btn--gold"><Icon name="mail" size={18} />Send request</button>
+      <button type="button" class="btn" data-cvr-close>Cancel</button>
+    </div>
+    <p class="cvr-status" role="status" aria-live="polite"></p>
+  </form>
+
+  <div class="cvr-done" hidden>
+    <p class="cvr-done-title" tabindex="-1"></p>
+    <p class="cvr-done-text"></p>
+    <button type="button" class="btn" data-cvr-close>Close</button>
+  </div>
+</dialog>
+
+<script>
+  const dlg = document.getElementById('cv-request') as HTMLDialogElement | null;
+  if (dlg && typeof dlg.showModal === 'function') {
+    const form = dlg.querySelector('form') as HTMLFormElement;
+    const done = dlg.querySelector('.cvr-done') as HTMLElement;
+    const status = dlg.querySelector('.cvr-status') as HTMLElement;
+    const send = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    const to = dlg.dataset.to || '';
+
+    const open = () => {
+      form.hidden = false;
+      done.hidden = true;
+      status.textContent = '';
+      dlg.showModal();
+      (form.querySelector('input[name="name"]') as HTMLInputElement).focus();
+    };
+    const close = () => dlg.close();
+
+    // Any "request my CV" email link opens the form instead.
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest('a[href^="mailto:"]') as HTMLAnchorElement | null;
+      if (!a || !/subject=CV/i.test(a.href) || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      open();
+    });
+    dlg.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('[data-cvr-close]') || e.target === dlg) close();
+    });
+
+    const finish = (title: string, text: string) => {
+      form.hidden = true;
+      done.hidden = false;
+      (done.querySelector('.cvr-done-title') as HTMLElement).textContent = title;
+      (done.querySelector('.cvr-done-text') as HTMLElement).textContent = text;
+      (done.querySelector('.cvr-done-title') as HTMLElement).focus();
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const key = dlg.dataset.key || '';
+      const d = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      const first = d.name.trim().split(/\s+/)[0];
+      if (d.website) return finish(`Thanks, ${first}.`, 'Your request is on its way.');
+
+      const subject = `CV request: ${d.name.trim()}${d.organisation ? `, ${d.organisation.trim()}` : ''} (${d.purpose})`;
+      const summary = [
+        `Name: ${d.name.trim()}`,
+        `Email: ${d.email.trim()}`,
+        `Organisation: ${d.organisation?.trim() || 'Not given'}`,
+        `For: ${d.purpose}`,
+        `Note: ${d.note?.trim() || 'None'}`,
+        `Sent from: ${location.href}`,
+      ];
+
+      if (key) {
+        send.disabled = true;
+        status.textContent = 'Sending…';
+        try {
+          const r = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              access_key: key,
+              subject,
+              from_name: 'CV request form',
+              replyto: d.email.trim(),
+              name: d.name.trim(),
+              email: d.email.trim(),
+              organisation: d.organisation?.trim() || 'Not given',
+              purpose: d.purpose,
+              note: d.note?.trim() || 'None',
+              page: location.href,
+            }),
+          });
+          const j = await r.json().catch(() => ({}));
+          if (r.ok && j.success !== false) {
+            form.reset();
+            return finish(`Thanks, ${first}.`, `Your request is with me, and I'll reply to ${d.email.trim()}.`);
+          }
+        } catch {
+          /* fall back to email below */
+        } finally {
+          send.disabled = false;
+          status.textContent = '';
+        }
+      }
+
+      // No key, or sending failed: open the visitor's email app with everything written out.
+      location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary.join('\n'))}`;
+      finish('Nearly there.', `Your email app should open with the request written out. Press send and it's with me. If nothing opened, email ${to}.`);
+    });
+  }
+</script>

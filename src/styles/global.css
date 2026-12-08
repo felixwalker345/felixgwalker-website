@@ -728,6 +728,83 @@ a.pill--gold:hover { background: color-mix(in srgb, var(--gold) 85%, var(--fg));
   }
 }
 
+/* ── Floating scrollbar (desktop, with JavaScript) ──────────────
+   Replaces the native bar on the page itself. Fades in while scrolling and out when you stop. */
+@media (hover: hover) and (pointer: fine) {
+  html.has-rail { scrollbar-width: none; }
+  html.has-rail::-webkit-scrollbar { display: none; width: 0; height: 0; }
+}
+html.rail-dragging, html.rail-dragging * { user-select: none; cursor: grabbing; }
+.rail {
+  position: fixed; top: 6px; right: 2px; bottom: 6px; width: 16px; z-index: 90;
+  opacity: 0; pointer-events: none; transition: opacity 0.5s var(--ease);
+}
+.rail.is-visible, .rail:hover, .rail.is-dragging { opacity: 1; pointer-events: auto; transition-duration: 0.15s; }
+.rail::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; transform: translateX(-50%);
+  background: color-mix(in srgb, var(--fg) 12%, transparent); opacity: 0; transition: opacity 0.2s var(--ease);
+}
+.rail:hover::before, .rail.is-dragging::before { opacity: 1; }
+.rail-thumb {
+  position: absolute; top: 0; left: 50%; width: 6px; margin-left: -3px; border-radius: 999px; cursor: grab;
+  background: color-mix(in srgb, var(--fg) 32%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--bg) 55%, transparent);
+  transition: width 0.15s var(--ease), margin 0.15s var(--ease), background-color 0.2s var(--ease);
+  will-change: transform;
+}
+.rail:hover .rail-thumb, .rail.is-dragging .rail-thumb { width: 9px; margin-left: -4.5px; background: color-mix(in srgb, var(--gold) 88%, transparent); }
+.rail.is-dragging .rail-thumb { background: var(--gold); }
+@media (prefers-reduced-motion: reduce) { .rail, .rail-thumb { transition: none; } }
+
+/* ── CV request form ─────────────────────────────────────────── */
+.cvr {
+  margin: auto; inset: 0;
+  width: min(36rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 2rem); overflow-y: auto; padding: clamp(1.3rem, 4vw, 2rem);
+  border: 1px solid var(--border); border-radius: 26px; color: var(--fg);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  box-shadow: 0 30px 80px -30px rgba(10, 26, 46, 0.5);
+}
+.cvr::backdrop { background: color-mix(in srgb, var(--bg) 40%, rgba(6, 12, 22, 0.45)); backdrop-filter: blur(4px); }
+.cvr[open] { animation: cvr-in 0.32s var(--ease); }
+@keyframes cvr-in { from { opacity: 0; transform: translateY(10px) scale(0.97); } }
+.cvr-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.cvr-head h2 { font-size: 1.5rem; letter-spacing: -0.02em; }
+.cvr-close { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--fg); cursor: pointer; }
+.cvr-close:hover { border-color: var(--border-strong); }
+.cvr-lede { color: var(--muted); margin: 0.4rem 0 1.3rem; }
+.cvr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.cvr-wide { grid-column: 1 / -1; }
+.cvr-field { display: grid; gap: 0.35rem; font-size: 0.9rem; font-weight: 600; }
+.cvr-field small { font-weight: 500; color: var(--muted); margin-left: 0.3rem; }
+.cvr-field input, .cvr-field textarea {
+  width: 100%; font: inherit; font-weight: 400; font-size: 1rem; color: var(--fg); background: var(--surface);
+  border: 1px solid var(--border-strong); border-radius: 14px; padding: 0.7rem 0.9rem; resize: vertical;
+}
+.cvr-field input:focus-visible, .cvr-field textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+.cvr-form > .cvr-field { margin-top: 0.2rem; }
+.cvr-chips { border: 0; margin: 1.2rem 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.cvr-chips legend { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.55rem; padding: 0; }
+.cvr-chips label { position: relative; }
+.cvr-chips input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.cvr-chips span {
+  display: inline-block; padding: 0.45rem 0.85rem; border-radius: 999px; font-size: 0.88rem; font-weight: 560;
+  border: 1px solid var(--border-strong); background: var(--surface); transition: background-color 0.15s, border-color 0.15s;
+}
+.cvr-chips label:hover span { border-color: var(--gold); }
+.cvr-chips input:checked + span { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+.cvr-chips input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cvr-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cvr-privacy { color: var(--muted); font-size: 0.85rem; margin-top: 1rem; }
+.cvr-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.1rem; }
+.cvr-actions .btn--gold[disabled] { opacity: 0.6; cursor: progress; }
+.cvr-status { font-size: 0.9rem; color: var(--muted); margin-top: 0.6rem; min-height: 1.2em; }
+.cvr-done { padding: 0.6rem 0 0.2rem; }
+.cvr-done-title { font-family: var(--serif); font-size: 1.6rem; outline: none; }
+.cvr-done-text { color: var(--muted); margin: 0.5rem 0 1.4rem; }
+@media (max-width: 559px) { .cvr-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .cvr[open] { animation: none; } }
+
 /* ── Book shelf (Writing page) ───────────────────────────────── */
 .shelf-wrap { padding: 0.5rem 0 1rem; }
 .shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2.6vw, 2rem); }

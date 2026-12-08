@@ -3,6 +3,7 @@ import '../styles/global.css';
 import '../styles/features.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import CvRequest from '../components/CvRequest.astro';
 import { SITE } from '../data/site';
 import { buildGraph } from '../data/schema';
 
@@ -75,7 +76,8 @@ const pageSchema = schema ? JSON.stringify({ '@context': 'https://schema.org', .
       <slot />
     </main>
     <Footer />
-    <script>import '../scripts/cells';</script>
+    <CvRequest />
+    <script>import '../scripts/cells'; import '../scripts/rail';</script>
     <script is:inline>
       // Long entries show their first three lines and a More button; the full text stays in the page.
       (function () {
