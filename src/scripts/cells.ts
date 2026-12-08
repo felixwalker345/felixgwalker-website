@@ -1,6 +1,6 @@
 // Slow, faint cell pattern behind page headers.
 // Uses the CELLS effect from Vanta.js (MIT) running on three.js (MIT), tinted with the site's gold and blue.
-// Skipped for reduced motion, data saver, and narrow screens.
+// Skipped for reduced motion and data saver. Phones render it at a lower resolution to save battery.
 
 type Effect = { setOptions: (o: Record<string, unknown>) => void; destroy: () => void };
 
@@ -37,6 +37,7 @@ async function start() {
       size: 1.6,
       speed: 0.45,
       scale: 1,
+      scaleMobile: 2,
       ...palette(),
     });
   } catch {
@@ -48,7 +49,7 @@ async function start() {
   new MutationObserver(() => effect.setOptions(palette())).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 }
 
-if (backdrop && !calm && !saveData && innerWidth >= 720) {
+if (backdrop && !calm && !saveData) {
   const idle = (window as Window & { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
   idle ? idle(() => start()) : setTimeout(start, 400);
 }

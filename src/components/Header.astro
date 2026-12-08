@@ -31,8 +31,8 @@ const pages = NAV.filter((n) => n.href !== '/cv');
 
     <nav class="menu-sheet" id="site-menu" aria-label="Site menu" hidden>
       <ul>
-        {pages.map((p) => (
-          <li>
+        {pages.map((p, i) => (
+          <li style={`--i: ${i}`}>
             <a href={p.href} aria-current={isActive(p.href) ? 'page' : undefined}>
               <span>{p.label}</span>
               <Icon name="external" size={18} />
@@ -75,6 +75,10 @@ const pages = NAV.filter((n) => n.href !== '/cv');
         if (open) {
           sheet.hidden = false;
           scrim.hidden = false;
+          // Anchor the grow animation on the menu button.
+          // Measured from layout, not the sheet's scaled box.
+          var b = btn.getBoundingClientRect(), shell = sheet.offsetParent.getBoundingClientRect();
+          sheet.style.setProperty('--origin-x', (b.left + b.width / 2 - shell.left - sheet.offsetLeft) + 'px');
           requestAnimationFrame(function () {
             requestAnimationFrame(function () {
               header.classList.add('is-open');
@@ -84,7 +88,7 @@ const pages = NAV.filter((n) => n.href !== '/cv');
           });
         } else {
           header.classList.remove('is-open');
-          timer = setTimeout(function () { sheet.hidden = true; scrim.hidden = true; }, 240);
+          timer = setTimeout(function () { sheet.hidden = true; scrim.hidden = true; }, 260);
           if (opts.returnFocus) btn.focus();
         }
       }

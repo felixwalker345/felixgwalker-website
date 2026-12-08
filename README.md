@@ -30,4 +30,4 @@ The domain is set once, as `site` in `astro.config.mjs` (currently https://felix
 
 ## Credits
 
-- The moving cell pattern behind page headers is the CELLS effect from [Vanta.js](https://github.com/tengbao/vanta) (MIT), running on [three.js](https://github.com/mrdoob/three.js) (MIT). It loads after the page is idle and is skipped for reduced motion, data saver, and screens narrower than 720px. Settings live in `src/scripts/cells.ts`.
+- The moving cell pattern behind page headers is the CELLS effect from [Vanta.js](https://github.com/tengbao/vanta) (MIT), running on [three.js](https://github.com/mrdoob/three.js) (MIT). It loads after the page is idle, renders at a lower resolution on phones, and is skipped for reduced motion and data saver. Settings live in `src/scripts/cells.ts`.
