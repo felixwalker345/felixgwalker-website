@@ -1,8 +1,8 @@
 // Slow, faint cell pattern behind the whole page.
 // Uses the CELLS effect from Vanta.js (MIT) running on three.js (MIT), tinted with the site's gold and blue.
 // The shader is adjusted so the cells jostle and reshape one another, the pattern drifts slowly as you scroll,
-// the patch where it shows wanders the screen along an irregular, wavy path, and, with a mouse,
-// the cell walls near the pointer turn from gold to violet and fade back when the pointer leaves.
+// and, with a mouse, the cell walls near the pointer turn from gold to violet and fade back when it leaves.
+// The animation's clock carries over between pages, so it continues rather than restarting on each one.
 // Skipped for reduced motion and data saver. Phones render it at a lower resolution to save battery.
 
 type Uniform<T> = { value: T };
@@ -27,13 +27,13 @@ const palette = () => (dark() ? { color1: 0x000000, color2: 0x7a5a1c } : { color
 // Pointer highlight: violet at the centre, warm gold towards the edge.
 const highlight = () =>
   dark()
-    ? { centre: 0x8f5cff, edge: 0xe8b35a } // violet and gold
-    : { centre: 0x8fd31a, edge: 0x4a8ae6 }; // inverses of #7029e5 violet and #b5751a gold
+    ? { centre: 0x7550d6, edge: 0xc4974e } // violet and gold
+    : { centre: 0x75aa17, edge: 0x3f75c5 }; // inverses of #8a55e8 violet and #c08a3a gold
 
 const PARALLAX = 0.14; // pattern speed as a fraction of scroll speed
 const SWAY = 60; // sideways drift of the pattern, in CSS pixels
-const WANDER_SCROLL = 1100; // pixels of scrolling per radian along the patch's path
-const WANDER_TIME = 0.045; // radians per second the path also advances on its own
+const SPEED = 0.45; // the effect's own animation speed
+const CLOCK = 'cells-clock'; // sessionStorage key for carrying the animation's clock between pages
 const GLOW_RADIUS = 240; // reach of the pointer highlight, in CSS pixels
 
 // The cells' own changes: seed points that drift so neighbouring cells push and reshape each other,
@@ -49,9 +49,9 @@ const patchShader = (src: string) =>
     .replace('fworley(uv * iResolution.xy / 1500.0)', 'fworley((gl_FragCoord.xy + uOffset) / 1500.0)')
     .replace(
       't *= exp(-length2(abs(0.7*uv - 1.0)));',
-      'float g = uGlow * exp(-length2((gl_FragCoord.xy - uPointer) / uRadius));\n    float core = exp(-length2((gl_FragCoord.xy - uPointer) / (uRadius * 0.55)));\n    t *= 0.74 + g * 0.3;',
+      'float g = uGlow * exp(-length2((gl_FragCoord.xy - uPointer) / uRadius));\n    float core = exp(-length2((gl_FragCoord.xy - uPointer) / (uRadius * 0.55)));\n    t *= 0.74 + g * 0.16;',
     )
-    .replace('vec3 c2 = color2 * tExp;', 'vec3 c2 = mix(color2, mix(uHiEdge, uHiCentre, core), g) * tExp;');
+    .replace('vec3 c2 = color2 * tExp;', 'vec3 c2 = mix(color2, mix(uHiEdge, uHiCentre, core), g * 0.6) * tExp;');
 
 async function start() {
   const host = document.createElement('div');
@@ -72,7 +72,7 @@ async function start() {
       touchControls: false,
       gyroControls: false,
       size: 1.6,
-      speed: 0.45,
+      speed: SPEED,
       scale: 1,
       scaleMobile: 2,
       ...palette(),
@@ -81,6 +81,23 @@ async function start() {
     host.remove(); // No WebGL: keep the static backdrop.
     return;
   }
+
+  // Pick the animation up where the last page left it, allowing for the time spent loading this one.
+  const clock = effect as unknown as { t2: number };
+  let carried = false;
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(CLOCK) ?? 'null') as { t2: number; at: number } | null;
+    if (saved && Number.isFinite(saved.t2)) {
+      const frames = Math.min(Math.max((Date.now() - saved.at) / (1000 / 60), 0), 60 * 60 * 30);
+      clock.t2 = saved.t2 + frames * SPEED;
+      carried = true;
+    }
+  } catch { /* storage unavailable: start fresh */ }
+  const save = () => {
+    try { sessionStorage.setItem(CLOCK, JSON.stringify({ t2: clock.t2, at: Date.now() })); } catch { /* ignore */ }
+  };
+  addEventListener('pagehide', save);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 
   const offset = new THREE.Vector2(0, 0);
   const pointer = new THREE.Vector2(-9999, -9999);
@@ -111,12 +128,11 @@ async function start() {
   }
 
   const canvas = host.querySelector('canvas');
-  const began = performance.now();
   let current = scrollY;
   let mouse = { x: -9999, y: -9999, on: 0 };
   let seen = { x: -9999, y: -9999 };
 
-  const frame = (now: number) => {
+  const frame = () => {
     current += (scrollY - current) * 0.06;
 
     // Canvas pixels per CSS pixel, and where the canvas sits on screen.
@@ -125,14 +141,6 @@ async function start() {
 
     // Pattern: drifts up far more slowly than the page, and sways gently from side to side.
     offset.set(Math.sin(current / 1600) * SWAY * px, -current * PARALLAX * px);
-
-    // Visible patch: wanders the screen along a wavy, never-repeating path, driven by scrolling and, slowly, by time.
-    // Unrelated frequencies keep it from settling into a loop. It starts near the top centre.
-    const a = current / WANDER_SCROLL + ((now - began) / 1000) * WANDER_TIME;
-    const x = 50 + 30 * Math.sin(0.83 * a) + 12 * Math.sin(2.31 * a + 0.4 * Math.sin(0.37 * a));
-    const y = 45 - 26 * Math.cos(0.61 * a) - 14 * Math.cos(1.73 * a + 0.5 * Math.sin(0.29 * a));
-    host.style.setProperty('--mx', `${x}%`);
-    host.style.setProperty('--my', `${Math.max(2, Math.min(98, y))}%`);
 
     // Pointer highlight: follows with a little lag, and fades in and out.
     seen.x += (mouse.x - seen.x) * 0.18;
@@ -160,6 +168,8 @@ async function start() {
   }
   requestAnimationFrame(frame);
 
+  // Fade in on the first page of a visit; on later pages it is simply there.
+  if (carried) host.classList.add('instant');
   requestAnimationFrame(() => host.classList.add('on'));
   new MutationObserver(() => {
     effect.setOptions(palette());
@@ -168,6 +178,9 @@ async function start() {
 }
 
 if (!calm && !saveData) {
+  let returning = false;
+  try { returning = sessionStorage.getItem(CLOCK) !== null; } catch { /* ignore */ }
   const idle = (window as Window & { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
-  idle ? idle(() => start()) : setTimeout(start, 400);
+  if (returning) start();
+  else idle ? idle(() => start()) : setTimeout(start, 400);
 }
