@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import Related from '../components/Related.astro';
+import Entry from '../components/Entry.astro';
+import Icon from '../components/Icon.astro';
+import { LINKS } from '../data/site';
+---
+
+<BaseLayout
+  title="Music"
+  tone="piping"
+  description="Felix Walker's music: professional Highland piper with the Royal Edinburgh Military Tattoo, pianist, conductor, and composer for pipes and film."
+>
+  <PageHead
+    eyebrow="Music"
+    title="Piper, pianist, conductor, and composer."
+    lede="I play the Highland pipes professionally, and I'm also a pianist, a conductor, and a composer. Piping has a page of its own; this one gathers all of it."
+  >
+    <a class="btn btn--primary" href="/piping">Piping in detail <Icon name="arrow" size={16} /></a>
+    <a class="btn" href="#composition">Compositions</a>
+  </PageHead>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label reveal"><h2>Training</h2></div>
+      <div class="entries">
+        <Entry title="St Mary's Music School" meta="Edinburgh · 2014 to 2016">
+          <p>I studied music at St Mary's Music School, a specialist music school in Edinburgh, before moving to James Gillespie's High School.</p>
+        </Entry>
+        <Entry title="Fèis Dhùn Èideann" meta="Edinburgh · Practice chanter">
+          <p>
+            I started on the practice chanter with Fèis Dhùn Èideann, Edinburgh's Gaelic arts festival, while I was at Gaelic-medium primary
+            school. The pipes themselves came later, as a Christmas present.
+          </p>
+        </Entry>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label reveal"><h2>Instruments</h2></div>
+      <div class="entries">
+        <Entry title="Highland bagpipe" meta="Professional · Royal Edinburgh Military Tattoo since 2024" status="Current" links={[{ label: 'Piping in detail', href: '/piping' }, { label: 'Ceòlmhor', href: LINKS.ceolmhor }]}>
+          <p>
+            I perform with the Tattoo's Pipes and Drums on the Castle Esplanade every August, and I play for weddings, funerals, ceremonies, and
+            civic events through Ceòlmhor, my piping service, where I also teach.
+          </p>
+        </Entry>
+        <Entry title="Piano" meta="ABRSM Grade 5">
+          <p>I play the piano, and hold ABRSM Grade 5.</p>
+        </Entry>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="block-label reveal"><h2>Conducting</h2></div>
+      <div class="entries">
+        <Entry title="Guest orchestra director" meta="Royal Conservatoire of Scotland · Glasgow · April 2024">
+          <p>I directed a student ensemble in an academic performance at the Royal Conservatoire of Scotland.</p>
+        </Entry>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="composition">
+    <div class="wrap block-grid">
+      <div class="block-label reveal"><h2>Composition</h2></div>
+      <div class="entries">
+        <Entry title="The Stromness Air" meta="Slow air for two pipers" status="Composed">
+          <p>A two-part slow air with a counterpointed harmony for a second piper.</p>
+        </Entry>
+        <Entry title="Daniel's" meta="Set for pipes" status="In progress">
+          <p>
+            A set built around <em>The Stromness Air</em>, with the jig <em>Trip o' the Trows</em> and the reel <em>Daniel Kirkpatrick's</em>.
+          </p>
+        </Entry>
+        <Entry title="Pipe band and brass" meta="Ensemble piece" status="In progress">
+          <p>A piece that pairs a pipe band with brass, built around a 32-bar lead melody.</p>
+        </Entry>
+        <Entry title="An t-Uisge Beò" meta="Score for a Gàidhlig short film · FilmG" status="In production" links={[{ label: 'The film', href: '/gaidhlig#an-t-uisge-beo' }]}>
+          <p>I'm scoring my own short film, as well as writing, narrating, and filming it.</p>
+        </Entry>
+        <Entry title="Commissions" meta="Through Ceòlmhor" status="Open" links={[{ label: 'Compositions on Ceòlmhor', href: LINKS.ceolmhorCompositions }]}>
+          <p>
+            I compose to commission for weddings and other milestones, for pipe bands, and for institutions and heritage occasions. A new piece can
+            be premiered at the event it was written for.
+          </p>
+        </Entry>
+      </div>
+    </div>
+  </section>
+
+  <Related items={[
+    { href: '/piping', title: 'Piping', text: 'The Tattoo, the Lone Piper, tuition, and engagements.', tone: 'piping' },
+    { href: '/gaidhlig', title: 'Gàidhlig', text: 'The language that came with the music.', tone: 'gaidhlig' },
+    { href: '/ventures', title: 'Ventures', text: 'Ceòlmhor, and the other things I run.', tone: 'ventures' },
+  ]} />
+</BaseLayout>

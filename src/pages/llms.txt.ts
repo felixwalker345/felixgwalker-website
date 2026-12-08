@@ -20,6 +20,7 @@ Contact: ${SITE.email}. CV available on request.
 - [About me](${u('/about')}): personal background, life timeline, and frequently asked questions
 - [Research](${u('/research')}): degree, Synwave (iGEM), Open Targets placement, Syrinx, software, and policy
 - [Writing](${u('/writing')}): books, essays, features, Biome, and writing commissions
+- [Music](${u('/music')}): pipes, piano, conducting, and composition
 - [Piping](${u('/piping')}): Royal Edinburgh Military Tattoo, Lone Piper, tuition, and compositions
 - [Gàidhlig](${u('/gaidhlig')}): the language in his life and work, and the film An t-Uisge Beò
 - [Ventures](${u('/ventures')}): Ceòlmhor, Benchwork, and Biome
@@ -68,7 +69,13 @@ Contact: ${SITE.email}. CV available on request.
 - Founder of Ceòlmhor (since 2023): weddings, funerals, Burns Suppers, corporate and civic events; four-tier tuition in Edinburgh and online; compositions and commissions
 - Assistant tutor, James Gillespie's High School pipe band, since 2023
 - Officer Cadet, British Army, summer 2024, with the Scottish National Infantry Yeomanry Pipes and Drums
-- Composer: The Stromness Air (slow air for two pipers) and other marches, airs, and pìobaireachd
+
+## Music beyond the pipes
+
+- Pianist, ABRSM Grade 5
+- Studied music at St Mary's Music School, Edinburgh, 2014 to 2016
+- Conductor: guest orchestra director at the Royal Conservatoire of Scotland, Glasgow, April 2024, directing a student ensemble in an academic performance
+- Composer: The Stromness Air (slow air for two pipers), the set Daniel's (in progress), a piece for pipe band and brass (in progress), the score for his Gàidhlig short film An t-Uisge Beò, and commissions through Ceòlmhor
 
 ## Writing
 
@@ -92,7 +99,6 @@ Contact: ${SITE.email}. CV available on request.
 - Former national-level competitive swimmer (Warrender Baths Club): finalist, Scottish National Short Course Championships (December 2024) and British Universities Swimming League (April 2024)
 - Shinty, University of Edinburgh
 - Chief Scout's Gold Award (2018)
-- Piano, ABRSM Grade 5
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

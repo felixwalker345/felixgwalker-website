@@ -44,6 +44,7 @@ export const NAV = [
   { href: '/about', label: 'About' },
   { href: '/research', label: 'Research' },
   { href: '/writing', label: 'Writing' },
+  { href: '/music', label: 'Music' },
   { href: '/piping', label: 'Piping' },
   { href: '/gaidhlig', label: 'Gàidhlig' },
   { href: '/ventures', label: 'Ventures' },
