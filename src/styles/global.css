@@ -307,8 +307,8 @@ a.pill--gold:hover { background: color-mix(in srgb, var(--gold) 85%, var(--fg));
   --mx: 50%; --my: 0%;
   position: fixed; inset: -4px 0 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 2.4s var(--ease);
   mix-blend-mode: multiply;
-  -webkit-mask-image: radial-gradient(ellipse 60% 62% at var(--mx) var(--my), #000 18%, transparent 72%);
-  mask-image: radial-gradient(ellipse 60% 62% at var(--mx) var(--my), #000 18%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 76% at var(--mx) var(--my), #000 22%, transparent 76%);
+  mask-image: radial-gradient(ellipse 72% 76% at var(--mx) var(--my), #000 22%, transparent 76%);
 }
 .cells.on { opacity: 0.36; }
 .cells canvas { width: 100% !important; height: 100% !important; filter: invert(1) contrast(1.3); }
