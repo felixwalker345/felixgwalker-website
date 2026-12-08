@@ -36,7 +36,8 @@ const SWAY = 60; // sideways drift of the pattern, in CSS pixels
 const SPEED = 0.45; // the effect's own animation speed
 const CLOCK = 'cells-clock'; // sessionStorage key for carrying the animation's clock between pages
 const GLOW_RADIUS = 240; // reach of the pointer highlight, in CSS pixels
-const SWELL = 0.42; // how much the cells under the pointer grow: 0.42 makes them about 1.7 times larger
+const SWELL = 0.2; // how much the cells under the pointer grow: 0.2 makes them about 1.25 times larger
+const SWELL_RADIUS = 120; // reach of the swelling, in CSS pixels
 
 // The cells' own changes: seed points that drift so neighbouring cells push and reshape each other,
 // a stronger pulse through the walls, an even brightness across the screen, and the pointer highlight.
@@ -52,7 +53,7 @@ const patchShader = (src: string) =>
     // squeezed, so they push into their neighbours. Strength follows uGlow, so it eases in and out.
     .replace(
       'void main() {',
-      `vec2 swell(vec2 q) {\n    vec2 c = (uPointer + uOffset) / 1500.0;\n    vec2 dq = q - c;\n    float r = uRadius / 1500.0;\n    float k = uGlow * ${SWELL.toFixed(2)} * exp(-dot(dq, dq) / (r * r));\n    return c + dq * (1.0 - k);\n}\n\nvoid main() {`,
+      `vec2 swell(vec2 q) {\n    vec2 c = (uPointer + uOffset) / 1500.0;\n    vec2 dq = q - c;\n    float r = uRadius * ${(SWELL_RADIUS / GLOW_RADIUS).toFixed(3)} / 1500.0;\n    float k = uGlow * ${SWELL.toFixed(2)} * exp(-dot(dq, dq) / (r * r));\n    return c + dq * (1.0 - k);\n}\n\nvoid main() {`,
     )
     .replace('fworley(uv * iResolution.xy / 1500.0)', 'fworley(swell((gl_FragCoord.xy + uOffset) / 1500.0))')
     .replace(
