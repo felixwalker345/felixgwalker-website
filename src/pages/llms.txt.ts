@@ -109,6 +109,7 @@ ${FAQ.map(([q, a]) => `Q: ${q}\nA: ${a}`).join('\n\n')}
 ## Other
 
 - Former national-level competitive swimmer (Warrender Baths Club): finalist, Scottish National Short Course Championships (December 2024) and British Universities Swimming League (April 2024)
+- Former competitive chess player
 - Shinty, University of Edinburgh
 - Chief Scout's Gold Award (2018)
 `;
