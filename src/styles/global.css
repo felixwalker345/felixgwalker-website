@@ -126,17 +126,18 @@ h1, h2, h3 { font-family: var(--display); font-weight: 620; letter-spacing: -0.0
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
 .muted { color: var(--muted); }
 
-/* ── Floating pill nav ───────────────────────────────────────── */
+/* ── Header: logo on the left; theme, Menu, and CV on the right ─ */
 .site-header {
   position: fixed; top: 0; left: 0; right: 0; z-index: 50;
   padding: 0.8rem var(--gutter);
   pointer-events: none;
 }
 .nav-shell {
-  display: flex; align-items: center; justify-content: center; gap: 0.45rem;
-  width: max-content; max-width: 100%; margin: 0 auto;
-  pointer-events: auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.45rem;
+  max-width: calc(var(--wrap) - 2 * var(--gutter)); margin: 0 auto;
 }
+.nav-shell > * { flex: none; pointer-events: auto; }
+.nav-actions { display: flex; align-items: center; gap: 0.45rem; }
 .pill {
   display: inline-flex; align-items: center; gap: 0.55rem;
   height: 2.75rem; padding: 0 1.05rem;
@@ -158,39 +159,78 @@ a.pill:hover { color: var(--fg); background: var(--surface); }
   display: grid; place-items: center;
   font-size: 0.7rem; font-weight: 750; letter-spacing: 0.02em;
 }
-.nav-links { padding: 0 0.3rem; }
-.nav-links ul { display: flex; gap: 0.1rem; }
-.nav-links a {
-  display: block; padding: 0.38rem 0.72rem; border-radius: 999px;
-  color: var(--muted); font-weight: 520; text-decoration: none;
-}
-.nav-links a:hover { color: var(--fg); background: var(--surface-2); }
-.nav-links a[aria-current='page'] { color: var(--fg); background: var(--surface-2); }
 .pill--gold { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
 a.pill--gold:hover { background: color-mix(in srgb, var(--gold) 85%, var(--fg)); color: var(--on-gold); }
-
-.menu { position: relative; display: none; }
-.menu summary { list-style: none; cursor: pointer; }
-.menu summary::-webkit-details-marker { display: none; }
-.menu-panel {
-  position: absolute; top: calc(100% + 0.5rem); right: 0; min-width: 13rem;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-  box-shadow: var(--shadow); padding: 0.45rem;
-}
-.menu-panel a {
-  display: block; padding: 0.6rem 0.85rem; border-radius: 10px;
-  color: var(--fg); text-decoration: none; font-weight: 520;
-}
-.menu-panel a:hover, .menu-panel a[aria-current='page'] { background: var(--surface-2); }
-
-@media (max-width: 1099px) {
-  .nav-links { display: none; }
-  .menu { display: block; }
-}
-@media (max-width: 440px) {
+@media (max-width: 479px) {
+  .brand { padding: 0 0.42rem; }
   .brand .brand-name { display: none; }
 }
-.nav-shell > * { flex: none; }
+
+.menu-toggle { cursor: pointer; font: inherit; font-weight: 600; font-size: 0.92rem; }
+.menu-toggle > span { display: inline-flex; }
+.menu-toggle .i-close, .menu-toggle[aria-expanded='true'] .i-open { display: none; }
+.menu-toggle[aria-expanded='true'] .i-close { display: inline-flex; }
+.menu-label { min-width: 2.6em; }
+
+/* Menu sheet, the same on every screen size */
+html.menu-open { overflow: hidden; }
+.menu-scrim[hidden], .menu-sheet[hidden] { display: none; }
+.menu-scrim {
+  position: fixed; inset: 0; z-index: -1; pointer-events: auto;
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  opacity: 0; transition: opacity 0.25s var(--ease);
+}
+.menu-sheet {
+  position: absolute; top: calc(100% - 0.15rem); left: var(--gutter); right: var(--gutter);
+  max-width: calc(var(--wrap) - 2 * var(--gutter)); margin: 0 auto;
+  max-height: calc(100dvh - 5.2rem); overflow-y: auto; overscroll-behavior: contain;
+  pointer-events: auto;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+  box-shadow: 0 30px 80px -30px rgba(10, 26, 46, 0.45);
+  padding: clamp(1.4rem, 3.4vw, 2.6rem);
+  opacity: 0; transform: translateY(-10px); transform-origin: top right;
+  transition: opacity 0.25s var(--ease), transform 0.32s var(--ease);
+}
+.site-header.is-open .menu-scrim { opacity: 1; }
+.site-header.is-open .menu-sheet { opacity: 1; transform: none; }
+.menu-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 2rem 3rem; }
+.menu-pages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.1rem 2rem; align-content: start; }
+.menu-pages li {
+  opacity: 0; transform: translateY(8px);
+  transition: opacity 0.3s var(--ease), transform 0.4s var(--ease);
+  transition-delay: calc(var(--i) * 28ms + 60ms);
+}
+.site-header.is-open .menu-pages li { opacity: 1; transform: none; }
+.menu-pages a {
+  display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.3rem 0;
+  font-size: clamp(1.7rem, 2.7vw, 2.35rem); font-weight: 720; letter-spacing: -0.03em; line-height: 1.15;
+  color: var(--fg); text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+.menu-pages a:hover { color: var(--accent); }
+.menu-pages a[aria-current='page']::after {
+  content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--gold);
+}
+.menu-side { border-left: 1px solid var(--border); padding-left: 2.4rem; }
+.menu-head { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.4rem; }
+.menu-head:not(:first-child) { margin-top: 1.6rem; }
+.menu-links a {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.6rem 0; border-bottom: 1px solid var(--border);
+  color: var(--fg); font-weight: 560; text-decoration: none;
+}
+.menu-links a svg { color: var(--muted); transition: transform 0.2s var(--ease), color 0.2s var(--ease); }
+.menu-links a:hover svg { color: var(--accent); transform: translate(2px, -2px); }
+.menu-mail { display: inline-flex; align-items: center; gap: 0.55rem; color: var(--fg); font-weight: 560; text-decoration: none; overflow-wrap: anywhere; }
+.menu-mail:hover { color: var(--accent); }
+@media (max-width: 759px) {
+  .menu-grid, .menu-pages { grid-template-columns: minmax(0, 1fr); }
+  .menu-side { border-left: 0; padding-left: 0; border-top: 1px solid var(--border); padding-top: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-scrim, .menu-sheet, .menu-pages li { transition: none; transform: none; }
+}
 @media (max-width: 879px) { .portrait { max-width: 16rem; } }
 
 /* ── Hero backdrop: soft glow, faint grid, two rings ─────────── */
