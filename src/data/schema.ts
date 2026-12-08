@@ -49,6 +49,14 @@ export function buildGraph(siteUrl: string) {
       author: person,
     },
     {
+      '@type': 'Book',
+      name: 'The Senior Division',
+      alternativeHeadline: "Scotland's University Contingents in the First World War",
+      description: "A narrative history of the four Scottish university contingents of the Officers' Training Corps in the First World War: Edinburgh, Glasgow, St Andrews with University College Dundee, and Aberdeen.",
+      creativeWorkStatus: 'In progress',
+      author: person,
+    },
+    {
       '@type': 'Movie',
       name: 'An t-Uisge Beò',
       inLanguage: 'gd',

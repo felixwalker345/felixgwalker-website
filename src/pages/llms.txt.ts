@@ -84,7 +84,7 @@ Contact: ${SITE.email}. CV available on request.
 
 - A Seam of Gold (in progress): literary nonfiction on East Fife FC's 1938 Scottish Cup win and the Levenmouth coalfield
 - With Profound Regret (in progress): the naval war between Britain and Vichy France, 1940 to 1942
-- Three Hundred and Seventy (in progress): the Glasgow University contingent of the Officers' Training Corps in the First World War
+- The Senior Division: Scotland's University Contingents in the First World War (working title, in progress): a narrative history of the four Scottish university contingents of the Officers' Training Corps (Edinburgh, Glasgow, St Andrews with University College Dundee, and Aberdeen), from Haldane's reforms to the memorials
 - To Call Us Home: feature on the 2026 Royal Edinburgh Military Tattoo
 - Essays: Specious (against the species rank), A Breath Before the Stop (preaspiration in Gaelic and Norse languages), and others
 - Founder and editor of Biome (${LINKS.biome})
