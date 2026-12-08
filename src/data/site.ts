@@ -11,7 +11,7 @@ export const cvRequest = `mailto:${SITE.email}?subject=${encodeURIComponent('CV 
 // CV request form. With a Web3Forms access key here, requests are emailed straight to SITE.email from the form.
 // Without one, the form opens the visitor's email app with the request written out instead.
 // Get a key at https://web3forms.com by entering SITE.email; the key is safe to publish.
-export const CV_FORM_KEY = '';
+export const CV_FORM_KEY = '7c8c1a06-583b-46af-996d-75ee15e73dc3';
 
 export const LINKS = {
   github: 'https://github.com/felixwalker345',
