@@ -1,5 +1,7 @@
 import type { APIRoute } from 'astro';
 import { LINKS, SITE } from '../data/site';
+import { FAQ } from '../data/faq';
+import { TUNES } from '../data/tunes';
 
 // A plain-text profile for AI systems and anyone who wants the facts without the design.
 // Follows the llms.txt convention: a title, a summary, then sections of links and facts.
@@ -14,6 +16,10 @@ Nationality: Scottish
 Based in: Edinburgh, Scotland (studies in Glasgow)
 Languages: English and Scottish Gaelic (Gàidhlig), both native
 Contact: ${SITE.email}. CV available on request.
+
+## Quick answers
+
+${FAQ.map(([q, a]) => `Q: ${q}\nA: ${a}`).join('\n\n')}
 
 ## Pages
 
@@ -68,6 +74,9 @@ Contact: ${SITE.email}. CV available on request.
 - Lone Piper at the Armistice Day Service, Scottish National War Memorial, Edinburgh Castle, November 2024
 - Piped in the New York Tartan Day Parade and the first Edinburgh Tartan Day Parade
 - Founder of Ceòlmhor (since 2023): weddings, funerals, Burns Suppers, corporate and civic events; four-tier tuition in Edinburgh and online; compositions and commissions
+- Ceòlmhor tuition: four tiers, each with set standards to move on (Foundational and Developing on the practice chanter; Proficient and Advanced on the full pipes), in Edinburgh or by video call; first lesson free (${LINKS.ceolmhorTuition})
+- Compositions in the Ceòlmhor catalogue (${LINKS.ceolmhorCompositions}): ${TUNES.map((t) => `${t.title} (${t.form.toLowerCase()}, ${t.year})`).join('; ')}
+- Commissions: private, event (premiered at a performance booking), media and commercial, and heritage and institutional; standard commissions take four to six weeks
 - Assistant tutor, James Gillespie's High School pipe band, since 2023
 - Officer Cadet, British Army, summer 2024, with the Pipes and Drums of the Scottish and North Irish Yeomanry (SNIY)
 

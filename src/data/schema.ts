@@ -1,3 +1,4 @@
+import { TUNES } from './tunes';
 import { LINKS, SITE } from './site';
 
 // Site-wide structured data. One graph: the person, the site, the organisations
@@ -56,6 +57,15 @@ export function buildGraph(siteUrl: string) {
       creativeWorkStatus: 'In progress',
       author: person,
     },
+    ...TUNES.map((t) => ({
+      '@type': 'MusicComposition',
+      name: t.title,
+      genre: t.form,
+      dateCreated: String(t.year),
+      description: `${t.form}. ${t.note}`,
+      composer: person,
+      url: LINKS.ceolmhorCompositions,
+    })),
     {
       '@type': 'Movie',
       name: 'An t-Uisge Beò',

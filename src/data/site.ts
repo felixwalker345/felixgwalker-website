@@ -19,6 +19,8 @@ export const LINKS = {
   ceolmhorPerformance: 'https://ceolmhor.scot/performance.html',
   ceolmhorCompositions: 'https://ceolmhor.scot/compositions.html',
   ceolmhorEnquire: 'https://ceolmhor.scot/contact.html',
+  ceolmhorGallery: 'https://ceolmhor.scot/gallery.html',
+  ceolmhorFaq: 'https://ceolmhor.scot/faq.html',
   benchwork: 'https://benchwork.agency',
   syrinx: 'https://github.com/felixwalker345/syrinx',
   syrinxOsf: 'https://doi.org/10.17605/OSF.IO/QFSNM',

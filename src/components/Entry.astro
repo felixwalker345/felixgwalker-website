@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import Photo from './Photo.astro';
 interface Props {
   title: string;
   meta?: string;
@@ -7,8 +8,9 @@ interface Props {
   links?: { label: string; href: string }[];
   id?: string;
   variant?: 'card' | 'index';
+  photo?: { name: string; alt: string; w: number; h: number; caption?: string; position?: string };
 }
-const { title, meta, status, links = [], variant = 'card' } = Astro.props;
+const { title, meta, status, links = [], variant = 'card', photo } = Astro.props;
 const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const id = Astro.props.id ?? slug(title);
 const metaParts = meta ? meta.split(' · ') : [];
@@ -17,7 +19,14 @@ const isExternal = (href: string) => /^https?:/.test(href);
 const done = ['Completed', 'Complete', 'Composed'].includes(status ?? '');
 ---
 
-<article class={variant === 'index' ? 'entry entry--index reveal' : 'entry reveal'} id={id}>
+<article class={[ 'entry', variant === 'index' && 'entry--index', photo && 'entry--photo', 'reveal' ].filter(Boolean).join(' ')} id={id}>
+  {photo && (
+    <figure class="entry-photo">
+      <Photo name={photo.name} alt={photo.alt} w={photo.w} h={photo.h} sizes="(min-width: 760px) 12rem, 92vw" position={photo.position} />
+      {photo.caption && <figcaption>{photo.caption}</figcaption>}
+    </figure>
+  )}
+  <div class="entry-main">
   <div class="entry-top">
     <h3>{title}</h3>
     {status && <span class={done ? 'tag tag--done' : 'tag'}>{status}</span>}
@@ -31,4 +40,5 @@ const done = ['Completed', 'Complete', 'Composed'].includes(status ?? '');
       ))}
     </ul>
   )}
+  </div>
 </article>

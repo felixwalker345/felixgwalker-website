@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Related from '../components/Related.astro';
 import Icon from '../components/Icon.astro';
 import { LINKS, SITE, cvRequest } from '../data/site';
+import { FAQ } from '../data/faq';
 
 const facts = [
   ['Edinburgh and Glasgow', 'research'],
@@ -27,25 +28,20 @@ const timeline = [
   ['2026', 'A full year', 'The Tattoo tour to Australia and New Zealand, the Open Targets placement, the Syrinx registered report, Biome, a fresh start in Biochemistry at Glasgow, and Synwave.'],
 ];
 
-const faq = [
-  ['Who is Felix Walker?', 'Felix Walker is a Scottish biologist, writer, and Highland piper based in Edinburgh. He studies biochemistry at the University of Glasgow, writes narrative history and essays, pipes with the Royal Edinburgh Military Tattoo, and is a native Gàidhlig speaker.'],
-  ['What does Felix Walker study and research?', 'He is reading for a BSc (Hons) in Biochemistry at the University of Glasgow, after a first year of Biochemistry at the University of Edinburgh. His research covers genomics and computational biology: an iGEM project with Synwave on early Alzheimer\'s detection, a placement at Open Targets, the Syrinx registered report on birdsong, and open-source tools including Lorg, Ariadne, and Latch.'],
-  ['Where does Felix Walker perform as a piper?', 'He has performed with the Royal Edinburgh Military Tattoo since 2024, including its 2026 tour to Australia and New Zealand, playing with its Pipes and Drums, which was nominated for the Pooley Sword three times. He was Lone Piper at the Armistice Day service at the Scottish National War Memorial in 2024 and has piped in the New York and Edinburgh Tartan Day parades.'],
-  ['What languages does Felix Walker speak?', 'English and Scottish Gaelic (Gàidhlig), both natively. He went to a Gaelic-medium primary school in Edinburgh, gave a Gaelic reading at the General Assembly of the Church of Scotland in 2019, and made his first FilmG film with BBC ALBA the same year.'],
-  ['What has Felix Walker written?', 'He is writing three books: A Seam of Gold, on East Fife\'s 1938 Scottish Cup win; With Profound Regret, on the naval war between Britain and Vichy France; and The Senior Division, a history of Scotland\'s four university contingents of the Officers\' Training Corps in the First World War. His essays and features are published on Biome.'],
-  ['How can I book Felix Walker as a piper or for lessons?', 'Through Ceòlmhor, his piping service, at ceolmhor.scot. He plays for weddings, funerals, Burns Suppers, corporate events, and ceremonies, and teaches in Edinburgh and online.'],
-  ['How can I contact Felix Walker or get his CV?', `Email ${SITE.email}. His CV is available on request, and his professional record is on LinkedIn.`],
-];
+const faq = FAQ;
 
 const schema = {
   '@graph': [
     {
       '@type': 'ProfilePage',
       name: 'About Felix Walker',
+      dateModified: '2026-12-08',
       mainEntity: { '@id': `${(Astro.site?.href ?? 'https://felixgwalker.com/').replace(/\/$/, '')}/#person` },
     },
     {
       '@type': 'FAQPage',
+      name: 'Questions about Felix Walker',
+      about: { '@id': `${(Astro.site?.href ?? 'https://felixgwalker.com/').replace(/\/$/, '')}/#person` },
       mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
     },
   ],

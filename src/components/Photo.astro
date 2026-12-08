@@ -1,0 +1,11 @@
+---
+// A responsive photo from /public/photos, with a webp source and a jpg fallback.
+interface Props { name: string; alt: string; w: number; h: number; sizes?: string; eager?: boolean; class?: string; position?: string }
+const { name, alt, w, h, sizes = '(min-width: 900px) 30rem, 92vw', eager = false, position } = Astro.props;
+const s = Math.min(640 / w, 760 / h, 1);
+const sw = Math.round(w * s);
+---
+<picture class={Astro.props.class}>
+  <source type="image/webp" srcset={`/photos/${name}-640.webp ${sw}w, /photos/${name}.webp ${w}w`} sizes={sizes} />
+  <img src={`/photos/${name}.jpg`} width={w} height={h} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" style={position ? `object-position: ${position}` : undefined} />
+</picture>

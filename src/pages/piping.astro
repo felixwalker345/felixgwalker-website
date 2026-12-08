@@ -5,7 +5,19 @@ import Related from '../components/Related.astro';
 import Entry from '../components/Entry.astro';
 import Icon from '../components/Icon.astro';
 import Castle from '../components/Castle.astro';
+import Photo from '../components/Photo.astro';
+import { TUNES } from '../data/tunes';
 import { LINKS } from '../data/site';
+
+const occasions = [
+  ['Weddings and civil ceremonies', 'Arrivals, the procession, the signing, and the recessional.', 'wedding'],
+  ['Funerals and memorials', 'Short-notice requests are treated as a priority.', 'funeral'],
+  ['Burns Night', "Burns Suppers, St Andrew's Night, and Scottish gatherings.", 'burns'],
+  ['Corporate dinners', 'Guest arrivals, formal welcomes, and dinner entrances.', 'corporate'],
+  ['Ceilidhs and cultural events', 'Ceilidhs, heritage celebrations, and cultural organisations.', 'ceilidh-cultural'],
+  ['Hogmanay', 'And the other occasions of the Scottish calendar.', 'hogmanay'],
+];
+const years = [...new Set(TUNES.map((t) => t.year))];
 ---
 
 <BaseLayout
@@ -21,6 +33,14 @@ import { LINKS } from '../data/site';
     <a class="btn btn--primary" href={LINKS.ceolmhor} rel="noopener">Book through Ceòlmhor <Icon name="external" size={16} /></a>
     <a class="btn" href="#teaching">Lessons and compositions</a>
   </PageHead>
+
+  <section class="mosaic-wrap" aria-label="Photographs">
+    <div class="wrap mosaic">
+      <figure class="reveal"><Photo name="piping-castle-arch" alt="Felix Walker, in full Highland dress with his pipes, walking out through an arched doorway at Edinburgh Castle" w={768} h={1100} eager sizes="(min-width: 900px) 24rem, 60vw" /><figcaption>Through the arch, Edinburgh Castle</figcaption></figure>
+      <figure class="reveal"><Photo name="piping-castle-ramparts" alt="Felix Walker with his pipes on the Edinburgh Castle ramparts, the city and the Forth behind him" w={584} h={1100} eager sizes="(min-width: 900px) 24rem, 60vw" /><figcaption>On the Castle ramparts</figcaption></figure>
+      <figure class="reveal"><Photo name="piping-castle-rock" alt="Felix Walker playing the pipes on the grass below the walls of Edinburgh Castle" w={799} h={1100} eager sizes="(min-width: 900px) 24rem, 60vw" /><figcaption>Below the Castle walls</figcaption></figure>
+    </div>
+  </section>
 
   <section class="block">
     <div class="wrap block-grid">
@@ -79,29 +99,56 @@ import { LINKS } from '../data/site';
             the Tattoo's official call to gather, covered by the Tattoo and by The Herald. The carnyx went on to open the show itself.
           </p>
         </Entry>
-        <Entry title="Lone Piper, Armistice Day" meta="Scottish National War Memorial · November 2024">
+        <Entry
+          title="Lone Piper, Armistice Day"
+          meta="Scottish National War Memorial · November 2024"
+          photo={{ name: 'piping-war-memorial', alt: 'Felix Walker standing with his pipes at the foot of the steps of the Scottish National War Memorial in Edinburgh Castle', w: 777, h: 1100, caption: 'At the Scottish National War Memorial', position: '50% 70%' }}
+        >
           <p>
             I was invited to play as the Lone Piper at the Armistice Day service at the Scottish National War Memorial in Edinburgh Castle, before
             officers of HQ 51st Infantry Brigade and Headquarters Scotland.
           </p>
         </Entry>
-        <Entry title="Tartan Day parades" meta="New York · Edinburgh">
+        <Entry
+          title="Tartan Day parades"
+          meta="New York · Edinburgh"
+          photo={{ name: 'piping-new-york', alt: 'Felix Walker in full Highland dress with his pipes on a New York street during the Tartan Day Parade', w: 740, h: 1100, caption: 'New York, Tartan Day' }}
+        >
           <p>I was selected to pipe in the New York Tartan Day Parade on Sixth Avenue, and in the first Edinburgh Tartan Day Parade.</p>
         </Entry>
-        <Entry title="Engagements" meta="Across Scotland · Since 2023" links={[{ label: 'Performance through Ceòlmhor', href: LINKS.ceolmhorPerformance }]}>
+        <Entry
+          title="Scottish and North Irish Yeomanry"
+          meta="Pipes and Drums · Officer Cadet · Summer 2024"
+          photo={{ name: 'piping-sniy-pipes', alt: 'Felix Walker holding his pipes, dressed in a pipe bag cover bearing the Scottish and North Irish Yeomanry crest', w: 742, h: 1100, caption: 'With the SNIY pipe bag', position: '50% 30%' }}
+        >
           <p>
-            I play for weddings, funerals, Burns Suppers, Hogmanay, corporate dinners, and military and civic ceremonies. Venues and clients have
-            included Stirling Castle, Burns Cottage for the National Trust for Scotland, the New Club in Edinburgh, the Scottish National War Memorial,
-            and the City of Edinburgh Universities Officers' Training Corps, along with hotels, festivals, and arts organisations.
-          </p>
-          <p>
-            In summer 2024 I served as an Officer Cadet with the British Army and performed ceremonial duties with the Pipes and Drums of the Scottish
-            and North Irish Yeomanry.
+            In summer 2024 I served as an Officer Cadet with the British Army and performed ceremonial duties with the Pipes and Drums of the
+            Scottish and North Irish Yeomanry.
           </p>
         </Entry>
         <Entry title="Competition" meta="Army Piping Championships · December 2026" status="Entered">
           <p>I'm entered in the confined march and the confined strathspey and reel.</p>
         </Entry>
+        <Entry
+          title="Engagements"
+          meta="Across Scotland and abroad · Since 2023"
+          photo={{ name: 'piping-wedding', alt: 'Felix Walker piping at a wedding', w: 734, h: 1100, caption: 'Piping at a wedding', position: '50% 25%' }}
+        >
+          <p>
+            Through Ceòlmhor I play for private, civic, and corporate occasions. Venues and clients have included Stirling Castle, Burns Cottage
+            for the National Trust for Scotland, the New Club in Edinburgh, the Scottish National War Memorial, and the City of Edinburgh
+            Universities Officers' Training Corps, along with hotels, festivals, and arts organisations.
+          </p>
+          <p>
+            I wear full Highland dress at formal engagements, agree the music with the client beforehand, and work to a written contract. The
+            repertoire runs from marches, airs, and laments to jigs, reels, strathspeys, and pìobaireachd.
+          </p>
+        </Entry>
+        <ul class="occasions reveal" aria-label="Occasions I play for">
+          {occasions.map(([name, line, slug]) => (
+            <li><a href={`${LINKS.ceolmhor}/performance/${slug}.html`} rel="noopener"><strong>{name}</strong><span>{line}</span><Icon name="external" size={15} /></a></li>
+          ))}
+        </ul>
       </div>
     </div>
   </section>
@@ -117,12 +164,17 @@ import { LINKS } from '../data/site';
             tiers, each with set standards for starting and finishing.
           </p>
           <ol class="ladder">
-            <li style="--step: 1"><div class="rung-wrap"><span class="rung">Foundational<small>Practice chanter</small></span></div><p>Hand position, the scale, reading music, and first tunes.</p></li>
-            <li style="--step: 2"><div class="rung-wrap"><span class="rung">Developing</span></div><p>Gracenotes, doublings, and a growing repertoire.</p></li>
-            <li style="--step: 3"><div class="rung-wrap"><span class="rung">Proficient<small>Full pipes</small></span></div><p>Blowing, tuning, band tunes, and playing in public.</p></li>
-            <li style="--step: 4"><div class="rung-wrap"><span class="rung">Advanced</span></div><p>March, strathspey, and reel, an introduction to pìobaireachd, and competition pieces.</p></li>
+            <li style="--step: 1"><div class="rung-wrap"><span class="rung">Foundational<small>Practice chanter</small></span></div><p>Hand position, the scale, reading music, and first tunes.</p><p class="exit"><span>To move on</span>The scale played cleanly, and five tunes from sheet music.</p></li>
+            <li style="--step: 2"><div class="rung-wrap"><span class="rung">Developing<small>Practice chanter</small></span></div><p>Gracenotes, doublings, a growing repertoire, and a first look at competition pieces.</p><p class="exit"><span>To move on</span>Every gracenote consistent, and fifteen tunes or more.</p></li>
+            <li style="--step: 3"><div class="rung-wrap"><span class="rung">Proficient<small>Full pipes</small></span></div><p>The move to the full pipes: blowing, tuning, band tunes, and playing in public.</p><p class="exit"><span>To move on</span>Steady pressure, and playing in public without help.</p></li>
+            <li style="--step: 4"><div class="rung-wrap"><span class="rung">Advanced<small>Full pipes</small></span></div><p>March, strathspey, and reel, an introduction to pìobaireachd, and competition pieces, taught as masterclasses.</p><p class="exit"><span>The goal</span>Competing independently.</p></li>
           </ol>
-          <p class="after">Students get written feedback after every lesson, with sheet music, recordings, and notes.</p>
+          <ul class="included">
+            <li><strong>Before the first lesson</strong>A welcome pack on the curriculum, the tiers, and what to expect.</li>
+            <li><strong>After every lesson</strong>Written feedback: what we covered, what to practise, and notes on technique.</li>
+            <li><strong>Throughout</strong>Sheet music, reference recordings, and lesson notes.</li>
+          </ul>
+          <p class="after">The first lesson is free. I teach adults and children, in person in Edinburgh or by video call anywhere, at all four tiers.</p>
           <ul class="entry-links"><li><a href={LINKS.ceolmhorTuition} rel="noopener">Lessons on Ceòlmhor <Icon name="external" size={14} /></a></li></ul>
         </article>
         <Entry title="Assistant tutor" meta="James Gillespie's High School pipe band · Since 2023">
@@ -135,9 +187,29 @@ import { LINKS } from '../data/site';
   <section class="block">
     <div class="wrap block-grid">
       <div class="block-label reveal"><h2>Composition</h2></div>
+      <article class="programme reveal" id="catalogue">
+        <div class="staff" aria-hidden="true"></div>
+        <div class="programme-head">
+          <h3>The catalogue</h3>
+          <p>Ten tunes so far, from a march to a pìobaireachd. Scores are available through Ceòlmhor.</p>
+        </div>
+        {years.map((y) => (
+          <div class="year-group">
+            <p class="year">{y}</p>
+            <ul class="works">
+              {TUNES.filter((t) => t.year === y).map((t) => (
+                <li>
+                  <div class="work-line"><span class="work-title" lang={'lang' in t ? t.lang : undefined}>{t.title}</span><span class="work-form">{t.form}</span></div>
+                  <p class="work-note">{t.note}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <ul class="entry-links"><li><a href={LINKS.ceolmhorCompositions} rel="noopener">The catalogue on Ceòlmhor <Icon name="external" size={14} /></a></li></ul>
+      </article>
       <div class="entries">
-        <article class="programme reveal" id="daniels">
-          <div class="staff" aria-hidden="true"></div>
+        <article class="programme programme--set reveal" id="daniels">
           <div class="programme-head">
             <h3>Daniel's</h3>
             <span class="tag">In progress</span>
@@ -146,25 +218,51 @@ import { LINKS } from '../data/site';
           <ul class="works">
             <li id="the-stromness-air">
               <div class="work-line"><span class="work-title">The Stromness Air</span><span class="work-form">Slow air</span></div>
-              <p class="work-note">Two parts, with a counterpointed harmony for a second piper. <span class="tag tag--done">Composed</span></p>
+              <p class="work-note">Two parts, with a counterpointed harmony for a second piper.</p>
             </li>
             <li><div class="work-line"><span class="work-title">Trip o' the Trows</span><span class="work-form">Jig</span></div></li>
             <li><div class="work-line"><span class="work-title">Daniel Kirkpatrick's</span><span class="work-form">Reel</span></div></li>
           </ul>
         </article>
-        <Entry title="Other work" meta="Marches, airs, lullabies, and pìobaireachd">
+        <Entry title="Other work" meta="Duets and ensemble">
           <p>
             I write for solo pipes and for duos, often with Gàidhlig titles. I'm also working on a piece that pairs a pipe band with brass, built
             around a 32-bar lead melody.
           </p>
         </Entry>
-        <Entry title="Commissions" meta="Through Ceòlmhor" status="Open" links={[{ label: 'Compositions on Ceòlmhor', href: LINKS.ceolmhorCompositions }]}>
-          <p>
-            I compose to commission for weddings and other milestones, for pipe bands, and for institutions and heritage occasions. A new piece can
-            be premiered at the event it was written for.
-          </p>
-        </Entry>
+        <article class="commission reveal" id="commissions">
+          <div class="entry-top"><h3>Commissions</h3><span class="tag">Open</span></div>
+          <p class="commission-lede">I write new pieces to commission. A piece for an event can be premiered at it.</p>
+          <dl class="commission-kinds">
+            <div><dt>Private</dt><dd>Weddings, memorials, anniversaries, and family occasions.</dd></div>
+            <div><dt>For an event</dt><dd>Written for a performance booking and premiered there.</dd></div>
+            <div><dt>Media and commercial</dt><dd>Film, television, documentary, and advertising.</dd></div>
+            <div><dt>Heritage and institutional</dt><dd>Civic bodies, military units, cultural organisations, and Burns clubs.</dd></div>
+          </dl>
+          <ol class="steps">
+            <li><strong>Enquire</strong>The occasion, the kind of piece, and how it will be used.</li>
+            <li><strong>Talk it through</strong>The mood, the references, and the scope, by phone or email.</li>
+            <li><strong>Composition</strong>A reference recording to react to, with one round of revisions.</li>
+            <li><strong>Delivery</strong>A typeset score and an audio recording.</li>
+          </ol>
+          <p class="commission-note">Standard commissions take four to six weeks.</p>
+          <ul class="entry-links"><li><a href={LINKS.ceolmhorCompositions} rel="noopener">Commission a piece <Icon name="external" size={14} /></a></li></ul>
+        </article>
       </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="in-pictures">
+    <div class="wrap">
+      <div class="block-grid"><div class="block-label reveal"><h2 id="in-pictures">In pictures</h2></div></div>
+      <div class="gallery">
+        <figure class="reveal g-a"><Photo name="piping-scottish-horse-memorial" alt="Felix Walker in full Highland dress with his pipes in front of the Scottish Horse war memorial" w={825} h={1100} sizes="(min-width: 900px) 26rem, 50vw" /><figcaption>At the Scottish Horse memorial</figcaption></figure>
+        <figure class="reveal g-b"><Photo name="piping-esplanade-dusk" alt="Pipers gathered on the cobbles of the Castle Esplanade at dusk" w={779} h={1100} sizes="(min-width: 900px) 26rem, 50vw" /><figcaption>The Castle Esplanade at dusk</figcaption></figure>
+        <figure class="reveal g-c"><Photo name="piping-new-york-parade" alt="A pipe band marching through New York in the Tartan Day Parade" w={960} h={964} sizes="(min-width: 900px) 26rem, 50vw" /><figcaption>The New York Tartan Day Parade</figcaption></figure>
+        <figure class="reveal g-d"><Photo name="piping-portrait" alt="Felix Walker smiling, in a plumed bonnet and plaid" w={960} h={731} sizes="(min-width: 900px) 26rem, 50vw" /><figcaption>In full dress</figcaption></figure>
+        <figure class="reveal g-e"><Photo name="piping-edinburgh-tartan-day" alt="Pipers marching down the Royal Mile past cheering crowds at the Edinburgh Tartan Day Parade" w={960} h={449} sizes="(min-width: 900px) 26rem, 50vw" /><figcaption>The first Edinburgh Tartan Day Parade</figcaption></figure>
+      </div>
+      <p class="gallery-more reveal"><a href={LINKS.ceolmhorGallery} rel="noopener">More photographs on Ceòlmhor <Icon name="external" size={14} /></a></p>
     </div>
   </section>
 
