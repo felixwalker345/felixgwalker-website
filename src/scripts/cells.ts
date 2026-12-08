@@ -43,22 +43,27 @@ const SWELL_RADIUS = 120; // reach of the swelling, in CSS pixels
 // a stronger pulse through the walls, an even brightness across the screen, and the pointer highlight.
 const patchShader = (src: string) =>
   src
-    .replace('uniform float iTime;', 'uniform float iTime;\nuniform vec2 uOffset;\nuniform vec2 uPointer;\nuniform float uGlow;\nuniform float uRadius;\nuniform vec3 uHiCentre;\nuniform vec3 uHiEdge;')
+    .replace('uniform float iTime;', 'uniform float iTime;\nuniform float uPx;\nuniform vec2 uOffset;\nuniform vec2 uPointer;\nuniform float uGlow;\nuniform float uRadius;\nuniform vec3 uHiCentre;\nuniform vec3 uHiEdge;')
+    // Work in CSS pixels, not screen pixels, so the pattern looks the same on phones and high-density screens.
+    // The original pulse used screen proportions, which on a narrow, dense phone screen squeezed it into diagonal stripes.
+    .replace(
+      'vec2 uv = gl_FragCoord.xy / iResolution.xy;\n    float timeOffset =  0.15 * sin(iTime * 2.0 + 10.0*(uv.x - uv.y));',
+      'vec2 css = gl_FragCoord.xy / uPx;\n    float timeOffset = 0.2 * sin(iTime * 2.0 + 0.008 * (css.x - css.y));',
+    )
     .replace(
       'd = min(d, length2(p - tp - vec2(noise(tp))));',
       'float n = noise(tp);\n            vec2 seed = vec2(n, noise(tp + 7.31)) + 0.24 * sin(iTime * 0.9 + 6.2831 * vec2(n, noise(tp + 3.17)));\n            d = min(d, length2(p - tp - seed));',
     )
-    .replace('0.15 * sin(iTime * 2.0', '0.26 * sin(iTime * 2.0')
     // Swell: magnify the pattern around the pointer. Cells near it grow, and the ring around them is
     // squeezed, so they push into their neighbours. Strength follows uGlow, so it eases in and out.
     .replace(
       'void main() {',
       `vec2 swell(vec2 q) {\n    vec2 c = (uPointer + uOffset) / 1500.0;\n    vec2 dq = q - c;\n    float r = uRadius * ${(SWELL_RADIUS / GLOW_RADIUS).toFixed(3)} / 1500.0;\n    float k = uGlow * ${SWELL.toFixed(2)} * exp(-dot(dq, dq) / (r * r));\n    return c + dq * (1.0 - k);\n}\n\nvoid main() {`,
     )
-    .replace('fworley(uv * iResolution.xy / 1500.0)', 'fworley(swell((gl_FragCoord.xy + uOffset) / 1500.0))')
+    .replace('fworley(uv * iResolution.xy / 1500.0)', 'fworley(swell((gl_FragCoord.xy / uPx + uOffset) / 1500.0))')
     .replace(
       't *= exp(-length2(abs(0.7*uv - 1.0)));',
-      'float g = uGlow * exp(-length2((gl_FragCoord.xy - uPointer) / uRadius));\n    float core = exp(-length2((gl_FragCoord.xy - uPointer) / (uRadius * 0.55)));\n    t *= 0.74 + g * 0.16;',
+      'vec2 here = gl_FragCoord.xy / uPx;\n    float g = uGlow * exp(-length2((here - uPointer) / uRadius));\n    float core = exp(-length2((here - uPointer) / (uRadius * 0.55)));\n    t *= 0.74 + g * 0.16;',
     )
     .replace('vec3 c2 = color2 * tExp;', 'vec3 c2 = mix(color2, mix(uHiEdge, uHiCentre, core), g * 0.6) * tExp;');
 
@@ -112,6 +117,7 @@ async function start() {
   const pointer = new THREE.Vector2(-9999, -9999);
   const glow = { value: 0 };
   const radius = { value: GLOW_RADIUS };
+  const pxRatio = { value: 1 };
   const hiCentre: Vec3 = new THREE.Vector3();
   const hiEdge: Vec3 = new THREE.Vector3();
   const setHighlight = () => {
@@ -127,6 +133,7 @@ async function start() {
     uPointer: { value: pointer },
     uGlow: glow,
     uRadius: radius,
+    uPx: pxRatio,
     uHiCentre: { value: hiCentre },
     uHiEdge: { value: hiEdge },
   });
@@ -144,19 +151,18 @@ async function start() {
   const frame = () => {
     current += (scrollY - current) * 0.06;
 
-    // Canvas pixels per CSS pixel, and where the canvas sits on screen.
-    const px = canvas ? canvas.width / Math.max(canvas.clientWidth, 1) : 1;
+    // Canvas pixels per CSS pixel, and where the canvas sits on screen. The shader works in CSS pixels.
+    pxRatio.value = canvas ? canvas.width / Math.max(canvas.clientWidth, 1) : 1;
     const box = canvas?.getBoundingClientRect();
 
     // Pattern: drifts up far more slowly than the page, and sways gently from side to side.
-    offset.set(Math.sin(current / 1600) * SWAY * px, -current * PARALLAX * px);
+    offset.set(Math.sin(current / 1600) * SWAY, -current * PARALLAX);
 
     // Pointer highlight: follows with a little lag, and fades in and out.
     seen.x += (mouse.x - seen.x) * 0.18;
     seen.y += (mouse.y - seen.y) * 0.18;
     glow.value += (mouse.on - glow.value) * 0.07;
-    if (box) pointer.set((seen.x - box.left) * px, (box.bottom - seen.y) * px);
-    radius.value = GLOW_RADIUS * px;
+    if (box) pointer.set(seen.x - box.left, box.bottom - seen.y);
 
     requestAnimationFrame(frame);
   };
