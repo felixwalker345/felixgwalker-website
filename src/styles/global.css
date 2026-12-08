@@ -702,6 +702,32 @@ a.pill--gold:hover { background: color-mix(in srgb, var(--gold) 85%, var(--fg));
 :root[data-theme="dark"] .theme-toggle .i-sun { display: inline-flex; }
 :root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
 
+/* ── Scrollbar (desktop) ─────────────────────────────────────
+   A pill on a hairline rail, in the site's ink. It turns gold when you reach for it and solid gold while dragging.
+   Only for mouse and trackpad screens; phones and tablets keep their native overlay scrollbars. */
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar { width: 14px; height: 14px; }
+  ::-webkit-scrollbar-track {
+    background: linear-gradient(to right, transparent 6.5px, color-mix(in srgb, var(--fg) 9%, transparent) 6.5px 7.5px, transparent 7.5px);
+  }
+  ::-webkit-scrollbar-track:horizontal {
+    background: linear-gradient(to bottom, transparent 6.5px, color-mix(in srgb, var(--fg) 9%, transparent) 6.5px 7.5px, transparent 7.5px);
+  }
+  ::-webkit-scrollbar-thumb {
+    min-height: 56px; min-width: 56px;
+    border: 4px solid transparent; border-radius: 999px; background-clip: padding-box;
+    background-color: color-mix(in srgb, var(--fg) 26%, transparent);
+  }
+  ::-webkit-scrollbar-thumb:hover { border-width: 3px; background-color: color-mix(in srgb, var(--gold) 82%, transparent); }
+  ::-webkit-scrollbar-thumb:active { border-width: 3px; background-color: var(--gold); }
+  ::-webkit-scrollbar-button { display: none; }
+  ::-webkit-scrollbar-corner { background: transparent; }
+  /* Firefox has no pseudo-elements for this, so it gets a thin bar in the same colours. */
+  @supports (-moz-appearance: none) {
+    html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--fg) 30%, transparent) transparent; }
+  }
+}
+
 /* ── Book shelf (Writing page) ───────────────────────────────── */
 .shelf-wrap { padding: 0.5rem 0 1rem; }
 .shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2.6vw, 2rem); }
