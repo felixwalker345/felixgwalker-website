@@ -30,7 +30,7 @@ const pages = NAV.filter((n) => n.href !== '/cv');
     </div>
 
     <nav class="menu-sheet" id="site-menu" aria-label="Site menu" hidden>
-      <ul>
+      <ul style={`--n: ${pages.length}`}>
         {pages.map((p, i) => (
           <li style={`--i: ${i}`}>
             <a href={p.href} aria-current={isActive(p.href) ? 'page' : undefined}>
@@ -59,6 +59,8 @@ const pages = NAV.filter((n) => n.href !== '/cv');
       var sheet = header.querySelector('.menu-sheet');
       var scrim = header.querySelector('.menu-scrim');
       var label = btn.querySelector('.menu-label');
+      var brand = header.querySelector('.brand');
+      var wide = window.matchMedia('(min-width: 1100px)');
       var timer;
       var isOpen = function () { return btn.getAttribute('aria-expanded') === 'true'; };
 
@@ -75,10 +77,18 @@ const pages = NAV.filter((n) => n.href !== '/cv');
         if (open) {
           sheet.hidden = false;
           scrim.hidden = false;
-          // Anchor the grow animation on the menu button.
-          // Measured from layout, not the sheet's scaled box.
+          sheet.style.left = '';
+          sheet.style.right = '';
           var b = btn.getBoundingClientRect(), shell = sheet.offsetParent.getBoundingClientRect();
-          sheet.style.setProperty('--origin-x', (b.left + b.width / 2 - shell.left - sheet.offsetLeft) + 'px');
+          if (wide.matches) {
+            // Wide screens: the bar fills the space between the name and the menu button.
+            var br = brand.getBoundingClientRect();
+            sheet.style.left = (br.right - shell.left + 8) + 'px';
+            sheet.style.right = (shell.right - b.left + 8) + 'px';
+          } else {
+            // Anchor the grow animation on the menu button, measured from layout rather than the scaled box.
+            sheet.style.setProperty('--origin-x', (b.left + b.width / 2 - shell.left - sheet.offsetLeft) + 'px');
+          }
           requestAnimationFrame(function () {
             requestAnimationFrame(function () {
               header.classList.add('is-open');
@@ -98,6 +108,7 @@ const pages = NAV.filter((n) => n.href !== '/cv');
       sheet.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) setOpen(false, { returnFocus: true }); });
       window.addEventListener('pageshow', function () { if (isOpen()) setOpen(false); });
+      wide.addEventListener('change', function () { if (isOpen()) setOpen(false); });
     })();
   </script>
 </header>
