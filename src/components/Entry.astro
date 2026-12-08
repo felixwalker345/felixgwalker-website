@@ -22,7 +22,7 @@ const done = ['Completed', 'Complete', 'Composed'].includes(status ?? '');
     {status && <span class={done ? 'tag tag--done' : 'tag'}>{status}</span>}
   </div>
   {metaParts.length > 0 && <p class="entry-meta">{metaParts.map((m) => <span>{m}</span>)}</p>}
-  <div class="prose"><slot /></div>
+  <div class="prose entry-body"><slot /></div>
   {links.length > 0 && (
     <ul class="entry-links">
       {links.map((l) => (

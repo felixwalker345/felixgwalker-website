@@ -76,6 +76,43 @@ const pageSchema = schema ? JSON.stringify({ '@context': 'https://schema.org', .
     <Footer />
     <script>import '../scripts/cells';</script>
     <script is:inline>
+      // Long entries show their first three lines and a More button; the full text stays in the page.
+      (function () {
+        var chevron = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+        document.querySelectorAll('.entry-body').forEach(function (body, n) {
+          var first = body.querySelector('p') || body;
+          var line = parseFloat(getComputedStyle(first).lineHeight) || 30;
+          var shut = Math.round(line * 3);
+          if (body.scrollHeight <= line * 4.6) return;
+          body.id = body.id || 'entry-body-' + n;
+          body.classList.add('is-folded');
+          body.style.setProperty('--shut', shut + 'px');
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'more-toggle';
+          btn.setAttribute('aria-expanded', 'false');
+          btn.setAttribute('aria-controls', body.id);
+          btn.innerHTML = '<span>More</span>' + chevron;
+          body.after(btn);
+          btn.addEventListener('click', function () {
+            var open = btn.getAttribute('aria-expanded') !== 'true';
+            btn.setAttribute('aria-expanded', String(open));
+            btn.firstChild.textContent = open ? 'Less' : 'More';
+            body.style.maxHeight = (open ? body.scrollHeight : shut) + 'px';
+            body.classList.toggle('is-open', open);
+            if (!open) { var top = body.closest('.entry').getBoundingClientRect().top; if (top < 0) body.closest('.entry').scrollIntoView({ block: 'start' }); }
+          });
+        });
+        function openTarget() {
+          var el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+          var btn = el && el.classList.contains('entry') && el.querySelector('.more-toggle[aria-expanded="false"]');
+          if (btn) btn.click();
+        }
+        openTarget();
+        window.addEventListener('hashchange', openTarget);
+      })();
+    </script>
+    <script is:inline>
       (function () {
         var els = document.querySelectorAll('.reveal');
         if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {

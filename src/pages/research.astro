@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHead from '../components/PageHead.astro';
 import Related from '../components/Related.astro';
 import Entry from '../components/Entry.astro';
+import Glance from '../components/Glance.astro';
 import { LINKS } from '../data/site';
 ---
 
@@ -16,6 +17,25 @@ import { LINKS } from '../data/site';
     title="Genomics, software, and the questions between them."
     lede="My research sits where molecular biology meets computation. This page covers my degree, my iGEM team, my placement, a registered report, the software I've written, and my policy work. The code is on GitHub."
   />
+
+  <section class="shelf-wrap">
+    <div class="wrap">
+      <Glance items={[
+        { href: '#synwave', title: 'Synwave', line: "iGEM: a gut sensor for early Alzheimer's", status: 'Active', glyph: 'wave' },
+        { href: '#open-targets', title: 'Open Targets', line: 'Genetics placement at EMBL-EBI and Sanger', status: 'Completed', glyph: 'target' },
+        { href: '#syrinx', title: 'Syrinx', line: 'Birdsong as sequence data', status: 'Submitted', glyph: 'song' },
+        { href: '#lorg', title: 'Lorg', line: '101 tools for degraded genomic data', status: 'Open source', glyph: 'track' },
+        { href: '#ariadne', title: 'Ariadne', line: 'Ranking variants for de-extinction', status: 'In development', glyph: 'thread' },
+        { href: '#latch', title: 'Latch', line: 'Hidden pockets in the FTO enzyme', status: 'Prototype', glyph: 'pocket' },
+        { href: '#openceb', title: 'OpenCEB', line: 'Measuring mutagen and UV exposure', status: 'In development', glyph: 'gauge' },
+        { href: '#splice', title: 'Splice', line: 'Gene circuits, built in the browser', status: 'In development', glyph: 'blocks' },
+        { href: '#rosalind-portfolio', title: 'Rosalind', line: 'Every problem, standard library only', status: 'Complete', glyph: 'checks' },
+        { href: '#cabar', title: 'Cabar', line: 'Modelling how antlers grow', status: 'Personal project', glyph: 'antler' },
+        { href: '#biosecurity-governance', title: 'Biosecurity', line: 'Screening synthetic DNA orders', status: 'In development', glyph: 'shield' },
+        { href: '#earlier-and-smaller-projects', title: 'Smaller projects', line: 'Simulators, a virtual museum, and a bioreactor', status: 'Various', glyph: 'flask' },
+      ]} />
+    </div>
+  </section>
 
   <section class="block">
     <div class="wrap block-grid">

@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHead from '../components/PageHead.astro';
 import Related from '../components/Related.astro';
 import Entry from '../components/Entry.astro';
+import Shelf from '../components/Shelf.astro';
 import Icon from '../components/Icon.astro';
 import { LINKS, SITE } from '../data/site';
 
@@ -22,6 +23,17 @@ const commission = `mailto:${SITE.email}?subject=${encodeURIComponent('Writing c
     <a class="btn btn--primary" href={LINKS.biome} rel="noopener">Read on Biome <Icon name="external" size={16} /></a>
     <a class="btn" href="#commissions">Commission a piece</a>
   </PageHead>
+
+  <section class="shelf-wrap">
+    <div class="wrap">
+      <Shelf books={[
+        { href: '#a-seam-of-gold', title: 'A Seam of Gold', line: 'East Fife and the 1938 Scottish Cup', status: 'In progress', look: 'seam' },
+        { href: '#with-profound-regret', title: 'With Profound Regret', line: 'Britain and Vichy France at sea, 1940 to 1942', status: 'In progress', look: 'regret' },
+        { href: '#the-senior-division', title: 'The Senior Division', line: "Scotland's university contingents in the First World War", status: 'In progress', look: 'senior' },
+        { href: '#din-eidyn', title: 'Din Eidyn', line: 'A biography of Edinburgh Castle', status: 'Early stage', look: 'din' },
+      ]} />
+    </div>
+  </section>
 
   <section class="block">
     <div class="wrap block-grid">
