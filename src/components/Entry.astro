@@ -6,8 +6,9 @@ interface Props {
   status?: string;
   links?: { label: string; href: string }[];
   id?: string;
+  variant?: 'card' | 'index';
 }
-const { title, meta, status, links = [] } = Astro.props;
+const { title, meta, status, links = [], variant = 'card' } = Astro.props;
 const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const id = Astro.props.id ?? slug(title);
 const metaParts = meta ? meta.split(' · ') : [];
@@ -16,7 +17,7 @@ const isExternal = (href: string) => /^https?:/.test(href);
 const done = ['Completed', 'Complete', 'Composed'].includes(status ?? '');
 ---
 
-<article class="entry reveal" id={id}>
+<article class={variant === 'index' ? 'entry entry--index reveal' : 'entry reveal'} id={id}>
   <div class="entry-top">
     <h3>{title}</h3>
     {status && <span class={done ? 'tag tag--done' : 'tag'}>{status}</span>}

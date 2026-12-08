@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHead from '../components/PageHead.astro';
 import Related from '../components/Related.astro';
-import Entry from '../components/Entry.astro';
+import Icon from '../components/Icon.astro';
 import { LINKS } from '../data/site';
 ---
 
@@ -17,63 +17,87 @@ import { LINKS } from '../data/site';
     lede="Three ventures, each with its own site and its own job: Ceòlmhor for piping, Benchwork for web design, and Biome for writing."
   />
 
-  <section class="block">
-    <div class="wrap block-grid">
-      <div class="block-label reveal"><h2>Ceòlmhor</h2></div>
-      <div class="entries">
-        <Entry
-          title="Ceòlmhor"
-          meta="Professional piping service · Edinburgh · Founder · Since 2023"
-          links={[
-            { label: 'ceolmhor.scot', href: LINKS.ceolmhor },
-            { label: 'Performance', href: LINKS.ceolmhorPerformance },
-            { label: 'Tuition', href: LINKS.ceolmhorTuition },
-            { label: 'Compositions', href: LINKS.ceolmhorCompositions },
-          ]}
-        >
-          <p>
-            <em>Ceòlmhor</em> is Gàidhlig for melodious. It is how to book me as a piper, learn the pipes with me, or commission a tune. I play for
-            weddings, funerals, Burns Suppers, Hogmanay, corporate dinners, and military and civic ceremonies, and I work with hotels, universities,
-            festivals, and cultural organisations.
-          </p>
-          <p>
-            Tuition runs from first chanter to competition standard in four tiers, in Edinburgh or online. Compositions cover marches, airs, and
-            pìobaireachd, and I write new pieces to commission. Gàidhlig and Highland tradition sit at the centre of all of it.
-          </p>
-        </Entry>
-      </div>
-    </div>
-  </section>
+  <section class="ventures-list">
+    <div class="wrap">
+      <article class="venture venture--ceolmhor reveal" id="ceolmhor">
+        <div class="venture-plate">
+          <svg class="venture-motif" viewBox="0 0 300 300" aria-hidden="true">
+            {[0, 1, 2, 3, 4, 5].map((i) => <circle cx="300" cy="300" r={70 + i * 42} />)}
+          </svg>
+          <p class="venture-kind">Professional piping service, Edinburgh</p>
+          <h2>Ceòlmhor</h2>
+          <p class="venture-gloss">Gàidhlig for melodious</p>
+          <a class="venture-site" href={LINKS.ceolmhor} rel="noopener">ceolmhor.scot <Icon name="external" size={15} /></a>
+        </div>
+        <div class="venture-copy">
+          <p class="venture-role">Founder, since 2023</p>
+          <div class="prose">
+            <p>
+              Ceòlmhor is how to book me as a piper, learn the pipes with me, or commission a tune. I play for weddings, funerals, Burns Suppers,
+              Hogmanay, corporate dinners, and military and civic ceremonies, and I work with hotels, universities, festivals, and cultural
+              organisations.
+            </p>
+            <p>
+              Tuition runs from first chanter to competition standard in four tiers, in Edinburgh or online. Compositions cover marches, airs, and
+              pìobaireachd, and I write new pieces to commission. Gàidhlig and Highland tradition sit at the centre of all of it.
+            </p>
+          </div>
+          <ul class="entry-links">
+            <li><a href={LINKS.ceolmhorPerformance} rel="noopener">Performance <Icon name="external" size={14} /></a></li>
+            <li><a href={LINKS.ceolmhorTuition} rel="noopener">Tuition <Icon name="external" size={14} /></a></li>
+            <li><a href={LINKS.ceolmhorCompositions} rel="noopener">Compositions <Icon name="external" size={14} /></a></li>
+          </ul>
+        </div>
+      </article>
 
-  <section class="block">
-    <div class="wrap block-grid">
-      <div class="block-label reveal"><h2>Benchwork</h2></div>
-      <div class="entries">
-        <Entry title="Benchwork" meta="Web design studio · Glasgow" links={[{ label: 'benchwork.agency', href: LINKS.benchwork }]}>
-          <p>
-            Benchwork is a web design studio in Glasgow that works with clients anywhere. It combines strategy, design, and engineering: positioning
-            and brand, interface and product design, and fast sites built on Next.js or Framer with a CMS and search set up properly.
-          </p>
-          <p>
-            Projects run through four stages, discovery, design, build, and launch, and are priced at a fixed rate rather than by the hour.
-          </p>
-        </Entry>
-      </div>
-    </div>
-  </section>
+      <article class="venture venture--benchwork reveal" id="benchwork">
+        <div class="venture-plate">
+          <svg class="venture-motif" viewBox="0 0 300 300" aria-hidden="true">
+            {Array.from({ length: 16 }, (_, i) => <path d={`M${i * 20} 0V300M0 ${i * 20}H300`} />)}
+            {Array.from({ length: 31 }, (_, i) => <path class="tick" d={`M${i * 10} 300v${i % 5 === 0 ? -14 : -7}`} />)}
+          </svg>
+          <p class="venture-kind">Web design studio, Glasgow</p>
+          <h2>Benchwork</h2>
+          <p class="venture-gloss">Strategy, design, and engineering</p>
+          <a class="venture-site" href={LINKS.benchwork} rel="noopener">benchwork.agency <Icon name="external" size={15} /></a>
+        </div>
+        <div class="venture-copy">
+          <div class="prose">
+            <p>
+              Benchwork works with clients anywhere. It covers positioning and brand, interface and product design, and fast sites built on
+              Next.js or Framer with a CMS and search set up properly.
+            </p>
+          </div>
+          <ol class="stages">
+            <li>Discovery</li><li>Design</li><li>Build</li><li>Launch</li>
+          </ol>
+          <p class="stages-note">Every project runs through these four stages, at a fixed price rather than by the hour.</p>
+        </div>
+      </article>
 
-  <section class="block">
-    <div class="wrap block-grid">
-      <div class="block-label reveal"><h2>Biome</h2></div>
-      <div class="entries">
-        <Entry title="Biome" meta="Writing · Founder and editor · Since 2026" links={[{ label: 'Biome', href: LINKS.biome }]}>
-          <p>
-            Biome is the repository for my writing. It started as a biology publication, with long Deep Dives and a series called <em>The Biology
-            Of…</em>, and now holds everything I write: essays, features, and the books as they develop.
-          </p>
-          <p>See <a href="/writing">writing</a> for the full index.</p>
-        </Entry>
-      </div>
+      <article class="venture venture--biome reveal" id="biome">
+        <div class="venture-plate">
+          <svg class="venture-motif" viewBox="0 0 300 300" aria-hidden="true">
+            <circle cx="240" cy="70" r="46" /><circle cx="240" cy="70" r="14" />
+            <circle cx="170" cy="210" r="64" /><circle cx="186" cy="200" r="20" />
+            <circle cx="282" cy="200" r="30" /><circle cx="60" cy="280" r="40" /><circle cx="110" cy="70" r="22" />
+          </svg>
+          <p class="venture-kind">Writing</p>
+          <h2>Biome</h2>
+          <p class="venture-gloss">Where my writing lives</p>
+          <a class="venture-site" href={LINKS.biome} rel="noopener">Read Biome <Icon name="external" size={15} /></a>
+        </div>
+        <div class="venture-copy">
+          <p class="venture-role">Founder and editor, since 2026</p>
+          <div class="prose">
+            <p>
+              Biome is the repository for my writing. It started as a biology publication, with long Deep Dives and a series called <em>The Biology
+              Of…</em>, and now holds everything I write: essays, features, and the books as they develop.
+            </p>
+          </div>
+          <ul class="entry-links"><li><a href="/writing">The full index on Writing <Icon name="arrow" size={14} /></a></li></ul>
+        </div>
+      </article>
     </div>
   </section>
 

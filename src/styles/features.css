@@ -1,0 +1,231 @@
+/* Page-specific features. Each page gets layouts suited to its own content. */
+
+/* Large tinted panels: warm in light mode, a cool navy in dark mode so they don't turn muddy. */
+:root { --panel: var(--tone-soft); }
+:root[data-theme="dark"] { --panel: color-mix(in srgb, var(--accent) 9%, var(--bg)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --panel: color-mix(in srgb, var(--accent) 9%, var(--bg)); } }
+
+.block--lead { padding-bottom: 0.4rem; }
+[id] { scroll-margin-top: 6rem; }
+
+/* ── Piping: the Tattoo band ─────────────────────────────────── */
+.esplanade {
+  position: relative; overflow: hidden; isolation: isolate; margin: 0.5rem 0 1.5rem;
+  padding-top: clamp(3.5rem, 8vw, 5.5rem);
+  background: linear-gradient(180deg, #08111f 0%, #0f2038 55%, #1b3253 100%);
+  color: #eef3fa;
+}
+.esplanade::before, .esplanade::after {
+  content: ''; position: absolute; z-index: -1; bottom: 9%; width: 6rem; height: 135%;
+  background: linear-gradient(to top, rgba(240, 196, 112, 0.13), rgba(240, 196, 112, 0) 70%);
+  clip-path: polygon(48% 100%, 52% 100%, 100% 0, 0 0); transform-origin: 50% 100%;
+}
+.esplanade::before { right: 14%; transform: rotate(-17deg); }
+.esplanade::after { right: 8%; transform: rotate(11deg); opacity: 0.75; }
+.esp-copy { max-width: 40rem; }
+.esp-where { color: #f0c470; font-size: 0.92rem; font-weight: 600; }
+.esplanade h3 { font-size: clamp(2.1rem, 5.4vw, 3.6rem); line-height: 1.02; letter-spacing: -0.035em; margin: 0.6rem 0 1.4rem; text-wrap: balance; }
+.esplanade .prose { color: rgba(238, 243, 250, 0.86); }
+.esplanade .prose em { color: #fff; }
+.esp-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.6rem; }
+.esp-links a {
+  display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.45rem 0.9rem; border-radius: 999px;
+  border: 1px solid rgba(238, 243, 250, 0.28); color: #eef3fa; text-decoration: none; font-size: 0.88rem; font-weight: 560;
+}
+.esp-links a:hover { border-color: #f0c470; color: #f0c470; }
+.castle { display: block; width: 100%; height: clamp(7rem, 17vw, 13rem); margin-top: clamp(1.5rem, 4vw, 2.5rem); }
+.castle-rock { fill: #050b15; color: #050b15; }
+.castle-esplanade { fill: none; stroke: #e8b35a; stroke-width: 2.2; stroke-linecap: round; }
+
+/* ── Piping: the four tuition tiers ──────────────────────────── */
+.lesson-plan { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: clamp(1.4rem, 3.5vw, 2.2rem); }
+.lesson-plan h3 { font-size: 1.3rem; letter-spacing: -0.01em; }
+.lesson-plan > p { color: var(--muted); margin-top: 0.5rem; max-width: 36rem; }
+.ladder { list-style: none; margin: 1.8rem 0 1.4rem; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; }
+.ladder li { display: flex; flex-direction: column; }
+.rung-wrap { height: 9.5rem; display: flex; align-items: flex-end; }
+.rung {
+  width: 100%; height: calc(2.8rem + var(--step) * 1.65rem); padding: 0.65rem 0.75rem;
+  border-radius: 10px 10px 2px 2px; border-top: 3px solid var(--tone);
+  background: linear-gradient(to top, var(--tone-soft), color-mix(in srgb, var(--tone) calc(10% + var(--step) * 7%), var(--surface)));
+  font-family: var(--display); font-weight: 650; font-size: 0.98rem; color: var(--fg);
+}
+.rung small { display: block; font-weight: 500; font-size: 0.78rem; color: var(--tone-text); margin-top: 0.15rem; }
+.ladder p { font-size: 0.92rem; line-height: 1.5; color: var(--muted); margin-top: 0.8rem; padding-right: 0.3rem; }
+.lesson-plan .after { font-family: var(--serif); font-size: 1.08rem; color: var(--fg); }
+@media (max-width: 679px) {
+  .ladder { grid-template-columns: 1fr; gap: 1rem; }
+  .rung-wrap { height: auto; }
+  .rung { height: auto; width: calc(42% + var(--step) * 14.5%); border-radius: 2px 10px 10px 2px; border-top: 0; border-left: 3px solid var(--tone);
+    background: linear-gradient(to right, var(--tone-soft), color-mix(in srgb, var(--tone) calc(10% + var(--step) * 7%), var(--surface))); }
+  .ladder p { margin-top: 0.4rem; }
+}
+
+/* ── Concert programme (sets and works lists) ────────────────── */
+.programme {
+  position: relative; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+  padding: clamp(1.5rem, 4vw, 2.4rem);
+}
+.programme-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.6rem 1rem; padding-bottom: 1.2rem; }
+.programme-head h3 { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(1.9rem, 4vw, 2.5rem); letter-spacing: -0.01em; }
+.programme-head p { color: var(--muted); font-size: 0.95rem; width: 100%; }
+.staff { height: 33px; margin-bottom: 1.1rem; background: repeating-linear-gradient(to bottom, var(--border-strong) 0 1px, transparent 1px 8px); }
+.works { list-style: none; margin: 0; padding: 0; }
+.works li { padding: 0.9rem 0; border-top: 1px solid var(--border); }
+.works li:first-child { border-top: 0; }
+.work-line { display: flex; align-items: baseline; gap: 0.6rem; }
+.work-title { font-family: var(--serif); font-size: clamp(1.2rem, 2.6vw, 1.45rem); font-style: italic; }
+.work-line::after { content: ''; order: 2; flex: 1; min-width: 1.5rem; border-bottom: 1.5px dotted var(--border-strong); transform: translateY(-0.3em); }
+.work-form { order: 3; font-size: 0.88rem; font-weight: 560; color: var(--muted); white-space: nowrap; }
+.work-note { color: var(--muted); font-size: 0.93rem; margin-top: 0.3rem; max-width: 34rem; }
+.work-note a { color: inherit; }
+.works .tag { margin-left: 0.4rem; vertical-align: 0.15em; font-size: 0.72rem; }
+.work-title--plain { font-style: normal; color: var(--muted); }
+
+/* ── Music: where it started, set as four bars on a stave ────── */
+.roots {
+  position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-right: 4px double var(--border-strong); margin-top: 0.6rem;
+}
+.roots::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 1.1rem; height: 33px; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, var(--border-strong) 0 1px, transparent 1px 8px);
+}
+.root { position: relative; padding: 0 1rem 0.4rem; border-left: 1px solid var(--border-strong); }
+.root svg {
+  position: relative; display: block; width: 3.6rem; height: 3.6rem; padding: 0.55rem; margin-bottom: 1rem; border-radius: 50%;
+  background: var(--bg); border: 1px solid var(--border-strong); color: var(--tone-text);
+  fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+.root circle[r='.6'] { fill: currentColor; }
+.root h3 { font-size: 1.05rem; letter-spacing: -0.01em; }
+.root-where { color: var(--tone-text); font-size: 0.85rem; font-weight: 560; margin: 0.2rem 0 0.5rem; }
+.root p:last-child { color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+@media (max-width: 679px) {
+  .roots { grid-template-columns: 1fr 1fr; row-gap: 1.6rem; border-right: 0; }
+  .roots::before { display: none; }
+  .root { padding: 0 0.8rem 0.2rem; }
+}
+
+/* ── Music: instruments as illustrated plates ────────────────── */
+.plates { display: grid; gap: 1rem; }
+.plate {
+  display: grid; grid-template-columns: minmax(0, 15rem) 1fr; align-items: center; gap: clamp(1.2rem, 3vw, 2rem);
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 0.75rem clamp(1.2rem, 3vw, 2rem) 0.75rem 0.75rem;
+}
+.plate:nth-child(even) { grid-template-columns: 1fr minmax(0, 15rem); padding: 0.75rem 0.75rem 0.75rem clamp(1.2rem, 3vw, 2rem); }
+.plate:nth-child(even) .plate-art { order: 2; }
+.plate-art { display: grid; place-items: center; height: 100%; min-height: 10rem; border-radius: calc(var(--radius) - 6px); background: var(--panel); color: var(--tone-text); padding: 1rem; }
+.drawing { width: 100%; max-width: 13rem; height: auto; }
+.plate-copy { padding: 1rem 0; }
+.plate-top { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; }
+.plate h3 { font-size: 1.3rem; letter-spacing: -0.015em; }
+.plate-where { color: var(--muted); font-size: 0.92rem; margin: 0.25rem 0 0.8rem; }
+.plate-copy > p:not(.plate-where) { font-family: var(--serif); font-size: 1.08rem; line-height: 1.62; }
+.plate-copy .entry-links { margin-top: 1rem; }
+@media (max-width: 679px) {
+  .plate, .plate:nth-child(even) { grid-template-columns: 1fr; padding: 0.6rem 0.6rem 0.4rem; }
+  .plate:nth-child(even) .plate-art { order: 0; }
+  .plate-art { min-height: 8.5rem; }
+  .plate-copy { padding: 0.4rem 0.6rem 0.8rem; }
+}
+
+/* ── Gàidhlig: side by side with English ─────────────────────── */
+.bilingual { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.bi-col { padding: clamp(1.4rem, 3.5vw, 2.2rem); font-family: var(--serif); font-size: 1.16rem; line-height: 1.68; }
+.bi-col--en { background: var(--panel); color: var(--muted); border-left: 1px solid var(--border); font-size: 1.06rem; }
+.bi-lang { font-family: var(--display); font-size: 0.82rem; font-weight: 600; color: var(--tone-text); }
+.bi-hello { font-size: clamp(2rem, 4.5vw, 2.8rem); line-height: 1.1; color: var(--fg); margin: 0.3rem 0 0.9rem; }
+.bi-col--en .bi-hello { color: var(--muted); font-style: italic; }
+@media (max-width: 679px) { .bilingual { grid-template-columns: 1fr; } .bi-col--en { border-left: 0; border-top: 1px solid var(--border); } }
+
+/* ── Gàidhlig: the film in four movements ────────────────────── */
+.film {
+  border: 1px solid var(--border); border-radius: var(--radius); padding: clamp(1.4rem, 3.5vw, 2.2rem);
+  background: radial-gradient(90% 70% at 100% 0%, var(--accent-soft), transparent 70%), var(--surface);
+}
+.film-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.film h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1; letter-spacing: -0.015em; }
+.film-gloss { font-family: var(--serif); font-style: italic; color: var(--muted); font-size: 1.2rem; margin-top: 0.4rem; }
+.film-lede { font-family: var(--serif); font-size: 1.1rem; line-height: 1.65; margin-top: 1.2rem; max-width: 38rem; }
+.movements { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; font-weight: 600; font-size: 0.95rem; }
+.movements span { display: block; font-family: var(--serif); font-weight: 400; font-style: italic; color: var(--accent); font-size: 1.1rem; }
+.river { position: relative; height: 3.4rem; margin: 0.2rem 0 0.4rem; }
+.river svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.river i { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--surface); border: 2.5px solid var(--accent); }
+.river path { fill: none; stroke: var(--accent); stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.river-a { stroke-width: 3; }
+.river-b { stroke-width: 2; stroke-dasharray: 2 7; opacity: 0.8; }
+.river-c { stroke-width: 1.4; opacity: 0.75; }
+.river-d { stroke-width: 4; }
+@media (max-width: 679px) { .movements { font-size: 0.82rem; } }
+
+/* ── Gàidhlig: names, set as dictionary entries ──────────────── */
+.lexicon { columns: 2 16rem; column-gap: 2.4rem; column-rule: 1px solid var(--border); margin: 0; padding: 0.4rem 0 0.2rem; }
+.lexicon > div { break-inside: avoid; padding: 0 0 1.3rem; }
+.lexicon dt { font-family: var(--serif); font-weight: 600; font-size: 1.6rem; line-height: 1.15; letter-spacing: -0.01em; }
+.lexicon dd { margin: 0.25rem 0 0; font-family: var(--serif); font-size: 1.06rem; line-height: 1.55; color: var(--muted); }
+.lexicon dd i { color: var(--fg); }
+.lexicon dd a { display: block; width: fit-content; margin-top: 0.15rem; font-family: var(--display); font-size: 0.85rem; font-weight: 600; color: var(--tone-text); }
+
+/* ── Ventures: one panel each ────────────────────────────────── */
+.ventures-list { padding: 0.5rem 0 1rem; }
+.ventures-list .wrap { display: grid; gap: 1.2rem; }
+.venture {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); overflow: hidden;
+  border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px); background: var(--surface); scroll-margin-top: 6rem;
+}
+.venture-plate { position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; padding: clamp(1.6rem, 4vw, 2.6rem); min-height: 19rem; }
+.venture-motif { position: absolute; z-index: -1; right: 0; bottom: 0; width: 80%; height: auto; max-width: 22rem; fill: none; stroke: currentColor; stroke-width: 1; }
+.venture-kind { font-size: 0.9rem; font-weight: 560; opacity: 0.8; }
+.venture h2 { font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 0.98; letter-spacing: -0.045em; margin-top: 0.6rem; }
+.venture-gloss { font-family: var(--serif); font-style: italic; font-size: 1.2rem; margin-top: 0.5rem; opacity: 0.85; }
+.venture-site {
+  margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.55rem 1rem;
+  border-radius: 999px; font-weight: 600; font-size: 0.92rem; text-decoration: none; transform: translateY(0.6rem);
+}
+.venture-copy { padding: clamp(1.6rem, 4vw, 2.6rem); align-self: center; }
+.venture-role { color: var(--muted); font-size: 0.92rem; font-weight: 560; margin-bottom: 0.9rem; }
+
+.venture--ceolmhor .venture-plate { background: linear-gradient(160deg, #0b1a2c, #13294a); color: #eef3fa; }
+.venture--ceolmhor .venture-motif { color: rgba(240, 196, 112, 0.35); }
+.venture--ceolmhor h2 { color: #f0c470; }
+.venture--ceolmhor .venture-site { background: #e8b35a; color: #1c1404; }
+.venture--benchwork .venture-plate { background: var(--accent-soft); color: var(--fg); }
+.venture--benchwork .venture-motif { color: color-mix(in srgb, var(--accent) 22%, transparent); }
+.venture--benchwork .venture-motif .tick { stroke: color-mix(in srgb, var(--accent) 60%, transparent); stroke-width: 1.4; }
+.venture--benchwork h2 { color: var(--accent); }
+.venture--benchwork .venture-site { background: var(--accent); color: var(--on-accent); }
+.venture--biome .venture-plate { background: color-mix(in srgb, var(--gold) 14%, var(--surface)); color: var(--fg); }
+.venture--biome .venture-motif { color: color-mix(in srgb, var(--gold) 55%, transparent); stroke-width: 1.4; }
+.venture--biome h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.02em; }
+.venture--biome .venture-site { background: var(--fg); color: var(--bg); }
+
+.stages { list-style: none; counter-reset: stage; margin: 1.4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+.stages li {
+  counter-increment: stage; position: relative; padding: 2rem 0.4rem 0 0; font-weight: 620; font-size: 0.95rem;
+  border-top: 2px solid var(--accent);
+}
+.stages li::before {
+  content: counter(stage); position: absolute; top: -0.8rem; left: 0; width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font-size: 0.78rem;
+}
+.stages li:not(:last-child)::after { content: ''; }
+.stages-note { color: var(--muted); font-size: 0.95rem; margin-top: 0.9rem; }
+@media (max-width: 759px) {
+  .venture { grid-template-columns: 1fr; }
+  .venture-plate { min-height: 15rem; }
+  .venture-site { transform: none; margin-top: 1.6rem; }
+}
+
+/* ── Writing: essays set as a contents list ──────────────────── */
+.entries--index { gap: 0; border-top: 2px solid var(--fg); }
+.entry.entry--index {
+  background: none; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; box-shadow: none;
+  padding: 1.5rem 0 1.4rem;
+}
+.entry.entry--index:hover { border-left-color: transparent; }
+.entry--index h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.55rem, 3.2vw, 1.95rem); line-height: 1.12; letter-spacing: -0.01em; }
+.entry--index .entry-meta { margin-bottom: 0.7rem; }
+.entry--index .prose { font-size: 1.08rem; color: var(--muted); }
+.entry--index .prose em { color: var(--fg); }

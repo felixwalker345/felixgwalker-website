@@ -4,6 +4,7 @@ import PageHead from '../components/PageHead.astro';
 import Related from '../components/Related.astro';
 import Entry from '../components/Entry.astro';
 import Icon from '../components/Icon.astro';
+import Drawing from '../components/Drawing.astro';
 import { LINKS } from '../data/site';
 ---
 
@@ -31,53 +32,69 @@ import { LINKS } from '../data/site';
           ensemble, and the discipline of rehearsing and performing in public from a young age.
         </p>
       </div>
-      <div class="entries">
-        <Entry title="Chorister" meta="St Mary's Cathedral · Edinburgh">
-          <p>I sang as a chorister in the choir of St Mary's Cathedral in Edinburgh.</p>
-        </Entry>
-        <Entry title="St Mary's Music School" meta="Singing and cello · Edinburgh · 2014 to 2016">
-          <p>
-            I studied singing and cello at St Mary's Music School, a specialist music school in Edinburgh, before moving to James Gillespie's
-            High School.
-          </p>
-        </Entry>
-        <Entry title="Gàidhlig singing" meta="School and Mòd competitions">
-          <p>I competed as a Gàidhlig singer when I was young, at school and through the Mòd.</p>
-        </Entry>
-        <Entry title="Fèis Dhùn Èideann" meta="Edinburgh · Practice chanter">
-          <p>
-            I started on the practice chanter with Fèis Dhùn Èideann, Edinburgh's Gaelic arts festival, while I was at Gaelic-medium primary
-            school. The pipes themselves came later, as a Christmas present.
-          </p>
-        </Entry>
+      <div class="roots reveal">
+        <div class="root" id="chorister">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V11c0-4 2.6-6.6 6-8.2 3.4 1.6 6 4.2 6 8.2v10M12 3v18M6 13h12" /></svg>
+          <h3>Chorister</h3>
+          <p class="root-where">St Mary's Cathedral, Edinburgh</p>
+          <p>I sang in the cathedral choir.</p>
+        </div>
+        <div class="root" id="st-marys-music-school">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5V7M9.6 7.5c-1.7 0-2.8 1.2-2.8 2.8 0 1.1.7 1.9 1.4 2.3-1 .5-1.9 1.7-1.9 3.4 0 2.6 2.4 4.6 5.7 4.6s5.7-2 5.7-4.6c0-1.7-.9-2.9-1.9-3.4.7-.4 1.4-1.2 1.4-2.3 0-1.6-1.1-2.8-2.8-2.8zM12 20.6v2M12 7v9.6M10.2 16.6h3.6" /></svg>
+          <h3>St Mary's Music School</h3>
+          <p class="root-where">Singing and cello, 2014 to 2016</p>
+          <p>A specialist music school in Edinburgh, before I moved to James Gillespie's High School.</p>
+        </div>
+        <div class="root" id="gaidhlig-singing">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h16v11.5H9.5L4 20.5zM13.2 7.5v5.6l2.6.7" /><circle cx="11.6" cy="13.4" r="1.6" /></svg>
+          <h3>Gàidhlig singing</h3>
+          <p class="root-where">At school and the Mòd</p>
+          <p>I competed as a Gàidhlig singer when I was young.</p>
+        </div>
+        <div class="root" id="feis-dhun-eideann">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 1.5h2.8l.5 3.2h-3.8zM10.8 4.7h2.4l.9 14.6H9.9zM8.8 19.3h6.4l-.7 3.2H9.5z" /><circle cx="12" cy="8.4" r=".6" /><circle cx="12" cy="11" r=".6" /><circle cx="12" cy="13.6" r=".6" /><circle cx="12" cy="16.2" r=".6" /></svg>
+          <h3>Fèis Dhùn Èideann</h3>
+          <p class="root-where">Practice chanter</p>
+          <p>Edinburgh's Gaelic arts festival, where I started on the chanter at primary school. The pipes came later, as a Christmas present.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="block">
     <div class="wrap block-grid">
-      <div class="block-label reveal"><h2>Instruments</h2></div>
-      <div class="entries">
-        <Entry title="Highland bagpipe" meta="Professional · Royal Edinburgh Military Tattoo since 2024" status="Current" links={[{ label: 'Piping in detail', href: '/piping' }, { label: 'Ceòlmhor', href: LINKS.ceolmhor }]}>
-          <p>
-            I perform with the Tattoo's Pipes and Drums on the Castle Esplanade every August, and I play for weddings, funerals, ceremonies, and
-            civic events through Ceòlmhor, my piping service, where I also teach.
-          </p>
-        </Entry>
-        <Entry title="Piano" meta="ABRSM Grade 5">
-          <p>I play the piano, and hold ABRSM Grade 5.</p>
-        </Entry>
-      </div>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="wrap block-grid">
-      <div class="block-label reveal"><h2>Conducting</h2></div>
-      <div class="entries">
-        <Entry title="Guest orchestra director" meta="Royal Conservatoire of Scotland · Glasgow · April 2024">
-          <p>I directed a student ensemble in an academic performance at the Royal Conservatoire of Scotland.</p>
-        </Entry>
+      <div class="block-label reveal"><h2>Instruments and conducting</h2></div>
+      <div class="plates">
+        <article class="plate reveal" id="highland-bagpipe">
+          <div class="plate-art"><Drawing name="pipes" /></div>
+          <div class="plate-copy">
+            <div class="plate-top"><h3>Highland bagpipe</h3><span class="tag">Current</span></div>
+            <p class="plate-where">Professional, with the Royal Edinburgh Military Tattoo since 2024</p>
+            <p>
+              I perform with the Tattoo's Pipes and Drums on the Castle Esplanade every August, and I play for weddings, funerals, ceremonies,
+              and civic events through Ceòlmhor, my piping service, where I also teach.
+            </p>
+            <ul class="entry-links">
+              <li><a href="/piping">Piping in detail <Icon name="arrow" size={14} /></a></li>
+              <li><a href={LINKS.ceolmhor} rel="noopener">Ceòlmhor <Icon name="external" size={14} /></a></li>
+            </ul>
+          </div>
+        </article>
+        <article class="plate reveal" id="piano">
+          <div class="plate-art"><Drawing name="piano" /></div>
+          <div class="plate-copy">
+            <h3>Piano</h3>
+            <p class="plate-where">ABRSM Grade 5</p>
+          </div>
+        </article>
+        <article class="plate reveal" id="guest-orchestra-director">
+          <div class="plate-art"><Drawing name="baton" /></div>
+          <div class="plate-copy">
+            <h3>Guest orchestra director</h3>
+            <p class="plate-where">Royal Conservatoire of Scotland, Glasgow, April 2024</p>
+            <p>I directed a student ensemble in an academic performance at the Conservatoire.</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -86,20 +103,27 @@ import { LINKS } from '../data/site';
     <div class="wrap block-grid">
       <div class="block-label reveal"><h2>Composition</h2></div>
       <div class="entries">
-        <Entry title="The Stromness Air" meta="Slow air for two pipers" status="Composed">
-          <p>A two-part slow air with a counterpointed harmony for a second piper.</p>
-        </Entry>
-        <Entry title="Daniel's" meta="Set for pipes" status="In progress">
-          <p>
-            A set built around <em>The Stromness Air</em>, with the jig <em>Trip o' the Trows</em> and the reel <em>Daniel Kirkpatrick's</em>.
-          </p>
-        </Entry>
-        <Entry title="Pipe band and brass" meta="Ensemble piece" status="In progress">
-          <p>A piece that pairs a pipe band with brass, built around a 32-bar lead melody.</p>
-        </Entry>
-        <Entry title="An t-Uisge Beò" meta="Score for a Gàidhlig short film · FilmG" status="In production" links={[{ label: 'The film', href: '/gaidhlig#an-t-uisge-beo' }]}>
-          <p>I'm scoring my own short film, as well as writing, narrating, and filming it.</p>
-        </Entry>
+        <div class="programme reveal">
+          <div class="staff" aria-hidden="true"></div>
+          <ul class="works">
+            <li id="the-stromness-air">
+              <div class="work-line"><span class="work-title">The Stromness Air</span><span class="work-form">Slow air, two pipers</span></div>
+              <p class="work-note">Two parts, with a counterpointed harmony for a second piper. <span class="tag tag--done">Composed</span></p>
+            </li>
+            <li id="daniels">
+              <div class="work-line"><span class="work-title">Daniel's</span><span class="work-form">Set for pipes</span></div>
+              <p class="work-note">Built around <em>The Stromness Air</em>, with the jig <em>Trip o' the Trows</em> and the reel <em>Daniel Kirkpatrick's</em>. <span class="tag">In progress</span></p>
+            </li>
+            <li id="pipe-band-and-brass">
+              <div class="work-line"><span class="work-title work-title--plain">Untitled</span><span class="work-form">Pipe band and brass</span></div>
+              <p class="work-note">Built around a 32-bar lead melody. <span class="tag">In progress</span></p>
+            </li>
+            <li id="an-t-uisge-beo-score">
+              <div class="work-line"><span class="work-title">An t-Uisge Beò</span><span class="work-form">Film score</span></div>
+              <p class="work-note">For my own <a href="/gaidhlig#an-t-uisge-beo">Gàidhlig short film</a>, which I'm also writing, narrating, and filming. <span class="tag">In production</span></p>
+            </li>
+          </ul>
+        </div>
         <Entry title="Commissions" meta="Through Ceòlmhor" status="Open" links={[{ label: 'Compositions on Ceòlmhor', href: LINKS.ceolmhorCompositions }]}>
           <p>
             I compose to commission for weddings and other milestones, for pipe bands, and for institutions and heritage occasions. A new piece can

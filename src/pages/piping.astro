@@ -4,6 +4,7 @@ import PageHead from '../components/PageHead.astro';
 import Related from '../components/Related.astro';
 import Entry from '../components/Entry.astro';
 import Icon from '../components/Icon.astro';
+import Castle from '../components/Castle.astro';
 import { LINKS } from '../data/site';
 ---
 
@@ -41,11 +42,18 @@ import { LINKS } from '../data/site';
     </div>
   </section>
 
-  <section class="block">
+  <section class="block block--lead">
     <div class="wrap block-grid">
       <div class="block-label reveal"><h2>Performance</h2></div>
-      <div class="entries">
-        <Entry title="Royal Edinburgh Military Tattoo" meta="Pipes and Drums · Castle Esplanade · Since 2024" status="Current" links={[{ label: 'The Tattoo', href: LINKS.tattoo }]}>
+    </div>
+  </section>
+
+  <section class="esplanade" id="royal-edinburgh-military-tattoo">
+    <div class="wrap">
+      <div class="esp-copy reveal">
+        <p class="esp-where">The Pipes and Drums, on the Castle Esplanade, since 2024</p>
+        <h3>Royal Edinburgh Military Tattoo</h3>
+        <div class="prose">
           <p>
             Every August I perform nightly on the Castle Esplanade before around 9,000 people in the stands and a broadcast audience of millions.
             I was part of the Tattoo's 2026 tour to Australia and New Zealand.
@@ -55,7 +63,16 @@ import { LINKS } from '../data/site';
             each year by cast vote to the act that contributes most to the Tattoo. I was also picked for the Tattoo's official press photography, published in
             <em>The Scotsman</em>, <em>The Herald</em>, and <em>The National</em>.
           </p>
-        </Entry>
+        </div>
+        <p class="esp-links"><a href={LINKS.tattoo} rel="noopener">The Tattoo <Icon name="external" size={14} /></a></p>
+      </div>
+    </div>
+    <Castle />
+  </section>
+
+  <section class="block">
+    <div class="wrap block-grid">
+      <div class="entries">
         <Entry title="The carnyx call" meta="Calton Hill · May 2026" links={[{ label: 'The Tattoo’s article', href: LINKS.tattooCarnyx }, { label: 'The Herald', href: LINKS.heraldCarnyx }]}>
           <p>
             To launch the 2026 show, <em>A Call to Gather</em>, I sounded the carnyx, an Iron Age Celtic war horn, at dusk on Calton Hill. It was
@@ -93,19 +110,21 @@ import { LINKS } from '../data/site';
     <div class="wrap block-grid">
       <div class="block-label reveal"><h2>Teaching</h2></div>
       <div class="entries">
-        <Entry title="Tuition through Ceòlmhor" meta="Edinburgh or online · From first chanter to competition" links={[{ label: 'Lessons on Ceòlmhor', href: LINKS.ceolmhorTuition }]}>
+        <article class="lesson-plan reveal" id="tuition-through-ceolmhor">
+          <h3>Tuition through Ceòlmhor</h3>
           <p>
-            I teach in person in Edinburgh and by video call to students anywhere. The curriculum runs in four tiers, each with set standards for
-            starting and finishing:
+            I teach in person in Edinburgh and by video call to students anywhere, from first chanter to competition. The curriculum runs in four
+            tiers, each with set standards for starting and finishing.
           </p>
-          <p>
-            <strong>Foundational</strong>, on the practice chanter: hand position, the scale, reading music, and first tunes.
-            <strong>Developing</strong>: gracenotes, doublings, and a growing repertoire.
-            <strong>Proficient</strong>, on the full pipes: blowing, tuning, band tunes, and playing in public.
-            <strong>Advanced</strong>: march, strathspey, and reel, an introduction to pìobaireachd, and competition pieces.
-          </p>
-          <p>Students get written feedback after every lesson, with sheet music, recordings, and notes.</p>
-        </Entry>
+          <ol class="ladder">
+            <li style="--step: 1"><div class="rung-wrap"><span class="rung">Foundational<small>Practice chanter</small></span></div><p>Hand position, the scale, reading music, and first tunes.</p></li>
+            <li style="--step: 2"><div class="rung-wrap"><span class="rung">Developing</span></div><p>Gracenotes, doublings, and a growing repertoire.</p></li>
+            <li style="--step: 3"><div class="rung-wrap"><span class="rung">Proficient<small>Full pipes</small></span></div><p>Blowing, tuning, band tunes, and playing in public.</p></li>
+            <li style="--step: 4"><div class="rung-wrap"><span class="rung">Advanced</span></div><p>March, strathspey, and reel, an introduction to pìobaireachd, and competition pieces.</p></li>
+          </ol>
+          <p class="after">Students get written feedback after every lesson, with sheet music, recordings, and notes.</p>
+          <ul class="entry-links"><li><a href={LINKS.ceolmhorTuition} rel="noopener">Lessons on Ceòlmhor <Icon name="external" size={14} /></a></li></ul>
+        </article>
         <Entry title="Assistant tutor" meta="James Gillespie's High School pipe band · Since 2023">
           <p>I help teach the school's beginner pipers and drummers every week, for parades, concerts, and competitions.</p>
         </Entry>
@@ -117,12 +136,22 @@ import { LINKS } from '../data/site';
     <div class="wrap block-grid">
       <div class="block-label reveal"><h2>Composition</h2></div>
       <div class="entries">
-        <Entry title="The Stromness Air" meta="Slow air for two pipers" status="Composed">
-          <p>
-            A two-part slow air with a counterpointed harmony for a second piper. I'm building it into a set called <em>Daniel's</em>, with the jig
-            <em>Trip o' the Trows</em> and the reel <em>Daniel Kirkpatrick's</em>.
-          </p>
-        </Entry>
+        <article class="programme reveal" id="daniels">
+          <div class="staff" aria-hidden="true"></div>
+          <div class="programme-head">
+            <h3>Daniel's</h3>
+            <span class="tag">In progress</span>
+            <p>A set for pipes, built around a slow air.</p>
+          </div>
+          <ul class="works">
+            <li id="the-stromness-air">
+              <div class="work-line"><span class="work-title">The Stromness Air</span><span class="work-form">Slow air</span></div>
+              <p class="work-note">Two parts, with a counterpointed harmony for a second piper. <span class="tag tag--done">Composed</span></p>
+            </li>
+            <li><div class="work-line"><span class="work-title">Trip o' the Trows</span><span class="work-form">Jig</span></div></li>
+            <li><div class="work-line"><span class="work-title">Daniel Kirkpatrick's</span><span class="work-form">Reel</span></div></li>
+          </ul>
+        </article>
         <Entry title="Other work" meta="Marches, airs, lullabies, and pìobaireachd">
           <p>
             I write for solo pipes and for duos, often with Gàidhlig titles. I'm also working on a piece that pairs a pipe band with brass, built

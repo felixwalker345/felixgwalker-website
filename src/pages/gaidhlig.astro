@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHead from '../components/PageHead.astro';
 import Related from '../components/Related.astro';
 import Entry from '../components/Entry.astro';
+import Icon from '../components/Icon.astro';
 import { LINKS } from '../data/site';
 ---
 
@@ -20,13 +21,24 @@ import { LINKS } from '../data/site';
   <section class="block">
     <div class="wrap block-grid">
       <div class="block-label reveal"><h2>Sa Ghàidhlig</h2></div>
-      <div class="prose gd-block reveal" lang="gd">
-        <p>Fàilte</p>
-        <p>
-          Is mise Felix Walker. Thogadh mi ann an Dùn Èideann le Gàidhlig agus Beurla. Tha mi ag ionnsachadh bith-cheimigeachd aig Oilthigh
-          Ghlaschu, tha mi nam phìobaire proifeiseanta, agus tha mi a' sgrìobhadh. Tha a' Ghàidhlig a' ruith tro m' obair gu lèir, bhon cheòl
-          gu na h-ainmean a bheir mi air na pròiseactan agam.
-        </p>
+      <div class="bilingual reveal">
+        <div class="bi-col" lang="gd">
+          <p class="bi-lang">Gàidhlig</p>
+          <p class="bi-hello">Fàilte</p>
+          <p>
+            Is mise Felix Walker. Thogadh mi ann an Dùn Èideann le Gàidhlig agus Beurla. Tha mi ag ionnsachadh bith-cheimigeachd aig Oilthigh
+            Ghlaschu, tha mi nam phìobaire proifeiseanta, agus tha mi a' sgrìobhadh. Tha a' Ghàidhlig a' ruith tro m' obair gu lèir, bhon cheòl
+            gu na h-ainmean a bheir mi air na pròiseactan agam.
+          </p>
+        </div>
+        <div class="bi-col bi-col--en">
+          <p class="bi-lang">English</p>
+          <p class="bi-hello">Welcome</p>
+          <p>
+            I'm Felix Walker. I was brought up in Edinburgh with Gàidhlig and English. I study biochemistry at the University of Glasgow, I'm a
+            professional piper, and I write. Gàidhlig runs through all my work, from the music to the names I give my projects.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -54,15 +66,38 @@ import { LINKS } from '../data/site';
     <div class="wrap block-grid">
       <div class="block-label reveal"><h2>Film</h2></div>
       <div class="entries">
-        <Entry title="An t-Uisge Beò" meta="Gàidhlig short film · FilmG" status="In production" links={[{ label: 'FilmG', href: LINKS.filmg }]}>
-          <p>
-            <em>An t-Uisge Beò</em> means the living water. The film is built on an original poem of mine, spoken in the voice of the Gàidhlig
-            language itself, which traces the language in four movements: origin, rupture, persistence, and return.
+        <article class="film reveal" id="an-t-uisge-beo">
+          <div class="film-top">
+            <div>
+              <h3 lang="gd">An t-Uisge Beò</h3>
+              <p class="film-gloss">The living water</p>
+            </div>
+            <span class="tag">In production</span>
+          </div>
+          <p class="film-lede">
+            A Gàidhlig short film built on an original poem of mine, spoken in the voice of the Gàidhlig language itself. It traces the language
+            in four movements.
           </p>
-          <p>
+          <ol class="movements">
+            <li><span>I</span>Origin</li>
+            <li><span>II</span>Rupture</li>
+            <li><span>III</span>Persistence</li>
+            <li><span>IV</span>Return</li>
+          </ol>
+          <div class="river" aria-hidden="true">
+            <svg viewBox="0 0 800 60" preserveAspectRatio="none">
+              <path class="river-a" d="M0 30C33 14 67 14 100 30S167 46 200 30S240 18 252 22" />
+              <path class="river-b" d="M264 24C276 20 287 22 295 27M305 33C316 40 331 42 346 36" />
+              <path class="river-c" d="M360 33C400 20 440 18 470 24S490 36 500 30S560 14 600 26" />
+              <path class="river-d" d="M600 26C633 40 667 40 700 30S767 14 800 26" />
+            </svg>
+            <i style="left: 12.5%"></i><i style="left: 37.5%"></i><i style="left: 62.5%"></i><i style="left: 87.5%"></i>
+          </div>
+          <p class="film-lede">
             I'm writing, narrating, filming, and scoring it myself for FilmG, MG ALBA's Gaelic short film competition.
           </p>
-        </Entry>
+          <ul class="entry-links"><li><a href={LINKS.filmg} rel="noopener">FilmG <Icon name="external" size={14} /></a></li></ul>
+        </article>
         <Entry title="My first FilmG film" meta="FilmG workshops with BBC ALBA · November 2019" links={[{ label: "Gillespie's blog, November 2019", href: LINKS.gillespiesBlog2019 }]}>
           <p>
             In S4 I was one of seven pupils at James Gillespie's High School selected to make a short film through FilmG's workshops, with
@@ -84,22 +119,24 @@ import { LINKS } from '../data/site';
     </div>
   </section>
 
-  <section class="block">
+  <section class="block" id="gaidhlig-across-my-work">
     <div class="wrap block-grid">
       <div class="block-label reveal"><h2>Gàidhlig across my work</h2></div>
       <div class="entries">
-        <Entry title="Gàidhlig across my work" meta="Names, music, and writing">
+        <dl class="lexicon reveal">
+          <div><dt lang="gd">Ceòlmhor</dt><dd><i>melodious.</i> My piping service. <a href="/ventures#ceolmhor">Ventures</a></dd></div>
+          <div><dt lang="gd">Lorg</dt><dd><i>a trace, a track.</i> My bioinformatics toolkit. <a href="/research#lorg">Research</a></dd></div>
+          <div><dt lang="gd">Cabar</dt><dd><i>antler.</i> My model of how antlers grow. <a href="/research#cabar">Research</a></dd></div>
+          <div><dt lang="gd">Taghadh Nàdarra</dt><dd><i>natural selection.</i> My population genetics game. <a href="/research#earlier-and-smaller-projects">Research</a></dd></div>
+          <div><dt lang="gd">An t-Uisge Beò</dt><dd><i>the living water.</i> My short film. <a href="#an-t-uisge-beo">Above</a></dd></div>
+        </dl>
+        <div class="prose reveal">
           <p>
-            <strong>Ceòlmhor</strong>, my piping service, means melodious. <strong>Lorg</strong>, my bioinformatics toolkit, means a trace or track.
-            <strong>Cabar</strong>, my antler model, means antler. <strong>Taghadh Nàdarra</strong>, my population genetics game, means natural
-            selection. Many of my pipe tunes carry Gàidhlig titles, and Ceòlmhor's tuition is rooted in the Gaelic tradition from the first lesson.
+            Many of my pipe tunes carry Gàidhlig titles, and Ceòlmhor's tuition is rooted in the Gaelic tradition from the first lesson. I plan to
+            translate my Tattoo feature, <em>To Call Us Home</em>, into Gàidhlig, and my essay <em>A Breath Before the Stop</em> looks at a sound
+            Gàidhlig shares with Icelandic and Faroese.
           </p>
-          <p>
-            I plan to translate my Tattoo feature, <em>To Call Us Home</em>, into Gàidhlig, and my essay <em>A Breath Before the Stop</em> looks at a
-            sound Gàidhlig shares with Icelandic and Faroese.
-          </p>
-          <p>More on my <a href="/writing">writing</a> and my <a href="/piping">piping</a>.</p>
-        </Entry>
+        </div>
       </div>
     </div>
   </section>
