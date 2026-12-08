@@ -55,6 +55,7 @@ Contact: ${SITE.email}. CV available on request.
 - OpenCEB: framework, UV dosimetry logger, and planner for exposure burden in directed evolution (${LINKS.openceb})
 - Splice: browser-based gene circuit lab for teaching synthetic biology; snap BioBrick parts together and simulate them in an E. coli cell (${LINKS.splice})
 - Rosalind portfolio: all Rosalind bioinformatics problems in standard-library Python (${LINKS.rosalind})
+- Bioreactor (since December 2026): a home build developed in stages, from a simple first version towards designs for use in space
 - Biosecurity governance: a paper on statutory synthetic nucleic acid screening in Britain, and a paper on European governance, "Association Without Authorship"
 - AI biology consultant, Mercor
 - Certifications (2025): EMBL-EBI Introductory Bioinformatics; NIH Principles and Practice of Clinical Research; ICH-GCP E6(R2); Advarra Human Subjects Protection; Pfizer Molecule to Market; Good Laboratory Practice
