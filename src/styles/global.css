@@ -736,25 +736,27 @@ a.pill--gold:hover { background: color-mix(in srgb, var(--gold) 85%, var(--fg));
 }
 html.rail-dragging, html.rail-dragging * { user-select: none; cursor: grabbing; }
 .rail {
-  position: fixed; top: 6px; right: 2px; bottom: 6px; width: 16px; z-index: 90;
+  /* Flush with the window edge and wide enough to hit easily: throw the pointer to the far right and the bar is under it. */
+  position: fixed; top: 6px; right: 0; bottom: 6px; width: 20px; z-index: 90;
   opacity: 0; pointer-events: none; transition: opacity 0.5s var(--ease);
 }
 .rail.is-visible, .rail:hover, .rail.is-dragging { opacity: 1; pointer-events: auto; transition-duration: 0.15s; }
 .rail::before {
-  content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; transform: translateX(-50%);
+  content: ''; position: absolute; top: 0; bottom: 0; right: 9px; width: 1px;
   background: color-mix(in srgb, var(--fg) 12%, transparent); opacity: 0; transition: opacity 0.2s var(--ease);
 }
 .rail:hover::before, .rail.is-dragging::before { opacity: 1; }
-.rail-thumb {
-  position: absolute; top: 0; left: 50%; width: 6px; margin-left: -3px; border-radius: 999px; cursor: grab;
+/* The thumb's grab area spans the whole width of the rail; the visible pill is drawn inside it. */
+.rail-thumb { position: absolute; top: 0; left: 0; right: 0; cursor: grab; will-change: transform; }
+.rail-thumb::before {
+  content: ''; position: absolute; top: 0; bottom: 0; right: 6.5px; width: 6px; border-radius: 999px;
   background: color-mix(in srgb, var(--fg) 32%, transparent);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--bg) 55%, transparent);
-  transition: width 0.15s var(--ease), margin 0.15s var(--ease), background-color 0.2s var(--ease);
-  will-change: transform;
+  transition: width 0.15s var(--ease), right 0.15s var(--ease), background-color 0.2s var(--ease);
 }
-.rail:hover .rail-thumb, .rail.is-dragging .rail-thumb { width: 9px; margin-left: -4.5px; background: color-mix(in srgb, var(--gold) 88%, transparent); }
-.rail.is-dragging .rail-thumb { background: var(--gold); }
-@media (prefers-reduced-motion: reduce) { .rail, .rail-thumb { transition: none; } }
+.rail:hover .rail-thumb::before, .rail.is-dragging .rail-thumb::before { width: 9px; right: 5px; background: color-mix(in srgb, var(--gold) 88%, transparent); }
+.rail.is-dragging .rail-thumb::before { background: var(--gold); }
+@media (prefers-reduced-motion: reduce) { .rail, .rail-thumb::before { transition: none; } }
 
 /* ── CV request form ─────────────────────────────────────────── */
 .cvr {
