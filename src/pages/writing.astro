@@ -13,7 +13,7 @@ const commission = `mailto:${SITE.email}?subject=${encodeURIComponent('Writing c
 <BaseLayout
   title="Writing"
   tone="writing"
-  description="Felix Walker's writing: the books A Seam of Gold and With Profound Regret, essays on biology and language, features, and commissioned speeches and poems. Published on Biome."
+  description="Felix Walker's writing: the books A Seam of Gold and With Profound Regret, essays on biology and language, features, and articles to commission. Published on Biome."
 >
   <PageHead
     eyebrow="Writing"
@@ -21,7 +21,7 @@ const commission = `mailto:${SITE.email}?subject=${encodeURIComponent('Writing c
     lede="I write narrative history, literary nonfiction, essays on biology and language, and features. Biome is becoming the home of all of it. This page is the index."
   >
     <a class="btn btn--primary" href={LINKS.biome} rel="noopener">Read on Biome <Icon name="external" size={16} /></a>
-    <a class="btn" href="#commissions">Commission a piece</a>
+    <a class="btn" href="#commissions">Commission an article</a>
   </PageHead>
 
   <section class="shelf-wrap">
@@ -95,12 +95,10 @@ const commission = `mailto:${SITE.email}?subject=${encodeURIComponent('Writing c
     <div class="wrap block-grid">
       <div class="block-label reveal"><h2>Features and prose</h2></div>
       <div class="entries">
-        <Entry title="To Call Us Home" meta="Feature · The 2026 Royal Edinburgh Military Tattoo" status="Draft complete">
+        <Entry title="To Call Us Home" meta="Feature · The 2026 Royal Edinburgh Military Tattoo · December 2026" status="Published" links={[{ label: 'Read on Biome', href: LINKS.toCallUsHome }]}>
           <p>
-            A long feature on <em>A Call to Gather</em>, the 2026 Tattoo, written from inside the cast. It reads the show as an anatomy of its
-            parts and what each quietly means. It draws on interviews with the drum majors, a Shetland fiddler, a piper who plays a set of pipes
-            carried at the Somme, and a Pipe Major who is the third woman to have played the Lone Piper on the Castle ramparts. It will be
-            published in English and in Gàidhlig.
+            A piper's view of the first and last minutes of <em>A Call to Gather</em>, the 2026 Tattoo: the massed pipes and drums pouring over
+            the drawbridge at the start, and the lone piper on the Castle ramparts at the close. A Gàidhlig version is to follow.
           </p>
         </Entry>
         <Entry title="The Cries of St Kilda" meta="Descriptive prose" status="In progress">
@@ -180,12 +178,12 @@ const commission = `mailto:${SITE.email}?subject=${encodeURIComponent('Writing c
     <div class="wrap block-grid">
       <div class="block-label reveal"><h2>Commissions</h2></div>
       <div class="entries">
-        <Entry title="Commission a piece of writing" meta="Speeches · Poems · Tributes · Articles" status="Open" id="commission-writing" links={[{ label: 'Email about a commission', href: commission }]}>
+        <Entry title="Commission an article" meta="Articles · Features · Occasional speeches and poems" status="Open" id="commission-writing" links={[{ label: 'Email about a commission', href: commission }]}>
           <p>
-            I write to commission. That includes speeches and toasts for weddings, Burns Suppers, and other occasions; poems, in English or
-            Gàidhlig; tributes and eulogies; and articles or features on science, history, or Scottish culture.
+            I write articles and features to commission, on science, history, and Scottish culture, in English or Gàidhlig. I also take on
+            the occasional speech, toast, tribute, or poem.
           </p>
-          <p>Email me with the occasion, the length, and the date, and I'll reply with what I can do.</p>
+          <p>Email me with the subject, the length, and the deadline, and I'll reply with what I can do.</p>
         </Entry>
       </div>
     </div>

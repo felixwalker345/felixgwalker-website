@@ -36,6 +36,15 @@ export function buildGraph(siteUrl: string) {
       author: person,
     })),
     {
+      '@type': 'Article',
+      headline: 'To Call Us Home',
+      description: "A piper's view of the first and last minutes of the 2026 Royal Edinburgh Military Tattoo, A Call to Gather.",
+      datePublished: '2026-12-10',
+      url: LINKS.toCallUsHome,
+      publisher: { '@type': 'Organization', name: 'Biome', url: LINKS.biome },
+      author: person,
+    },
+    {
       '@type': 'Book',
       name: 'A Seam of Gold',
       description: "Literary nonfiction on East Fife FC's 1938 Scottish Cup win and the Levenmouth coalfield community behind it.",
@@ -91,7 +100,7 @@ export function buildGraph(siteUrl: string) {
         image: `${siteUrl}${SITE.photo}`,
         email: `mailto:${SITE.email}`,
         description: SITE.description,
-        jobTitle: ['Biologist', 'Writer', 'Highland piper'],
+        jobTitle: ['Biologist', 'Writer', 'Musician'],
         homeLocation: { '@type': 'Place', name: 'Edinburgh, Scotland' },
         knowsLanguage: [
           { '@type': 'Language', name: 'English', alternateName: 'en' },

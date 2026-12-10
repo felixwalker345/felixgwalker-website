@@ -3,7 +3,7 @@ export const SITE = {
   email: 'felixwalker345@gmail.com',
   photo: '/felix-walker.jpg',
   description:
-    'Felix Walker is a Scottish biologist, writer, and Highland piper based in Edinburgh. He studies biochemistry at the University of Glasgow, pipes with the Royal Edinburgh Military Tattoo, and is a native Gàidhlig speaker.',
+    'Felix Walker is a Scottish biologist, writer, and musician based in Edinburgh. He studies biochemistry at the University of Glasgow, pipes with the Royal Edinburgh Military Tattoo, and is a native Gàidhlig speaker.',
 };
 
 export const cvRequest = `mailto:${SITE.email}?subject=${encodeURIComponent('CV request')}`;
@@ -19,6 +19,7 @@ export const LINKS = {
   biome: 'https://thebiome.cc',
   biomeDives: 'https://thebiome.cc/dive',
   biomeBio: 'https://thebiome.cc/bio',
+  toCallUsHome: 'https://thebiome.cc/writing/to-call-us-home',
   ceolmhor: 'https://ceolmhor.scot',
   ceolmhorTuition: 'https://ceolmhor.scot/tuition.html',
   ceolmhorPerformance: 'https://ceolmhor.scot/performance.html',

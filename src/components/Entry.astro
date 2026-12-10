@@ -16,7 +16,7 @@ const id = Astro.props.id ?? slug(title);
 const metaParts = meta ? meta.split(' · ') : [];
 const isExternal = (href: string) => /^https?:/.test(href);
 // Finished work gets a neutral tag; anything still live or in progress takes the gold accent.
-const done = ['Completed', 'Complete', 'Composed'].includes(status ?? '');
+const done = ['Completed', 'Complete', 'Composed', 'Published'].includes(status ?? '');
 ---
 
 <article class={[ 'entry', variant === 'index' && 'entry--index', photo && 'entry--photo', 'reveal' ].filter(Boolean).join(' ')} id={id}>

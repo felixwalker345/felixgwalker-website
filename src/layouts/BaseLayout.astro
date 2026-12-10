@@ -18,7 +18,7 @@ interface Props {
 const { title, description = SITE.description, tone = 'default', schema, type = 'website' } = Astro.props;
 
 const siteUrl = (Astro.site?.href ?? 'https://felixgwalker.com/').replace(/\/$/, '');
-const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | Scottish biologist, writer, and Highland piper`;
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | Scottish biologist, writer, and musician`;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), siteUrl).href;
 const ogImage = `${siteUrl}/og.jpg`;
 const graph = JSON.stringify(buildGraph(siteUrl));

@@ -6,7 +6,7 @@ import { SITE } from './site';
 export const FAQ: [string, string][] = [
   [
     'Who is Felix Walker?',
-    'Felix Walker is a Scottish biologist, writer, and Highland piper based in Edinburgh. He studies biochemistry at the University of Glasgow, pipes with the Royal Edinburgh Military Tattoo, and is a native Gàidhlig speaker.',
+    'Felix Walker is a Scottish biologist, writer, and musician based in Edinburgh. He studies biochemistry at the University of Glasgow, pipes with the Royal Edinburgh Military Tattoo, and is a native Gàidhlig speaker.',
   ],
   [
     'What does Felix Walker research?',
