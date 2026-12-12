@@ -1,14 +1,16 @@
 ---
-interface Props { eyebrow?: string; title: string; lede?: string }
-const { eyebrow, title, lede } = Astro.props;
+interface Props { eyebrow?: string; title: string; lede?: string; lang?: string; titleEn?: string; ledeEn?: string }
+const { eyebrow, title, lede, lang, titleEn, ledeEn } = Astro.props;
 ---
 
 <section class="page-head">
   <div class="backdrop" aria-hidden="true"></div>
   <div class="wrap">
     {eyebrow && <p class="badge badge--plain">{eyebrow}</p>}
-    <h1>{title}</h1>
-    {lede && <p class="lede">{lede}</p>}
+    <h1 lang={lang}>{title}</h1>
+    {titleEn && <p class="head-tr" lang="en-GB">{titleEn}</p>}
+    {lede && <p class="lede" lang={lang}>{lede}</p>}
+    {ledeEn && <p class="lede lede-tr" lang="en-GB">{ledeEn}</p>}
     {Astro.slots.has('default') && <div class="actions"><slot /></div>}
   </div>
 </section>

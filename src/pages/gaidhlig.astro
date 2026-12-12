@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHead from '../components/PageHead.astro';
 import Related from '../components/Related.astro';
-import Entry from '../components/Entry.astro';
 import Icon from '../components/Icon.astro';
 import { LINKS } from '../data/site';
 ---
@@ -14,13 +13,16 @@ import { LINKS } from '../data/site';
 >
   <PageHead
     eyebrow="Gàidhlig"
-    title="A native language, and a working one."
-    lede="I grew up speaking Gàidhlig and English in Edinburgh. Every project I take on has a Gàidhlig side to it, from my music and my film to the names I give my software."
+    lang="gd"
+    title="Cànan dùthchasach, agus cànan obrach."
+    titleEn="A native language, and a working one."
+    lede="Thogadh mi ann an Dùn Èideann a' bruidhinn Gàidhlig agus Beurla. Tha taobh Gàidhlig aig a h-uile pròiseact a ghabhas mi os làimh, bhom cheòl agus bhom fhilm gu na h-ainmean a bheir mi air a' bhathar-bhog agam."
+    ledeEn="I grew up speaking Gàidhlig and English in Edinburgh. Every project I take on has a Gàidhlig side to it, from my music and my film to the names I give my software."
   />
 
   <section class="block">
     <div class="wrap block-grid">
-      <div class="block-label reveal"><h2>Sa Ghàidhlig</h2></div>
+      <div class="block-label reveal"><h2 lang="gd">Fàilte</h2><p class="label-tr">Welcome</p></div>
       <div class="bilingual reveal">
         <div class="bi-col" lang="gd">
           <p class="bi-lang">Gàidhlig</p>
@@ -31,7 +33,7 @@ import { LINKS } from '../data/site';
             gu na h-ainmean a bheir mi air na pròiseactan agam.
           </p>
         </div>
-        <div class="bi-col bi-col--en">
+        <div class="bi-col bi-col--en" lang="en-GB">
           <p class="bi-lang">English</p>
           <p class="bi-hello">Welcome</p>
           <p>
@@ -45,19 +47,41 @@ import { LINKS } from '../data/site';
 
   <section class="block">
     <div class="wrap block-grid">
-      <div class="block-label reveal"><h2>Background</h2></div>
-      <div class="prose reveal">
-        <p>
-          I went to Bun-sgoil Taobh na Pàirce, the Gaelic-medium primary school in Edinburgh, and started the practice chanter with Fèis Dhùn
-          Èideann, the city's Gaelic arts festival, at the same time. The language and the music arrived together, and they have stayed together.
-        </p>
-        <p>
-          While I was at James Gillespie's High School, I gave a reading in Gàidhlig at the General Assembly of the Church of Scotland in
-          2019, and later that year I was one of seven S4 pupils chosen to make a short film with FilmG and BBC ALBA.
-        </p>
-        <p>
-          Gàidhlig is one of the most endangered languages in Europe, and its survival depends on it being passed from one generation to the next.
-        </p>
+      <div class="block-label reveal"><h2 lang="gd">Mo chùl-raon</h2><p class="label-tr">Background</p></div>
+      <div class="bilingual reveal">
+        <div class="bi-col" lang="gd">
+          <p class="bi-lang">Gàidhlig</p>
+          <p>
+            Chaidh mi do Bhun-sgoil Taobh na Pàirce, a' bhun-sgoil tro mheadhan na Gàidhlig ann an Dùn Èideann, agus aig an aon àm thòisich mi
+            air an fheadan le Fèis Dhùn Èideann, fèis ealain Ghàidhlig a' bhaile. Thàinig an cànan agus an ceòl thugam còmhla, agus tha iad air
+            fuireach còmhla bhon uair sin.
+          </p>
+          <p>
+            Nuair a bha mi aig Àrd-sgoil Sheumais Gillespie, leugh mi earrann sa Ghàidhlig aig Àrd-sheanadh Eaglais na h-Alba ann an 2019, agus
+            nas fhaide air adhart sa bhliadhna sin, bha mi am measg seachd sgoilearan S4 a chaidh a thaghadh gus film goirid a dhèanamh le FilmG
+            agus BBC ALBA.
+          </p>
+          <p>
+            Tha a' Ghàidhlig am measg nan cànanan as motha a tha ann an cunnart san Roinn-Eòrpa, agus tha a mairsinn an urra ri bhith ga toirt
+            seachad o ghinealach gu ginealach.
+          </p>
+        </div>
+        <div class="bi-col bi-col--en" lang="en-GB">
+          <p class="bi-lang">English</p>
+          <p>
+            I went to Bun-sgoil Taobh na Pàirce, the Gaelic-medium primary school in Edinburgh, and started the practice chanter with Fèis Dhùn
+            Èideann, the city's Gaelic arts festival, at the same time. The language and the music arrived together, and they have stayed
+            together.
+          </p>
+          <p>
+            While I was at James Gillespie's High School, I gave a reading in Gàidhlig at the General Assembly of the Church of Scotland in
+            2019, and later that year I was one of seven S4 pupils chosen to make a short film with FilmG and BBC ALBA.
+          </p>
+          <p>
+            Gàidhlig is one of the most endangered languages in Europe, and its survival depends on it being passed from one generation to the
+            next.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -72,17 +96,21 @@ import { LINKS } from '../data/site';
               <h3 lang="gd">An t-Uisge Beò</h3>
               <p class="film-gloss">The living water</p>
             </div>
-            <span class="tag">In production</span>
+            <span class="tag"><span lang="gd">Ga riochdachadh</span>&nbsp;· In production</span>
           </div>
-          <p class="film-lede">
+          <p class="film-lede" lang="gd">
+            Film goirid Gàidhlig stèidhichte air dàn a sgrìobh mi fhìn, air a labhairt ann an guth na Gàidhlig fhèin. Tha e a' leantainn slighe
+            a' chànain ann an ceithir earrannan.
+          </p>
+          <p class="film-lede film-tr" lang="en-GB">
             A Gàidhlig short film built on an original poem of mine, spoken in the voice of the Gàidhlig language itself. It traces the language
             in four movements.
           </p>
           <ol class="movements">
-            <li><span>I</span>Origin</li>
-            <li><span>II</span>Rupture</li>
-            <li><span>III</span>Persistence</li>
-            <li><span>IV</span>Return</li>
+            <li><span>I</span><b lang="gd">Tùs</b><small>Origin</small></li>
+            <li><span>II</span><b lang="gd">Briseadh</b><small>Rupture</small></li>
+            <li><span>III</span><b lang="gd">Buanachd</b><small>Persistence</small></li>
+            <li><span>IV</span><b lang="gd">Tilleadh</b><small>Return</small></li>
           </ol>
           <div class="river" aria-hidden="true">
             <svg viewBox="0 0 800 60" preserveAspectRatio="none">
@@ -93,57 +121,107 @@ import { LINKS } from '../data/site';
             </svg>
             <i style="left: 12.5%"></i><i style="left: 37.5%"></i><i style="left: 62.5%"></i><i style="left: 87.5%"></i>
           </div>
-          <p class="film-lede">
+          <p class="film-lede" lang="gd">
+            Tha mi ga sgrìobhadh, ga aithris, ga fhilmeadh, agus a' sgrìobhadh a' cheòil dha mi fhìn, airson FilmG, farpais fhilmichean goirid
+            Gàidhlig MG ALBA.
+          </p>
+          <p class="film-lede film-tr" lang="en-GB">
             I'm writing, narrating, filming, and scoring it myself for FilmG, MG ALBA's Gaelic short film competition.
           </p>
           <ul class="entry-links"><li><a href={LINKS.filmg} rel="noopener">FilmG <Icon name="external" size={14} /></a></li></ul>
         </article>
-        <Entry title="My first FilmG film" meta="FilmG workshops with BBC ALBA · November 2019" links={[{ label: "Gillespie's blog, November 2019", href: LINKS.gillespiesBlog2019 }]}>
-          <p>
-            In S4 I was one of seven pupils at James Gillespie's High School selected to make a short film through FilmG's workshops, with
-            support from the competition's team. <em>An t-Uisge Beò</em> is my return to FilmG, this time as a solo filmmaker.
-          </p>
-        </Entry>
+
+        <article class="bilingual reveal" id="my-first-filmg-film">
+          <div class="bi-col" lang="gd">
+            <p class="bi-lang">Gàidhlig</p>
+            <h3>A' chiad fhilm agam le FilmG</h3>
+            <p class="bi-meta">Bùthan-obrach FilmG le BBC ALBA · An t-Samhain 2019</p>
+            <p>
+              Ann an S4, bha mi am measg seachd sgoilearan aig Àrd-sgoil Sheumais Gillespie a chaidh a thaghadh gus film goirid a dhèanamh tro
+              bhùthan-obrach FilmG, le taic bho sgioba na farpais. 'S e <em>An t-Uisge Beò</em> mo thilleadh gu FilmG, agus mi ga dhèanamh leam
+              fhìn an turas seo.
+            </p>
+            <ul class="entry-links"><li><a href={LINKS.gillespiesBlog2019} rel="noopener">Blog Gillespie's, an t-Samhain 2019 <Icon name="external" size={14} /></a></li></ul>
+          </div>
+          <div class="bi-col bi-col--en" lang="en-GB">
+            <p class="bi-lang">English</p>
+            <h3>My first FilmG film</h3>
+            <p class="bi-meta">FilmG workshops with BBC ALBA · November 2019</p>
+            <p>
+              In S4 I was one of seven pupils at James Gillespie's High School selected to make a short film through FilmG's workshops, with
+              support from the competition's team. <em>An t-Uisge Beò</em> is my return to FilmG, this time as a solo filmmaker.
+            </p>
+            <ul class="entry-links"><li><a href={LINKS.gillespiesBlog2019} rel="noopener">Gillespie's blog, November 2019 <Icon name="external" size={14} /></a></li></ul>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
   <section class="block">
     <div class="wrap block-grid">
-      <div class="block-label reveal"><h2>In public</h2></div>
+      <div class="block-label reveal"><h2 lang="gd">Gu poblach</h2><p class="label-tr">In public</p></div>
       <div class="entries">
-        <Entry title="Gaelic reading, General Assembly of the Church of Scotland" meta="Edinburgh · 2019" links={[{ label: 'Reported in The Scotsman', href: LINKS.scotsmanAssembly }]}>
-          <p>As a pupil at James Gillespie's High School, I opened a session of the 2019 General Assembly with a reading in Gàidhlig.</p>
-        </Entry>
+        <article class="bilingual reveal" id="gaelic-reading-general-assembly-of-the-church-of-scotland">
+          <div class="bi-col" lang="gd">
+            <p class="bi-lang">Gàidhlig</p>
+            <h3>Leughadh Gàidhlig, Àrd-sheanadh Eaglais na h-Alba</h3>
+            <p class="bi-meta">Dùn Èideann · 2019</p>
+            <p>
+              Nuair a bha mi nam sgoilear aig Àrd-sgoil Sheumais Gillespie, dh'fhosgail mi seisean de dh'Àrd-sheanadh 2019 le leughadh sa
+              Ghàidhlig.
+            </p>
+            <ul class="entry-links"><li><a href={LINKS.scotsmanAssembly} rel="noopener">Mar a dh'aithris The Scotsman <Icon name="external" size={14} /></a></li></ul>
+          </div>
+          <div class="bi-col bi-col--en" lang="en-GB">
+            <p class="bi-lang">English</p>
+            <h3>Gaelic reading, General Assembly of the Church of Scotland</h3>
+            <p class="bi-meta">Edinburgh · 2019</p>
+            <p>As a pupil at James Gillespie's High School, I opened a session of the 2019 General Assembly with a reading in Gàidhlig.</p>
+            <ul class="entry-links"><li><a href={LINKS.scotsmanAssembly} rel="noopener">Reported in The Scotsman <Icon name="external" size={14} /></a></li></ul>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
   <section class="block" id="gaidhlig-across-my-work">
     <div class="wrap block-grid">
-      <div class="block-label reveal"><h2>Gàidhlig across my work</h2></div>
+      <div class="block-label reveal"><h2 lang="gd">A' Ghàidhlig air feadh m' obrach</h2><p class="label-tr">Gàidhlig across my work</p></div>
       <div class="entries">
         <dl class="lexicon reveal">
-          <div><dt lang="gd">Ceòlmhor</dt><dd><i>melodious.</i> My piping service. <a href="/ventures#ceolmhor">Ventures</a></dd></div>
-          <div><dt lang="gd">Lorg</dt><dd><i>a trace, a track.</i> My bioinformatics toolkit. <a href="/research#lorg">Research</a></dd></div>
-          <div><dt lang="gd">Cabar</dt><dd><i>antler.</i> My model of how antlers grow. <a href="/research#cabar">Research</a></dd></div>
-          <div><dt lang="gd">Taghadh Nàdarra</dt><dd><i>natural selection.</i> My population genetics game. <a href="/research#earlier-and-smaller-projects">Research</a></dd></div>
-          <div><dt lang="gd">An t-Uisge Beò</dt><dd><i>the living water.</i> My short film. <a href="#an-t-uisge-beo">Above</a></dd></div>
+          <div><dt lang="gd">Ceòlmhor</dt><dd><span class="gd" lang="gd">Mo sheirbheis pìobaireachd.</span><i>melodious.</i> My piping service. <a href="/ventures#ceolmhor">Iomairtean · Ventures</a></dd></div>
+          <div><dt lang="gd">Lorg</dt><dd><span class="gd" lang="gd">Mo phasgan innealan bith-fhiosrachaidh.</span><i>a trace, a track.</i> My bioinformatics toolkit. <a href="/research#lorg">Rannsachadh · Research</a></dd></div>
+          <div><dt lang="gd">Cabar</dt><dd><span class="gd" lang="gd">Mo mhodail air mar a dh'fhàsas cabair.</span><i>antler.</i> My model of how antlers grow. <a href="/research#cabar">Rannsachadh · Research</a></dd></div>
+          <div><dt lang="gd">Taghadh Nàdarra</dt><dd><span class="gd" lang="gd">Mo gheama mu ghintinneachd àireamh-sluaigh.</span><i>natural selection.</i> My population genetics game. <a href="/research#earlier-and-smaller-projects">Rannsachadh · Research</a></dd></div>
+          <div><dt lang="gd">An t-Uisge Beò</dt><dd><span class="gd" lang="gd">Am film goirid agam.</span><i>the living water.</i> My short film. <a href="#an-t-uisge-beo">Gu h-àrd · Above</a></dd></div>
         </dl>
-        <div class="prose reveal">
-          <p>
-            Many of my pipe tunes carry Gàidhlig titles, and Ceòlmhor's tuition is rooted in the Gaelic tradition from the first lesson. I plan to
-            translate my Tattoo feature, <em>To Call Us Home</em>, into Gàidhlig, and my essay <em>A Breath Before the Stop</em> looks at a sound
-            Gàidhlig shares with Icelandic and Faroese.
-          </p>
+        <div class="bilingual reveal">
+          <div class="bi-col" lang="gd">
+            <p class="bi-lang">Gàidhlig</p>
+            <p>
+              Tha tiotalan Gàidhlig air mòran de na puirt-phìoba agam, agus tha teagasg Ceòlmhor freumhaichte ann an dualchas na Gàidhlig bhon
+              chiad leasan. Tha mi an dùil an t-alt agam air an Tattoo, <em lang="en-GB">To Call Us Home</em>, eadar-theangachadh gu Gàidhlig,
+              agus tha an aiste agam <em lang="en-GB">A Breath Before the Stop</em> a' coimhead air fuaim a tha aig a' Ghàidhlig an cumantas ri
+              Innis Tìlis agus ri Fàrothais.
+            </p>
+          </div>
+          <div class="bi-col bi-col--en" lang="en-GB">
+            <p class="bi-lang">English</p>
+            <p>
+              Many of my pipe tunes carry Gàidhlig titles, and Ceòlmhor's tuition is rooted in the Gaelic tradition from the first lesson. I plan
+              to translate my Tattoo feature, <em>To Call Us Home</em>, into Gàidhlig, and my essay <em>A Breath Before the Stop</em> looks at a
+              sound Gàidhlig shares with Icelandic and Faroese.
+            </p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <Related items={[
-    { href: '/piping', title: 'Piping', text: 'Music in the same tradition.', tone: 'piping' },
-    { href: '/writing', title: 'Writing', text: 'Essays, books, and the Tattoo feature.', tone: 'writing' },
-    { href: '/about', title: 'About', text: 'The longer, more personal version.', tone: 'research' },
+    { href: '/piping', title: 'Piping', text: 'Ceòl san aon dualchas. Music in the same tradition.', tone: 'piping' },
+    { href: '/writing', title: 'Writing', text: 'Aistean, leabhraichean, agus an t-alt air an Tattoo. Essays, books, and the Tattoo feature.', tone: 'writing' },
+    { href: '/about', title: 'About', text: "An tionndadh as fhaide, as pearsanta. The longer, more personal version.", tone: 'research' },
   ]} />
 </BaseLayout>

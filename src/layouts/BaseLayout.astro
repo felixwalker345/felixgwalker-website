@@ -13,9 +13,10 @@ interface Props {
   tone?: 'research' | 'writing' | 'piping' | 'gaidhlig' | 'ventures' | 'default';
   schema?: Record<string, unknown>;
   type?: 'website' | 'profile';
+  noindex?: boolean;
 }
 
-const { title, description = SITE.description, tone = 'default', schema, type = 'website' } = Astro.props;
+const { title, description = SITE.description, tone = 'default', schema, type = 'website', noindex = false } = Astro.props;
 
 const siteUrl = (Astro.site?.href ?? 'https://felixgwalker.com/').replace(/\/$/, '');
 const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | Scottish biologist, writer, and musician`;
@@ -33,9 +34,14 @@ const pageSchema = schema ? JSON.stringify({ '@context': 'https://schema.org', .
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={SITE.name} />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text profile for AI systems" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#f8f9fb" media="(prefers-color-scheme: light)" />

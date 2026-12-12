@@ -323,3 +323,16 @@
 .steps strong { display: block; color: var(--fg); font-size: 0.95rem; margin-bottom: 0.15rem; }
 .commission-note { color: var(--muted); font-size: 0.9rem; margin-top: 1.1rem; }
 @media (max-width: 679px) { .commission-kinds { grid-template-columns: 1fr; } .steps { grid-template-columns: 1fr 1fr; } }
+
+/* ── Gàidhlig: English translation beneath the Gàidhlig ──────── */
+.head-tr { font-family: var(--serif); font-style: italic; color: var(--muted); font-size: clamp(1.1rem, 2.2vw, 1.4rem); margin-top: 0.5rem; }
+.lede-tr { font-size: 0.98rem; margin-top: 0.6rem; }
+.block-label .label-tr { font-style: italic; }
+.bi-col h3 { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; line-height: 1.25; margin-bottom: 0.3rem; }
+.bi-col .bi-meta { font-family: var(--display); font-size: 0.85rem; color: var(--muted); margin-bottom: 0.7rem; }
+.bi-col p + p { margin-top: 0.9rem; }
+.bi-col .entry-links { margin-top: 1rem; }
+.bilingual + .bilingual { margin-top: 1.2rem; }
+.film-tr { color: var(--muted); font-size: 1rem; margin-top: 0.5rem; }
+.movements small { display: block; font-weight: 400; color: var(--muted); font-size: 0.82em; margin-top: 0.15rem; }
+.lexicon dd .gd { display: block; color: var(--fg); }
