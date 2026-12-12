@@ -10,7 +10,7 @@ export const FAQ: [string, string][] = [
   ],
   [
     'What does Felix Walker research?',
-    "Felix Walker works in genomics and computational biology. His work includes Synwave, the University of Glasgow's iGEM team, a 2026 placement at Open Targets, the Syrinx registered report on birdsong, and the open-source tools Lorg, Ariadne, and Latch.",
+    "Felix Walker works in genomics and computational biology. His work includes Synwave, the University of Glasgow's iGEM team, a 2026 placement at Open Targets, an independent analysis of somatic and germline genetic evidence in oncology drug success, the Syrinx registered report on birdsong, and the open-source tools Lorg, Ariadne, and Latch.",
   ],
   [
     'Where has Felix Walker performed as a piper?',

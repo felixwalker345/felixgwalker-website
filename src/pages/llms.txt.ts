@@ -58,6 +58,7 @@ ${FAQ.map(([q, a]) => `Q: ${q}\nA: ${a}`).join('\n\n')}
 - Lorg: 101 open-source computational biology tools for conservation genomics, ancient DNA, CRISPR design, and de-extinction (${LINKS.lorg})
 - Ariadne: species-agnostic variant prioritisation for de-extinction genome editing; thylacine and Tasmanian devil case (${LINKS.ariadne})
 - Latch: molecular dynamics platform for transient allosteric pockets in the human FTO protein (${LINKS.latch})
+- Somatic and germline evidence (since December 2026): independent analysis asking whether somatic and germline genetic evidence are redundant or additive predictors of oncology drug success, built on Open Targets data; preliminary, confound controls pending (${LINKS.somaticGermline})
 - OpenCEB: framework, UV dosimetry logger, and planner for exposure burden in directed evolution (${LINKS.openceb})
 - Splice: browser-based gene circuit lab for teaching synthetic biology; snap BioBrick parts together and simulate them in an E. coli cell (${LINKS.splice})
 - Rosalind portfolio: all Rosalind bioinformatics problems in standard-library Python (${LINKS.rosalind})

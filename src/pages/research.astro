@@ -10,7 +10,7 @@ import { LINKS } from '../data/site';
 <BaseLayout
   title="Research"
   tone="research"
-  description="Felix Walker's research in biochemistry, genomics, and computational biology: Synwave (iGEM), the Open Targets placement, Syrinx, Lorg, Ariadne, Latch, OpenCEB, Splice, and biosecurity policy."
+  description="Felix Walker's research in biochemistry, genomics, and computational biology: Synwave (iGEM), the Open Targets placement, somatic and germline evidence in oncology, Syrinx, Lorg, Ariadne, Latch, OpenCEB, Splice, and biosecurity policy."
 >
   <PageHead
     eyebrow="Research"
@@ -23,6 +23,7 @@ import { LINKS } from '../data/site';
       <Glance items={[
         { href: '#synwave', title: 'Synwave', line: "iGEM: a gut sensor for early Alzheimer's", status: 'Active', glyph: 'wave' },
         { href: '#open-targets', title: 'Open Targets', line: 'Genetics placement at EMBL-EBI and Sanger', status: 'Completed', glyph: 'target' },
+        { href: '#somatic-and-germline-evidence', title: 'Somatic and germline', line: 'Which evidence predicts approval', status: 'Preliminary', glyph: 'scales' },
         { href: '#syrinx', title: 'Syrinx', line: 'Birdsong as sequence data', status: 'Submitted', glyph: 'song' },
         { href: '#lorg', title: 'Lorg', line: '101 tools for degraded genomic data', status: 'Open source', glyph: 'track' },
         { href: '#ariadne', title: 'Ariadne', line: 'Ranking variants for de-extinction', status: 'In development', glyph: 'thread' },
@@ -104,6 +105,50 @@ import { LINKS } from '../data/site';
             evidence, and a comparison of the cell types that cause a disease with those that show its damage. The work used the Platform's
             GraphQL API and the sources behind it, among them IntOGen, the Cancer Gene Census, the GWAS Catalog, and ClinVar, along with
             locus-to-gene scores and colocalisation.
+          </p>
+        </Entry>
+        <Entry
+          title="Somatic and germline evidence"
+          meta="Independent analysis · Open Targets data · Since December 2026"
+          status="Preliminary"
+          links={[{ label: 'Code on GitHub', href: LINKS.somaticGermline }]}
+        >
+          <p>
+            The Open Targets Platform rests on a finding that has shaped how the industry picks drug targets: targets with human genetic
+            evidence behind them succeed in the clinic more often than targets without. The work that established this restricted itself to
+            germline evidence, the variation people inherit. Oncology mostly runs on somatic evidence instead, the mutations a tumour
+            acquires over a lifetime, and so was never compared on the same footing.
+          </p>
+          <p>
+            That leaves a question nobody has answered directly. Are the two kinds of evidence telling us the same thing about a target, or
+            different things? If they are redundant, a platform can reasonably pool them into one genetic-evidence score, which is what Open
+            Targets does. If they are additive, pooling them throws information away.
+          </p>
+          <p>
+            Cancer indications come from the Open Targets ontology, keeping those with enough drug records to estimate from. For each one,
+            target associations are pulled apart by the datasource that produced them, so that every target-indication pair can be labelled
+            by the kind of genetic evidence behind it: somatic, germline, or both. Clinical outcome comes from the drugs recorded against
+            each indication, joined to their curated mechanism targets, which gives the furthest clinical stage any drug against that target
+            reached for that disease. The measure is relative success: among pairs that reached the clinic at all, what share reached
+            approval. That matters, because it separates whether a target worked from whether anyone tried it, and the two are easily
+            confused.
+          </p>
+          <p>
+            Three things make the analysis harder than it first looks. Approvals attach to whichever disease term a trial or label happened
+            to use, so an indication set built from the obvious root term silently omits whole branches of oncology. Most of the germline
+            evidence comes from ClinVar, where the great majority of records carry almost no evidential weight, so where the cutoff falls
+            changes which class looks stronger. And fewer than half of cancer drugs have a curated mechanism target at all, so the analysis
+            describes targeted therapy rather than oncology as a whole.
+          </p>
+          <p>
+            The results are held back until the confound controls are run. The one most likely to explain any effect is research attention: a
+            target that has been studied heavily accumulates both kinds of evidence and also attracts more drug programmes, which would
+            produce the pattern without the evidence itself being informative. Controlling for publication count and target age, and
+            validating against approvals that postdate the evidence, is what would turn this from an association into a claim.
+          </p>
+          <p>
+            The question grew out of my Open Targets placement, but the analysis is independent of it and was built in December 2026. The
+            method, the code, and the tagged dataset are public.
           </p>
         </Entry>
       </div>

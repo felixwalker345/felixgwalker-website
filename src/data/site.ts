@@ -34,6 +34,7 @@ export const LINKS = {
   ariadne: 'https://github.com/felixwalker345/ariadne',
   latch: 'https://github.com/felixwalker345/latch',
   openceb: 'https://github.com/felixwalker345/openCEB',
+  somaticGermline: 'https://github.com/felixwalker345/somatic-germline-oncology',
   rosalind: 'https://github.com/felixwalker345/rosalind-portfolio',
   splice: 'https://github.com/felixwalker345/splice',
   openTargets: 'https://www.opentargets.org',
