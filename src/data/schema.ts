@@ -21,7 +21,7 @@ export function buildGraph(siteUrl: string) {
     },
     ...[
       ['Syrinx', 'An acoustic phylogenetics pipeline that treats birdsong as sequence data.', LINKS.syrinx],
-      ['Lorg', 'A collection of 101 computational biology tools for conservation genomics, ancient DNA, CRISPR design, and de-extinction research.', LINKS.lorg],
+      ['Lorg', 'An installable Python toolkit of 33 tested tools for conservation genomics, ancient DNA, CRISPR design, and variant interpretation.', LINKS.lorg],
       ['Ariadne', 'A species-agnostic variant prioritisation framework for genome editing in de-extinction programmes.', LINKS.ariadne],
       ['Latch', 'A molecular dynamics platform for finding transient allosteric pockets in the human FTO protein.', LINKS.latch],
       ['Somatic and germline evidence', 'An analysis of whether somatic and germline genetic evidence are redundant or additive predictors of oncology drug success, built on Open Targets data.', LINKS.somaticGermline],

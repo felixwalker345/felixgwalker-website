@@ -55,7 +55,7 @@ ${FAQ.map(([q, a]) => `Q: ${q}\nA: ${a}`).join('\n\n')}
 - Synwave, University of Glasgow iGEM team (since November 2026): researcher and wet-lab biologist on a non-invasive bacterial sensor for early Alzheimer's biomarkers in the gut, via the gut-brain axis
 - Open Targets (EMBL-EBI and Wellcome Sanger Institute), remote research placement, July 2026: overlap of somatic and germline evidence for cancer genes
 - Syrinx: single-author Stage 1 Registered Report, "Symbolic Sequence Analysis of Birdsong: A Methodological Framework for Phylloscopus and the UK Willow Warbler", preregistered on OSF (${LINKS.syrinxOsf}); code at ${LINKS.syrinx}
-- Lorg: 101 open-source computational biology tools for conservation genomics, ancient DNA, CRISPR design, and de-extinction (${LINKS.lorg})
+- Lorg: an open-source Python toolkit of 33 tested tools for conservation genomics, ancient DNA, CRISPR design, and variant interpretation, one command-line interface and an importable library (${LINKS.lorg})
 - Ariadne: species-agnostic variant prioritisation for de-extinction genome editing; thylacine and Tasmanian devil case (${LINKS.ariadne})
 - Latch: molecular dynamics platform for transient allosteric pockets in the human FTO protein (${LINKS.latch})
 - Somatic and germline evidence (since December 2026): independent analysis asking whether somatic and germline genetic evidence are redundant or additive predictors of oncology drug success, built on Open Targets data; preliminary, confound controls pending (${LINKS.somaticGermline})
