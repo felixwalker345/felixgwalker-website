@@ -20,7 +20,7 @@ export function buildGraph(siteUrl: string) {
       author: person,
     },
     ...[
-      ['Syrinx', 'An acoustic phylogenetics pipeline that treats birdsong as sequence data.', LINKS.syrinx],
+      ['Syrinx', 'A planned acoustic phylogenetics pipeline that treats birdsong as sequence data, now being rebuilt from the ground up as Syrinx 2.', LINKS.syrinx],
       ['Lorg', 'An installable Python toolkit of 33 tested tools for conservation genomics, ancient DNA, CRISPR design, and variant interpretation.', LINKS.lorg],
       ['Ariadne', 'A species-agnostic variant prioritisation framework for genome editing in de-extinction programmes.', LINKS.ariadne],
       ['Latch', 'A molecular dynamics platform for finding transient allosteric pockets in the human FTO protein.', LINKS.latch],
@@ -136,7 +136,15 @@ export function buildGraph(siteUrl: string) {
           'Biochemistry', 'Genomics', 'Bioinformatics', 'Computational biology', 'Ancient DNA',
           'De-extinction', 'CRISPR', 'Biosecurity', 'Great Highland Bagpipe', 'Piano', 'Conducting', 'Music composition', 'Choral singing', 'Gaelic song', 'Scottish Gaelic', 'Scottish history', 'Chess',
         ],
-        sameAs: [LINKS.linkedin, LINKS.github],
+        sameAs: [
+          LINKS.linkedin,
+          LINKS.github,
+          LINKS.biome,
+          LINKS.ceolmhor,
+          `${LINKS.ceolmhor}/about.html`,
+          LINKS.benchwork,
+          LINKS.syrinxOsf,
+        ],
       },
       {
         '@type': 'WebSite',
@@ -152,7 +160,7 @@ export function buildGraph(siteUrl: string) {
         '@id': id('ceolmhor'),
         name: 'Ceòlmhor',
         url: LINKS.ceolmhor,
-        description: 'Highland bagpipe performance, tuition, and compositions, based in Edinburgh.',
+        description: 'Highland bagpipe performance and compositions, based in Edinburgh.',
         founder: person,
       },
       {

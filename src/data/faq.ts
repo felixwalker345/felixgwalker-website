@@ -22,7 +22,7 @@ export const FAQ: [string, string][] = [
   ],
   [
     'What is Ceòlmhor?',
-    "Ceòlmhor is Felix Walker's piping service, founded in Edinburgh in 2023. It offers piping for weddings, funerals, Burns Suppers, and ceremonies, lessons in Edinburgh or online, and commissioned pipe music, at ceolmhor.scot.",
+    "Ceòlmhor is Felix Walker's piping service, founded in Edinburgh in 2023. It offers piping for weddings, funerals, Burns Suppers, and ceremonies, and commissioned pipe music, at ceolmhor.scot.",
   ],
   [
     'Does Felix Walker speak Gaelic?',
@@ -30,6 +30,6 @@ export const FAQ: [string, string][] = [
   ],
   [
     'How can I contact Felix Walker?',
-    `Email ${SITE.email}. To book Felix Walker as a piper or for lessons, use ceolmhor.scot. His CV is available on request.`,
+    `Email ${SITE.email}. To book Felix Walker as a piper or commission a tune, use ceolmhor.scot. His CV is available on request.`,
   ],
 ];

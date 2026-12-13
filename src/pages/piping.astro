@@ -23,15 +23,15 @@ const years = [...new Set(TUNES.map((t) => t.year))];
 <BaseLayout
   title="Piping"
   tone="piping"
-  description="Felix Walker is a professional Highland piper: Royal Edinburgh Military Tattoo since 2024, Lone Piper at the Scottish National War Memorial, Tartan Day parades, tuition, and compositions through Ceòlmhor."
+  description="Felix Walker is a professional Highland piper: Royal Edinburgh Military Tattoo since 2024, Lone Piper at the Scottish National War Memorial, Tartan Day parades, and compositions through Ceòlmhor."
 >
   <PageHead
     eyebrow="Piping"
-    title="Performance, tuition, and new tunes."
-    lede="I'm a professional Highland piper. The Tattoo is the biggest stage I play on, and Ceòlmhor, my piping service, is where you can book me, learn with me, or commission a tune."
+    title="Performance and new tunes."
+    lede="I'm a professional Highland piper. The Tattoo is the biggest stage I play on, and Ceòlmhor, my piping service, is where you can book me or commission a tune."
   >
     <a class="btn btn--primary" href={LINKS.ceolmhor} rel="noopener">Book through Ceòlmhor <Icon name="external" size={16} /></a>
-    <a class="btn" href="#teaching">Lessons and compositions</a>
+    <a class="btn" href="#commissions">Compositions and commissions</a>
   </PageHead>
 
   <section class="mosaic-wrap" aria-label="Photographs">
@@ -157,26 +157,6 @@ const years = [...new Set(TUNES.map((t) => t.year))];
     <div class="wrap block-grid">
       <div class="block-label reveal"><h2>Teaching</h2></div>
       <div class="entries">
-        <article class="lesson-plan reveal" id="tuition-through-ceolmhor">
-          <h3>Tuition through Ceòlmhor</h3>
-          <p>
-            I teach in person in Edinburgh and by video call to students anywhere, from first chanter to competition. The curriculum runs in four
-            tiers, each with set standards for starting and finishing.
-          </p>
-          <ol class="ladder">
-            <li style="--step: 1"><div class="rung-wrap"><span class="rung">Foundational<small>Practice chanter</small></span></div><p>Hand position, the scale, reading music, and first tunes.</p><p class="exit"><span>To move on</span>The scale played cleanly, and five tunes from sheet music.</p></li>
-            <li style="--step: 2"><div class="rung-wrap"><span class="rung">Developing<small>Practice chanter</small></span></div><p>Gracenotes, doublings, a growing repertoire, and a first look at competition pieces.</p><p class="exit"><span>To move on</span>Every gracenote consistent, and fifteen tunes or more.</p></li>
-            <li style="--step: 3"><div class="rung-wrap"><span class="rung">Proficient<small>Full pipes</small></span></div><p>The move to the full pipes: blowing, tuning, band tunes, and playing in public.</p><p class="exit"><span>To move on</span>Steady pressure, and playing in public without help.</p></li>
-            <li style="--step: 4"><div class="rung-wrap"><span class="rung">Advanced<small>Full pipes</small></span></div><p>March, strathspey, and reel, an introduction to pìobaireachd, and competition pieces, taught as masterclasses.</p><p class="exit"><span>The goal</span>Competing independently.</p></li>
-          </ol>
-          <ul class="included">
-            <li><strong>Before the first lesson</strong>A welcome pack on the curriculum, the tiers, and what to expect.</li>
-            <li><strong>After every lesson</strong>Written feedback: what we covered, what to practise, and notes on technique.</li>
-            <li><strong>Throughout</strong>Sheet music, reference recordings, and lesson notes.</li>
-          </ul>
-          <p class="after">The first lesson is free. I teach adults and children, in person in Edinburgh or by video call anywhere, at all four tiers.</p>
-          <ul class="entry-links"><li><a href={LINKS.ceolmhorTuition} rel="noopener">Lessons on Ceòlmhor <Icon name="external" size={14} /></a></li></ul>
-        </article>
         <Entry title="Assistant tutor" meta="James Gillespie's High School pipe band · Since 2023">
           <p>I help teach the school's beginner pipers and drummers every week, for parades, concerts, and competitions.</p>
         </Entry>

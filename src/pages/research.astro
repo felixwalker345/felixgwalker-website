@@ -24,7 +24,7 @@ import { LINKS } from '../data/site';
     items={[
       { href: '#syrinx', title: 'Syrinx', text: 'A preregistered report that reads birdsong as sequence data.', tone: 'research' },
       { href: '#open-targets', title: 'Open Targets', text: 'My genetics placement at EMBL-EBI and Sanger, and the oncology analysis that grew out of it.', tone: 'research' },
-      { href: '#lorg', title: 'Lorg', text: '101 open-source tools for degraded genomic data, on PyPI.', tone: 'research' },
+      { href: '#lorg', title: 'Lorg', text: '33 tested tools for degraded genomic data, in one Python package.', tone: 'research' },
       { href: '#calder-island', title: 'Calder Island', text: 'An evolution game for schools that you can play in your browser.', tone: 'research' },
     ]}
   />
@@ -35,7 +35,7 @@ import { LINKS } from '../data/site';
         { href: '#synwave', title: 'Synwave', line: "iGEM: a gut sensor for early Alzheimer's", status: 'Active', glyph: 'wave' },
         { href: '#open-targets', title: 'Open Targets', line: 'Genetics placement at EMBL-EBI and Sanger', status: 'Completed', glyph: 'target' },
         { href: '#somatic-and-germline-evidence', title: 'Somatic and germline', line: 'Which evidence predicts approval', status: 'Preliminary', glyph: 'scales' },
-        { href: '#syrinx', title: 'Syrinx', line: 'Birdsong as sequence data', status: 'Submitted', glyph: 'song' },
+        { href: '#syrinx', title: 'Syrinx', line: 'Birdsong as sequence data', status: 'Preregistered', glyph: 'song' },
         { href: '#lorg', title: 'Lorg', line: '33 tools for degraded genomic data', status: 'Open source', glyph: 'track' },
         { href: '#ariadne', title: 'Ariadne', line: 'Ranking variants for de-extinction', status: 'In development', glyph: 'thread' },
         { href: '#latch', title: 'Latch', line: 'Hidden pockets in the FTO enzyme', status: 'Prototype', glyph: 'pocket' },
@@ -174,7 +174,7 @@ import { LINKS } from '../data/site';
         <Entry
           title="Syrinx"
           meta="Single-author Stage 1 Registered Report · Preregistered on OSF · 2026"
-          status="Submitted"
+          status="Preregistered"
           links={[
             { label: 'Code on GitHub', href: LINKS.syrinx },
             { label: 'OSF preregistration', href: LINKS.syrinxOsf },
@@ -189,10 +189,10 @@ import { LINKS } from '../data/site';
             distance matrices.
           </p>
           <p>
-            The pipeline runs in nine stages. It segments recordings into syllables with BirdNET, extracts a 36-dimensional acoustic
-            profile for each, clusters them into a discrete vocabulary with HDBSCAN, aligns each species' syllable strings, and compares the
-            resulting acoustic tree with the molecular phylogenies of Alström (2018) and Tietze (2015). Segmentation was validated against
-            16,052 expert annotations across two reference corpora.
+            The preregistration specifies a pipeline in nine stages. It would segment recordings into syllables with BirdNET, extract a
+            36-dimensional acoustic profile for each, cluster them into a discrete vocabulary with HDBSCAN, align each species' syllable
+            strings, and compare the resulting acoustic tree with the molecular phylogenies of Alström (2018) and Tietze (2015). The methodology
+            is designed, but the pipeline has not yet been run on real Xeno-canto recordings.
           </p>
           <p>
             Three preregistered hypotheses are tested at three scales: across roughly eighty species of leaf warbler,
@@ -201,8 +201,9 @@ import { LINKS } from '../data/site';
             where dialect structure is tested against geographic isolation, extending the chaffinch work of Lachlan and Slater (2003).
           </p>
           <p>
-            The project began with Lucio Arese's artwork <em>Seeing Birdsong</em>. It is written in Python 3.11 with an R backend, runs on
-            public recordings, and is open source. The name comes from the syrinx, the vocal organ of songbirds.
+            The project began with Lucio Arese's artwork <em>Seeing Birdsong</em>. The pipeline is planned in Python 3.11 with an R backend, to run on
+            public recordings, and the code repository is public. The name comes from the syrinx, the vocal organ of songbirds. I am now
+            rebuilding the whole project from the ground up as Syrinx 2: the science, the code, and the write-up.
           </p>
         </Entry>
       </div>

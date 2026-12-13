@@ -30,7 +30,6 @@ export const LINKS = {
   biomeBio: 'https://thebiome.cc/bio',
   toCallUsHome: 'https://thebiome.cc/writing/to-call-us-home',
   ceolmhor: 'https://ceolmhor.scot',
-  ceolmhorTuition: 'https://ceolmhor.scot/tuition.html',
   ceolmhorPerformance: 'https://ceolmhor.scot/performance.html',
   ceolmhorCompositions: 'https://ceolmhor.scot/compositions.html',
   ceolmhorEnquire: 'https://ceolmhor.scot/contact.html',

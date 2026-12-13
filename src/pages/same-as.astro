@@ -42,7 +42,15 @@ const schema = {
     '@id': `${siteUrl}/#person`,
     '@type': 'Person',
     name: SITE.name,
-    sameAs: [LINKS.linkedin, LINKS.github],
+    sameAs: [
+      LINKS.linkedin,
+      LINKS.github,
+      LINKS.biome,
+      LINKS.ceolmhor,
+      `${LINKS.ceolmhor}/about.html`,
+      LINKS.benchwork,
+      LINKS.syrinxOsf,
+    ],
     subjectOf: [LINKS.syrinxOsf, `${LINKS.ceolmhor}/about.html`, LINKS.scotsmanAssembly, LINKS.gillespiesBlog2019],
   },
 };
@@ -76,7 +84,7 @@ const schema = {
       <div class="block-label"><h2>Sites I run</h2></div>
       <ul class="timeline">
         {sites.map(([n, href, note]) => (
-          <li><span class="when">{n}</span><div class="what"><strong><a href={href} rel="noopener">{href.replace(/^https?:\/\//, '')}</a></strong><p>{note}</p></div></li>
+          <li><span class="when">{n}</span><div class="what"><strong><a href={href} rel="me noopener">{href.replace(/^https?:\/\//, '')}</a></strong><p>{note}</p></div></li>
         ))}
       </ul>
     </div>

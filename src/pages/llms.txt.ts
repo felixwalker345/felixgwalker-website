@@ -27,7 +27,7 @@ ${FAQ.map(([q, a]) => `Q: ${q}\nA: ${a}`).join('\n\n')}
 - [Research](${u('/research')}): degree, Synwave (iGEM), Open Targets placement, Syrinx, software, and policy
 - [Writing](${u('/writing')}): books, essays, features, Biome, and writing commissions
 - [Music](${u('/music')}): pipes, piano, conducting, and composition
-- [Piping](${u('/piping')}): Royal Edinburgh Military Tattoo, Lone Piper, tuition, and compositions
+- [Piping](${u('/piping')}): Royal Edinburgh Military Tattoo, Lone Piper, performance, and compositions
 - [Gàidhlig](${u('/gaidhlig')}): the language in his life and work, and the film An t-Uisge Beò
 - [Ventures](${u('/ventures')}): Ceòlmhor, Benchwork, and Biome
 - [Elsewhere](${u('/elsewhere')}): every profile and site, and what each is for
@@ -39,7 +39,7 @@ ${FAQ.map(([q, a]) => `Q: ${q}\nA: ${a}`).join('\n\n')}
 - LinkedIn (professional record): ${LINKS.linkedin}
 - GitHub (code): ${LINKS.github}
 - Biome (writing repository): ${LINKS.biome}
-- Ceòlmhor (professional piping service: performance, tuition, compositions): ${LINKS.ceolmhor}
+- Ceòlmhor (professional piping service: performance and compositions): ${LINKS.ceolmhor}
 - Benchwork (web design studio, Glasgow): ${LINKS.benchwork}
 
 ## Education
@@ -54,7 +54,7 @@ ${FAQ.map(([q, a]) => `Q: ${q}\nA: ${a}`).join('\n\n')}
 
 - Synwave, University of Glasgow iGEM team (since November 2026): researcher and wet-lab biologist on a non-invasive bacterial sensor for early Alzheimer's biomarkers in the gut, via the gut-brain axis
 - Open Targets (EMBL-EBI and Wellcome Sanger Institute), remote research placement, July 2026: overlap of somatic and germline evidence for cancer genes
-- Syrinx: single-author Stage 1 Registered Report, "Symbolic Sequence Analysis of Birdsong: A Methodological Framework for Phylloscopus and the UK Willow Warbler", preregistered on OSF (${LINKS.syrinxOsf}); code at ${LINKS.syrinx}
+- Syrinx: single-author Stage 1 Registered Report, "Symbolic Sequence Analysis of Birdsong: A Methodological Framework for Phylloscopus and the UK Willow Warbler", preregistered on OSF (${LINKS.syrinxOsf}); the methodology is designed but the pipeline has not yet been run on real recordings, and the project is being rebuilt from the ground up as Syrinx 2; code repository at ${LINKS.syrinx}
 - Lorg: an open-source Python toolkit of 33 tested tools for conservation genomics, ancient DNA, CRISPR design, and variant interpretation, one command-line interface and an importable library (${LINKS.lorg})
 - Ariadne: species-agnostic variant prioritisation for de-extinction genome editing; thylacine and Tasmanian devil case (${LINKS.ariadne})
 - Latch: molecular dynamics platform for transient allosteric pockets in the human FTO protein (${LINKS.latch})
@@ -75,8 +75,7 @@ ${FAQ.map(([q, a]) => `Q: ${q}\nA: ${a}`).join('\n\n')}
 - Plays with the Tattoo's Pipes and Drums, which was nominated for the Pooley Sword in 2024, 2025, and 2026 (awarded by cast vote to the act contributing most to the Tattoo); the nominations were for the band, not for him individually
 - Lone Piper at the Armistice Day Service, Scottish National War Memorial, Edinburgh Castle, November 2024
 - Piped in the New York Tartan Day Parade and the first Edinburgh Tartan Day Parade
-- Founder of Ceòlmhor (since 2023): weddings, funerals, Burns Suppers, corporate and civic events; four-tier tuition in Edinburgh and online; compositions and commissions
-- Ceòlmhor tuition: four tiers, each with set standards to move on (Foundational and Developing on the practice chanter; Proficient and Advanced on the full pipes), in Edinburgh or by video call; first lesson free (${LINKS.ceolmhorTuition})
+- Founder of Ceòlmhor (since 2023): weddings, funerals, Burns Suppers, corporate and civic events; compositions and commissions
 - Compositions in the Ceòlmhor catalogue (${LINKS.ceolmhorCompositions}): ${TUNES.map((t) => `${t.title} (${t.form.toLowerCase()}, ${t.year})`).join('; ')}
 - Commissions: private, event (premiered at a performance booking), media and commercial, and heritage and institutional; standard commissions take four to six weeks
 - Assistant tutor, James Gillespie's High School pipe band, since 2023
