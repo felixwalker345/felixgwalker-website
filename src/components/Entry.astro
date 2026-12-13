@@ -9,8 +9,9 @@ interface Props {
   id?: string;
   variant?: 'card' | 'index';
   photo?: { name: string; alt: string; w: number; h: number; caption?: string; position?: string };
+  shot?: { name: string; alt: string; w: number; h: number; href: string };
 }
-const { title, meta, status, links = [], variant = 'card', photo } = Astro.props;
+const { title, meta, status, links = [], variant = 'card', photo, shot } = Astro.props;
 const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const id = Astro.props.id ?? slug(title);
 const metaParts = meta ? meta.split(' · ') : [];
@@ -32,6 +33,12 @@ const done = ['Completed', 'Complete', 'Composed', 'Published'].includes(status 
     {status && <span class={done ? 'tag tag--done' : 'tag'}>{status}</span>}
   </div>
   {metaParts.length > 0 && <p class="entry-meta">{metaParts.map((m) => <span>{m}</span>)}</p>}
+  {shot && (
+    <a class="entry-shot" href={shot.href} rel="noopener" aria-label={`Play ${title}`}>
+      <Photo name={shot.name} alt={shot.alt} w={shot.w} h={shot.h} sizes="(min-width: 900px) 40rem, 92vw" />
+      <span class="entry-shot-play">Play in your browser<Icon name="external" size={14} /></span>
+    </a>
+  )}
   <div class="prose entry-body"><slot /></div>
   {links.length > 0 && (
     <ul class="entry-links">

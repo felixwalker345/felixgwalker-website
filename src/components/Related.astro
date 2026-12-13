@@ -1,12 +1,13 @@
 ---
 import Icon from './Icon.astro';
-interface Props { items: { href: string; title: string; text: string; tone?: string }[] }
-const { items } = Astro.props;
+interface Props { items: { href: string; title: string; text: string; tone?: string }[]; heading?: string; lede?: string }
+const { items, heading = 'Keep reading', lede } = Astro.props;
 ---
 
 <section class="related">
   <div class="wrap">
-    <h2>Keep reading</h2>
+    <h2>{heading}</h2>
+    {lede && <p class="related-lede">{lede}</p>}
     <div class="link-cards">
       {items.map((c) => (
         <a class={`link-card reveal tone-${c.tone ?? 'default'}`} href={c.href}>

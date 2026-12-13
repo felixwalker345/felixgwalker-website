@@ -18,6 +18,17 @@ import { LINKS } from '../data/site';
     lede="My research sits where molecular biology meets computation. This page covers my degree, my iGEM team, my placement, a registered report, the software I've written, and my policy work. The code is on GitHub."
   />
 
+  <Related
+    heading="Start here"
+    lede="If you only look at four things on this page, make it these."
+    items={[
+      { href: '#syrinx', title: 'Syrinx', text: 'A preregistered report that reads birdsong as sequence data.', tone: 'research' },
+      { href: '#open-targets', title: 'Open Targets', text: 'My genetics placement at EMBL-EBI and Sanger, and the oncology analysis that grew out of it.', tone: 'research' },
+      { href: '#lorg', title: 'Lorg', text: '101 open-source tools for degraded genomic data, on PyPI.', tone: 'research' },
+      { href: '#calder-island', title: 'Calder Island', text: 'An evolution game for schools that you can play in your browser.', tone: 'research' },
+    ]}
+  />
+
   <section class="shelf-wrap">
     <div class="wrap">
       <Glance items={[
@@ -249,7 +260,7 @@ import { LINKS } from '../data/site';
             costs under £50 to build, and a web planner that ranks methods by exposure and drafts a risk assessment before an experiment starts.
           </p>
         </Entry>
-        <Entry title="Splice" meta="Synthetic biology teaching tool · JavaScript, in the browser" status="In development" links={[{ label: 'Code on GitHub', href: LINKS.splice }]}>
+        <Entry title="Splice" meta="Synthetic biology teaching tool · JavaScript, in the browser" status="In development" links={[{ label: 'Play it', href: LINKS.splicePlay }, { label: 'Code on GitHub', href: LINKS.splice }]} shot={{ name: 'game-splice', alt: 'The Splice title screen: a pixel-art teaching lab with a bench, tanks, and a start button', w: 1120, h: 700, href: LINKS.splicePlay }}>
           <p>
             Splice is a gene circuit lab that runs in the browser, built to work like Scratch for biologists. You snap genetic parts
             together as blocks (promoters, ribosome binding sites, genes, and terminators), run the circuit, and watch a cutaway of an
@@ -264,7 +275,7 @@ import { LINKS } from '../data/site';
             measurements; that pass comes next.
           </p>
         </Entry>
-        <Entry title="Calder Island" meta="Evolution game for schools · TypeScript and React, in the browser" status="Playable" links={[{ label: 'Play it', href: LINKS.calderIslandPlay }, { label: 'Code on GitHub', href: LINKS.calderIsland }]}>
+        <Entry title="Calder Island" meta="Evolution game for schools · TypeScript and React, in the browser" status="Playable" links={[{ label: 'Play it', href: LINKS.calderIslandPlay }, { label: 'Code on GitHub', href: LINKS.calderIsland }]} shot={{ name: 'game-calder-island', alt: 'The Calder Island title screen: an illustrated island of woodland, grassland, rocky uplands, and wetland, with skinks and birds of prey', w: 1440, h: 900, href: LINKS.calderIslandPlay }}>
           <p>
             Calder Island is an evolution game for secondary-school biology that runs in the browser, on a computer or a phone. A small
             population of fictional skinks lives, feeds, breeds, and dies on an illustrated island. You look after the island, not the
