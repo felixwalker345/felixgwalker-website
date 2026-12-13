@@ -13,6 +13,15 @@ export const cvRequest = `mailto:${SITE.email}?subject=${encodeURIComponent('CV 
 // Get a key at https://web3forms.com by entering SITE.email; the key is safe to publish.
 export const CV_FORM_KEY = '7c8c1a06-583b-46af-996d-75ee15e73dc3';
 
+// Buy me a coffee, at the bottom of the About page. The section stays hidden until url is set.
+// Monzo: url is your monzo.me link (https://monzo.me/yourname); each amount button opens it with the amount filled in.
+// Stripe: url is a Payment Link set to "customers choose what to pay"; the page then shows a single button.
+export const COFFEE = {
+  provider: 'monzo' as 'monzo' | 'stripe',
+  url: 'https://monzo.me/felixwalker4',
+  amounts: [3, 5, 10],
+};
+
 export const LINKS = {
   github: 'https://github.com/felixwalker345',
   linkedin: 'https://www.linkedin.com/in/felixwalker/',

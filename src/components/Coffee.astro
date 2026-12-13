@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+import { COFFEE } from '../data/site';
+const { provider, url, amounts } = COFFEE;
+const base = url.replace(/\/+$/, '');
+const note = encodeURIComponent('A coffee for Felix');
+const monzo = (n: number) => `${base}/${n.toFixed(2)}?d=${note}`;
+---
+
+{url && (
+  <section class="wrap coffee-wrap">
+    <div class="card coffee reveal">
+      <div class="coffee-text">
+        <h2><Icon name="cup" size={22} />Buy me a coffee</h2>
+        <p>
+          The code, the games, and the writing on this site are all free. If something here was useful to you, a coffee
+          is a kind way to say so.
+        </p>
+      </div>
+      <div class="coffee-actions">
+        {provider === 'monzo' ? (
+          <>
+            {amounts.map((n, i) => (
+              <a class={i === 0 ? 'btn btn--gold' : 'btn'} href={monzo(n)} rel="noopener">£{n}</a>
+            ))}
+            <a class="btn" href={`${base}?d=${note}`} rel="noopener">Other amount</a>
+          </>
+        ) : (
+          <a class="btn btn--gold" href={base} rel="noopener"><Icon name="cup" size={18} />Buy me a coffee</a>
+        )}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .coffee-wrap { margin-top: clamp(1.5rem, 3vw, 2rem); }
+  .coffee { display: grid; gap: 1.2rem; align-items: center; }
+  @media (min-width: 760px) { .coffee { grid-template-columns: 1fr auto; gap: 2.5rem; } }
+  .coffee h2 { display: flex; align-items: center; gap: 0.55rem; font-size: 1.35rem; letter-spacing: -0.02em; }
+  .coffee h2 :global(svg) { color: var(--gold); flex: none; }
+  .coffee p { color: var(--muted); margin-top: 0.45rem; max-width: 36rem; }
+  .coffee-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+</style>

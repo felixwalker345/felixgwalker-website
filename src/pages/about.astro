@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Related from '../components/Related.astro';
 import Icon from '../components/Icon.astro';
+import Coffee from '../components/Coffee.astro';
 import { LINKS, SITE, cvRequest } from '../data/site';
 import { FAQ } from '../data/faq';
 
@@ -184,6 +185,8 @@ const schema = {
       </div>
     </div>
   </section>
+
+  <Coffee />
 
   <Related items={[
     { href: '/research', title: 'Research', text: 'Synwave, Open Targets, Syrinx, and the software.', tone: 'research' },
