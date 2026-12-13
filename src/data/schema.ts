@@ -28,6 +28,7 @@ export function buildGraph(siteUrl: string) {
       ['OpenCEB', 'An open framework, UV dosimetry logger, and planning tool for cumulative exposure burden in directed evolution.', LINKS.openceb],
       ['Rosalind portfolio', 'Solutions to the Rosalind bioinformatics problems in standard-library Python.', LINKS.rosalind],
       ['Splice', 'A browser-based gene circuit lab for teaching synthetic biology, with a simulated E. coli cell.', LINKS.splice, 'JavaScript'],
+      ['Calder Island', 'A browser evolution game for secondary-school biology, in which a population of island skinks evolves through inheritance, mutation, drift, and natural selection.', LINKS.calderIsland, 'TypeScript'],
     ].map(([name, description, url, programmingLanguage = 'Python']) => ({
       '@type': 'SoftwareSourceCode',
       name,

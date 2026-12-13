@@ -37,6 +37,8 @@ export const LINKS = {
   somaticGermline: 'https://github.com/felixwalker345/somatic-germline-oncology',
   rosalind: 'https://github.com/felixwalker345/rosalind-portfolio',
   splice: 'https://github.com/felixwalker345/splice',
+  calderIsland: 'https://github.com/felixwalker345/calder-island',
+  calderIslandPlay: 'https://felixwalker345.github.io/calder-island/',
   openTargets: 'https://www.opentargets.org',
   tattoo: 'https://www.edintattoo.co.uk',
   glasgow: 'https://www.gla.ac.uk',

@@ -10,7 +10,7 @@ import { LINKS } from '../data/site';
 <BaseLayout
   title="Research"
   tone="research"
-  description="Felix Walker's research in biochemistry, genomics, and computational biology: Synwave (iGEM), the Open Targets placement, somatic and germline evidence in oncology, Syrinx, Lorg, Ariadne, Latch, OpenCEB, Splice, and biosecurity policy."
+  description="Felix Walker's research in biochemistry, genomics, and computational biology: Synwave (iGEM), the Open Targets placement, somatic and germline evidence in oncology, Syrinx, Lorg, Ariadne, Latch, OpenCEB, Splice, Calder Island, and biosecurity policy."
 >
   <PageHead
     eyebrow="Research"
@@ -30,10 +30,11 @@ import { LINKS } from '../data/site';
         { href: '#latch', title: 'Latch', line: 'Hidden pockets in the FTO enzyme', status: 'Prototype', glyph: 'pocket' },
         { href: '#openceb', title: 'OpenCEB', line: 'Measuring mutagen and UV exposure', status: 'In development', glyph: 'gauge' },
         { href: '#splice', title: 'Splice', line: 'Gene circuits, built in the browser', status: 'In development', glyph: 'blocks' },
+        { href: '#calder-island', title: 'Calder Island', line: 'Evolution, played out on an island', status: 'Playable', glyph: 'island' },
         { href: '#rosalind-portfolio', title: 'Rosalind', line: 'Every problem, standard library only', status: 'Complete', glyph: 'checks' },
         { href: '#cabar', title: 'Cabar', line: 'Modelling how antlers grow', status: 'Personal project', glyph: 'antler' },
         { href: '#biosecurity-governance', title: 'Biosecurity', line: 'Screening synthetic DNA orders', status: 'In development', glyph: 'shield' },
-        { href: '#earlier-and-smaller-projects', title: 'Smaller projects', line: 'Simulators, a virtual museum, and a bioreactor', status: 'Various', glyph: 'flask' },
+        { href: '#earlier-and-smaller-projects', title: 'Smaller projects', line: 'A virtual museum, a variant platform, and a bioreactor', status: 'Various', glyph: 'flask' },
       ]} />
     </div>
   </section>
@@ -263,6 +264,20 @@ import { LINKS } from '../data/site';
             measurements; that pass comes next.
           </p>
         </Entry>
+        <Entry title="Calder Island" meta="Evolution game for schools · TypeScript and React, in the browser" status="Playable" links={[{ label: 'Play it', href: LINKS.calderIslandPlay }, { label: 'Code on GitHub', href: LINKS.calderIsland }]}>
+          <p>
+            Calder Island is an evolution game for secondary-school biology that runs in the browser, on a computer or a phone. A small
+            population of fictional skinks lives, feeds, breeds, and dies on an illustrated island. You look after the island, not the
+            skinks: you can change the food, water, shelter, and weather, but never a skink's genes. Each skink carries two copies of three
+            genes, for colour, size, and tail length, and evolution follows on its own through inheritance, mutation, drift, and natural selection.
+          </p>
+          <p>
+            There is a sandbox and a four-scenario survival campaign, which includes a long drought and a cyclone that bottlenecks the
+            population. A research notebook charts allele frequencies and genetic diversity over the run, and unlocks eight concepts, from
+            dominance to bottlenecks, from things that actually happened in your game. Every run is seeded, so the same seed gives the same
+            island, and the tests check the genetics against Mendelian ratios and Hardy-Weinberg proportions.
+          </p>
+        </Entry>
         <Entry title="Rosalind portfolio" meta="Python standard library only" status="Complete" links={[{ label: 'Code on GitHub', href: LINKS.rosalind }]}>
           <p>
             Solutions to every problem on Rosalind, the bioinformatics problem set, written without BioPython or any other bioinformatics
@@ -278,8 +293,7 @@ import { LINKS } from '../data/site';
         </Entry>
         <Entry title="Earlier and smaller projects" meta="Various" status="Early stage">
           <p>
-            <strong>Taghadh Nàdarra</strong> (natural selection) is a gamified population genetics simulator, meant as a teaching tool and a
-            calm sandbox rather than a dashboard. <strong>Locus</strong> is a virtual museum of biology, built around a stone corridor that
+            <strong>Locus</strong> is a virtual museum of biology, built around a stone corridor that
             opens into halls on genomes, cells, evolution, and more. I have also prototyped a <strong>batch variant interpretation
             platform</strong> that annotates VCF files for research teams. Most recently, I've started a <strong>bioreactor</strong> at home,
             building it up in stages from a simple first version towards designs for use in space.

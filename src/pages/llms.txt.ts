@@ -61,6 +61,7 @@ ${FAQ.map(([q, a]) => `Q: ${q}\nA: ${a}`).join('\n\n')}
 - Somatic and germline evidence (since December 2026): independent analysis asking whether somatic and germline genetic evidence are redundant or additive predictors of oncology drug success, built on Open Targets data; preliminary, confound controls pending (${LINKS.somaticGermline})
 - OpenCEB: framework, UV dosimetry logger, and planner for exposure burden in directed evolution (${LINKS.openceb})
 - Splice: browser-based gene circuit lab for teaching synthetic biology; snap BioBrick parts together and simulate them in an E. coli cell (${LINKS.splice})
+- Calder Island: browser evolution game for secondary-school biology; a population of fictional island skinks evolves through inheritance, mutation, drift, and natural selection while the player changes the island, never the genes (play at ${LINKS.calderIslandPlay}; code at ${LINKS.calderIsland})
 - Rosalind portfolio: all Rosalind bioinformatics problems in standard-library Python (${LINKS.rosalind})
 - Bioreactor (since December 2026): a home build developed in stages, from a simple first version towards designs for use in space
 - Biosecurity governance: a paper on statutory synthetic nucleic acid screening in Britain, and a paper on European governance, "Association Without Authorship"
