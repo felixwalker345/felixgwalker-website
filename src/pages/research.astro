@@ -36,7 +36,7 @@ import { LINKS } from '../data/site';
         { href: '#open-targets', title: 'Open Targets', line: 'Genetics placement at EMBL-EBI and Sanger', status: 'Completed', glyph: 'target' },
         { href: '#somatic-and-germline-evidence', title: 'Somatic and germline', line: 'Which evidence predicts approval', status: 'Preliminary', glyph: 'scales' },
         { href: '#syrinx', title: 'Syrinx', line: 'Birdsong as sequence data', status: 'Submitted', glyph: 'song' },
-        { href: '#lorg', title: 'Lorg', line: '101 tools for degraded genomic data', status: 'Open source', glyph: 'track' },
+        { href: '#lorg', title: 'Lorg', line: '33 tools for degraded genomic data', status: 'Open source', glyph: 'track' },
         { href: '#ariadne', title: 'Ariadne', line: 'Ranking variants for de-extinction', status: 'In development', glyph: 'thread' },
         { href: '#latch', title: 'Latch', line: 'Hidden pockets in the FTO enzyme', status: 'Prototype', glyph: 'pocket' },
         { href: '#openceb', title: 'OpenCEB', line: 'Measuring mutagen and UV exposure', status: 'In development', glyph: 'gauge' },
@@ -216,15 +216,15 @@ import { LINKS } from '../data/site';
         <p>Open source, mostly Python, all on GitHub.</p>
       </div>
       <div class="entries">
-        <Entry title="Lorg" meta="101 command-line tools · Python · Since 2025" status="Open source" links={[{ label: 'Code on GitHub', href: LINKS.lorg }]}>
+        <Entry title="Lorg" meta="33 tools · Python package · Since 2025" status="Open source" links={[{ label: 'Code on GitHub', href: LINKS.lorg }]}>
           <p>
             <em>Lorg</em> is Gàidhlig for a trace or a track, which suits tools that follow a signal through degraded, ancient, or
-            incomplete genomic data. It holds 101 standalone tools. They cover conservation genomics (effective population size,
-            inbreeding risk, bottlenecks, and genetic rescue candidates), ancient DNA (damage classification, sample authentication, and
-            contamination), CRISPR design (guide RNA off-target scoring, base and prime editing, and HDR templates), comparative genomics
-            and assembly checks, and variant interpretation. Among them are a Genomic Resurrection Readiness Scorer, first built around the
-            thylacine and the Tasmanian devil, and a horizontal gene transfer risk assessor. I am shaping it into a toolkit for
-            de-extinction work.
+            incomplete genomic data. It is one Python package with a single command, <code>lorg</code>, and 33 tools across four
+            areas: conservation genomics (nucleotide diversity, F<sub>ST</sub>, kinship, runs of homozygosity, effective population size,
+            and Hardy-Weinberg tests), ancient DNA (damage profiles, fragment lengths, contamination, and authenticity), CRISPR design
+            (guide finding for six nucleases, off-target scoring, microhomology deletions, HDR donors, and base editor windows), and variant
+            interpretation (coding consequence, substitution cost, and splice scoring). Every estimator cites its source, and 108 tests check
+            the results against published tables and hand calculations. I am shaping it into a toolkit for de-extinction work.
           </p>
         </Entry>
         <Entry title="Ariadne" meta="Variant prioritisation · Snakemake pipeline" status="In development" links={[{ label: 'Code on GitHub', href: LINKS.ariadne }]}>
